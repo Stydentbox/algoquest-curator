@@ -115,9 +115,9 @@
     <p class="sub">Курируемая база <b>эффективных приёмов</b> из лицензированных корпусов Codeforces → карточки приёмов (Obsidian + pgvector) → выдача в продукт <b>AlgoQuest Coach</b> через API-границу. Curator строит знание — Coach его потребляет.</p>
     <div class="pills">
       <span class="pill">фаза: <b>после PH-0 · масштабирование выполнено</b></span>
-      <span class="pill">темы: <b>7 тем (структуры · dp · графы · строки · число · жадность …)</b></span>
-      <span class="pill">корпус: <b>7 тематических срезов</b></span>
-      <span class="pill">карточек принято: <b>25</b></span>
+      <span class="pill">темы: <b>8 тем · 7 связных кластеров</b></span>
+      <span class="pill">корпус: <b>8 тематических срезов</b></span>
+      <span class="pill">карточек принято: <b>27</b></span>
       <span class="pill">язык: <b>RU primary</b></span>
       <span class="pill">лицензия данных: <b>CC BY 4.0</b></span>
     </div>
@@ -178,7 +178,7 @@
         <p>Превращает лицензированные датасеты в единую нормализованную таблицу задач (теги, рейтинги, editorial, тесты, атрибуция). Схема инспектируется <b>перед</b> загрузкой — колонки не предполагаются.</p>
         <p class="files"><b>scripts/corpus_etl.py</b> · скилл <b>.claude/skills/corpus-etl</b> · выходы <b>corpus/ph0_segtree.sqlite</b>, <b>corpus/dp_slice.sqlite</b></p>
         <ul>
-          <li>Семь тематических срезов с непустым editorial: дерево отрезков, dp, бинпоиск, графы, теория чисел, строки и жадность (<span class="mono">greedy</span>); рейтинг 1400–1900.</li>
+          <li>Восемь тематических срезов с непустым editorial: дерево отрезков, dp, бинпоиск, графы, теория чисел, строки, жадность и два указателя (<span class="mono">two pointers</span>); рейтинг 1400–1900.</li>
           <li>Каждый срез проверен: непустой editorial, атрибуция source/license, без дублей по <span class="mono">(contest_id, index)</span>.</li>
           <li>Конвейер масштабирования отлажен — добавление новой темы повторяет тот же путь (срез → курирование → граф).</li>
         </ul>
@@ -196,7 +196,7 @@
         <p>Из материала задачи (editorial + эталон) LLM-куратор делает <b>карточку приёма</b> — переиспользуемое описание техники, а не разбор задачи. Поток: субагент <b>curator</b> → метрики через <b>proxy_metrics.py</b> → субагент <b>reviewer</b> (accept/revise).</p>
         <p class="files">скилл <b>.claude/skills/pattern-card</b> · агенты <b>curator</b>, <b>reviewer</b> · <b>scripts/proxy_metrics.py</b> · vault <b>cards/</b></p>
         <ul>
-          <li>Принято 25 карточек в 6 связных кластерах: дерево отрезков (4), dp (хаб + 4), графы (хаб + 3), теория чисел (хаб + 3), строки (хаб + 3), жадность (хаб + жадность по сортировке, обменный аргумент); плюс бинпоиск (мост к descent).</li>
+          <li>Принято 27 карточек в 7 связных кластерах: дерево отрезков (4), dp (хаб + 4), графы (хаб + 3), теория чисел (хаб + 3), строки (хаб + 3), жадность (хаб + 2), два указателя (хаб + скользящее окно); плюс бинпоиск (мост к descent).</li>
           <li>Прокси-метрики «скорость написания / лёгкость отладки» — только из <span class="mono">proxy_metrics.py</span>, помечены <span class="mono">estimate</span>.</li>
         </ul>
       </div>
@@ -337,7 +337,9 @@ python rag/retrieve.py search "сумма на отрезке с обновле�
 │   ├── <span class="g">z-function.md</span>                     <span class="t">accept</span>
 │   ├── <span class="g">greedy-foundations.md</span>             <span class="t">accept · хаб</span>
 │   ├── <span class="g">greedy-by-sorting.md</span>              <span class="t">accept</span>
-│   └── <span class="g">exchange-argument.md</span>              <span class="t">accept</span>
+│   ├── <span class="g">exchange-argument.md</span>              <span class="t">accept</span>
+│   ├── <span class="g">two-pointers-foundations.md</span>       <span class="t">accept · хаб</span>
+│   └── <span class="g">sliding-window.md</span>                 <span class="t">accept</span>
 ├── rag/             <span class="c"># L3: pgvector + retrieval</span>
 │   ├── schema.sql · common.py · embed_cards.py · retrieve.py
 │   ├── build_graph.py · export_graph.py   <span class="c"># L4: граф техник + визуализация</span>
