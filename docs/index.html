@@ -117,7 +117,7 @@
       <span class="pill">фаза: <b>после PH-0 (масштабирование)</b></span>
       <span class="pill">темы: <b>дерево отрезков · dp</b></span>
       <span class="pill">корпус: <b>215 + 270 задач</b></span>
-      <span class="pill">карточек принято: <b>8</b></span>
+      <span class="pill">карточек принято: <b>9</b></span>
       <span class="pill">язык: <b>RU primary</b></span>
       <span class="pill">лицензия данных: <b>CC BY 4.0</b></span>
     </div>
@@ -195,7 +195,7 @@
         <p>Из материала задачи (editorial + эталон) LLM-куратор делает <b>карточку приёма</b> — переиспользуемое описание техники, а не разбор задачи. Поток: субагент <b>curator</b> → метрики через <b>proxy_metrics.py</b> → субагент <b>reviewer</b> (accept/revise).</p>
         <p class="files">скилл <b>.claude/skills/pattern-card</b> · агенты <b>curator</b>, <b>reviewer</b> · <b>scripts/proxy_metrics.py</b> · vault <b>cards/</b></p>
         <ul>
-          <li>Принято 8 карточек: дерево отрезков (точечное обновление, lazy propagation, спуск по дереву, Фенвик) и dp (bitmask, интервальное, на дереве, цифровое).</li>
+          <li>Принято 9 карточек: дерево отрезков (точечное обновление, lazy propagation, спуск по дереву, Фенвик) и dp (хаб «основы dp» + bitmask, интервальное, на дереве, цифровое).</li>
           <li>Прокси-метрики «скорость написания / лёгкость отладки» — только из <span class="mono">proxy_metrics.py</span>, помечены <span class="mono">estimate</span>.</li>
         </ul>
       </div>
@@ -316,6 +316,7 @@ python rag/retrieve.py search "сумма на отрезке с обновле�
 │   ├── <span class="g">segment-tree-lazy-propagation.md</span>  <span class="t">accept</span>
 │   ├── <span class="g">segment-tree-descent.md</span>           <span class="t">accept</span>
 │   ├── <span class="g">fenwick-tree-bit.md</span>               <span class="t">accept</span>
+│   ├── <span class="g">dp-foundations.md</span>                 <span class="t">accept · хаб</span>
 │   ├── <span class="g">dp-bitmask-subsets.md</span>             <span class="t">accept</span>
 │   ├── <span class="g">dp-interval.md</span>                    <span class="t">accept</span>
 │   ├── <span class="g">dp-on-tree.md</span>                     <span class="t">accept</span>
