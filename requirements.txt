@@ -6,6 +6,9 @@ datasets>=2.18
 # L2 pattern cards (proxy_metrics — только stdlib)
 PyYAML>=6.0
 
+# dev / тесты
+pytest>=8.0
+
 # L3 RAG (эмбеддинги + pgvector retrieval)
 requests>=2.31
 psycopg2-binary>=2.9

@@ -5,6 +5,9 @@ tags: ["data structures", "segment tree", "binary search"]
 prerequisites: ["дерево отрезков", "инвариант агрегата в узле", "монотонность предиката", "рекурсия"]
 difficulty_range: [1900, 1900]
 representative_problems: ["914/D", "1354/D"]
+prerequisite_techniques: ["segment-tree-point-update"]
+next_steps: ["segment-tree-lazy-propagation"]
+alternatives: []
 source: "open-r1/codeforces"
 license: "CC BY 4.0"
 lang_primary: "ru"
