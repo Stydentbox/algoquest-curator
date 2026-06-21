@@ -114,7 +114,7 @@
     <h1>Бэкенд-движок паттернов спортивного программирования</h1>
     <p class="sub">Курируемая база <b>эффективных приёмов</b> из лицензированных корпусов Codeforces → карточки приёмов (Obsidian + pgvector) → выдача в продукт <b>AlgoQuest Coach</b> через API-границу. Curator строит знание — Coach его потребляет.</p>
     <div class="pills">
-      <span class="pill">фаза: <b>после PH-0 (масштабирование)</b></span>
+      <span class="pill">фаза: <b>после PH-0 · масштабирование выполнено</b></span>
       <span class="pill">темы: <b>дерево отрезков · dp</b></span>
       <span class="pill">корпус: <b>215 + 270 задач</b></span>
       <span class="pill">карточек принято: <b>9</b></span>
@@ -176,10 +176,11 @@
       </summary>
       <div class="lbody">
         <p>Превращает лицензированные датасеты в единую нормализованную таблицу задач (теги, рейтинги, editorial, тесты, атрибуция). Схема инспектируется <b>перед</b> загрузкой — колонки не предполагаются.</p>
-        <p class="files"><b>scripts/corpus_etl.py</b> · скилл <b>.claude/skills/corpus-etl</b> · выход <b>corpus/ph0_segtree.sqlite</b></p>
+        <p class="files"><b>scripts/corpus_etl.py</b> · скилл <b>.claude/skills/corpus-etl</b> · выходы <b>corpus/ph0_segtree.sqlite</b>, <b>corpus/dp_slice.sqlite</b></p>
         <ul>
-          <li>Пилотный срез по теме «дерево отрезков»: тег <span class="mono">data structures</span>, рейтинг 1600–1900, с непустым editorial.</li>
-          <li>Проверено: 215 задач, 0 пустых editorial, 0 потерь атрибуции, 0 дублей по <span class="mono">(contest_id, index)</span>.</li>
+          <li>Срезы по темам с непустым editorial: «дерево отрезков» (тег <span class="mono">data structures</span>, рейтинг 1600–1900) и «dp» (тег <span class="mono">dp</span>, 1600–1900).</li>
+          <li>Проверено: 215 + 270 задач, 0 пустых editorial, 0 потерь атрибуции, 0 дублей по <span class="mono">(contest_id, index)</span>.</li>
+          <li>Конвейер масштабирования отлажен — добавление новой темы повторяет тот же путь (срез → курирование → граф).</li>
         </ul>
       </div>
     </details>
