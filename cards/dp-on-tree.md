@@ -5,7 +5,7 @@ tags: ["dp", "trees"]
 prerequisites: ["DFS / обход в глубину", "корневое дерево", "динамическое программирование", "рекурсия"]
 difficulty_range: [1900, 1900]
 representative_problems: ["1153/D"]
-prerequisite_techniques: []
+prerequisite_techniques: ["dp-foundations"]
 next_steps: []
 alternatives: []
 source: "open-r1/codeforces"

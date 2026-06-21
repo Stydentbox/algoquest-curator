@@ -5,7 +5,7 @@ tags: ["dp"]
 prerequisites: ["динамическое программирование", "подотрезки/полуинтервалы", "порядок вычислений по длине"]
 difficulty_range: [1800, 1800]
 representative_problems: ["1728/D"]
-prerequisite_techniques: []
+prerequisite_techniques: ["dp-foundations"]
 next_steps: []
 alternatives: []
 source: "open-r1/codeforces"
