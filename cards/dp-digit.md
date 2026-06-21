@@ -5,9 +5,9 @@ tags: ["dp", "combinatorics"]
 prerequisites: ["позиционная (десятичная) запись числа", "префиксный подсчёт на [1..X]", "динамическое программирование"]
 difficulty_range: [1900, 1900]
 representative_problems: ["1036/C"]
-prerequisite_techniques: []   # slug'и техник, которые надо знать ДО этой (граф L4)
-next_steps: []                # slug'и усложнений/продолжений (граф L4)
-alternatives: []              # slug'и альтернативных приёмов для похожих задач (граф L4)
+prerequisite_techniques: ["dp-foundations"]
+next_steps: []
+alternatives: []
 source: "open-r1/codeforces"
 license: "CC BY 4.0"
 lang_primary: "ru"

@@ -5,7 +5,7 @@ tags: ["dp", "bitmasks"]
 prerequisites: ["битовые операции", "подмножества как маски", "динамическое программирование"]
 difficulty_range: [1900, 1900]
 representative_problems: ["1950/G"]
-prerequisite_techniques: []
+prerequisite_techniques: ["dp-foundations"]
 next_steps: []
 alternatives: []
 source: "open-r1/codeforces"
