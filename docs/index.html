@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlgoQuest Curator — автодокументация</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#0f1830; --panel:#121d36; --panel2:#16223f;
+    --line:#22304f; --line2:#2c3c61;
+    --ink:#e6ecf7; --muted:#9fb0cc; --faint:#6b7d9e;
+    --cyan:#38bdf8; --amber:#fbbf24; --green:#34d399; --red:#f87171; --violet:#a78bfa;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0; color:var(--ink); background:var(--bg);
+    font-family:"IBM Plex Sans",system-ui,sans-serif; line-height:1.55;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:32px 32px;
+    background-position:center;
+  }
+  body::before{content:"";position:fixed;inset:0;background:radial-gradient(1200px 600px at 70% -10%, rgba(56,189,248,.10), transparent 60%), radial-gradient(900px 500px at 0% 100%, rgba(167,139,250,.08), transparent 55%);pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+  code,kbd,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
+
+  header.hero{border:1px solid var(--line2);background:linear-gradient(180deg,var(--panel),var(--bg2));border-radius:var(--radius);padding:26px 26px 22px;margin-bottom:26px}
+  .eyebrow{font:600 12px/1 "IBM Plex Mono";letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 10px}
+  h1{margin:0 0 8px;font-size:30px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0;max-width:70ch}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pill{font:500 12px/1 "IBM Plex Mono";color:var(--muted);border:1px solid var(--line2);background:var(--panel2);padding:7px 10px;border-radius:999px}
+  .pill b{color:var(--ink)}
+
+  nav.toc{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 14px;margin-bottom:8px;background:linear-gradient(var(--bg),var(--bg) 70%,transparent)}
+  nav.toc a{font:500 13px/1 "IBM Plex Mono";color:var(--muted);border:1px solid var(--line);padding:7px 11px;border-radius:8px;background:var(--panel)}
+  nav.toc a:hover{color:var(--ink);border-color:var(--line2);text-decoration:none}
+
+  section{margin:30px 0}
+  h2{font-size:21px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  h2 .n{font:600 13px "IBM Plex Mono";color:var(--bg);background:var(--cyan);border-radius:6px;padding:3px 7px}
+  h3{font-size:16px;margin:18px 0 8px}
+  p{color:var(--ink)}
+  .lead{color:var(--muted)}
+
+  .grid{display:grid;gap:14px}
+  @media(min-width:720px){ .grid.cols-2{grid-template-columns:1fr 1fr} .grid.cols-3{grid-template-columns:1fr 1fr 1fr} }
+  .card{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:16px}
+  .card h3{margin-top:0}
+
+  .badge{font:600 11px/1 "IBM Plex Mono";letter-spacing:.04em;text-transform:uppercase;padding:5px 8px;border-radius:6px;border:1px solid;white-space:nowrap}
+  .b-done{color:var(--green);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.10)}
+  .b-wip{color:var(--amber);border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.10)}
+  .b-todo{color:var(--faint);border-color:var(--line2);background:rgba(107,125,158,.10)}
+
+  details.layer{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);margin:12px 0;overflow:hidden}
+  details.layer[open]{border-color:var(--line2)}
+  details.layer>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:15px 16px}
+  details.layer>summary::-webkit-details-marker{display:none}
+  .chev{color:var(--faint);transition:transform .15s ease;flex:0 0 auto}
+  details.layer[open] .chev{transform:rotate(90deg)}
+  .lname{font-weight:600}
+  .ltag{font:600 12px "IBM Plex Mono";color:var(--cyan)}
+  .lspace{flex:1}
+  .lbody{padding:2px 16px 18px 42px;border-top:1px solid var(--line)}
+  .lbody ul{margin:10px 0;padding-left:18px;color:var(--muted)}
+  .lbody li{margin:4px 0}
+  .files{font:500 12.5px/1.7 "IBM Plex Mono";color:var(--muted)}
+  .files b{color:var(--ink);font-weight:600}
+
+  .cmd{position:relative;border:1px solid var(--line2);background:#0a1426;border-radius:10px;padding:12px 44px 12px 14px;margin:10px 0;overflow-x:auto}
+  .cmd pre{margin:0;font:500 13px/1.5 "IBM Plex Mono";color:#d7e3fb;white-space:pre}
+  .cmd .copy{position:absolute;top:8px;right:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--muted);font:600 11px "IBM Plex Mono";padding:6px 8px;border-radius:7px;cursor:pointer}
+  .cmd .copy:hover{color:var(--ink);border-color:var(--cyan)}
+  .cmd .copy.ok{color:var(--green);border-color:rgba(52,211,153,.5)}
+  .cmt{color:var(--faint)}
+
+  ul.inv{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  @media(min-width:720px){ ul.inv{grid-template-columns:1fr 1fr} }
+  ul.inv li{border:1px solid var(--line);border-left:3px solid var(--red);background:var(--panel);border-radius:8px;padding:11px 13px;color:var(--muted)}
+  ul.inv li b{color:var(--ink)}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--faint);font:600 12px "IBM Plex Mono";text-transform:uppercase;letter-spacing:.04em}
+  td .mono{color:var(--ink)}
+  td small{color:var(--muted)}
+
+  .tree{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:16px 18px;font:500 12.5px/1.85 "IBM Plex Mono";color:var(--muted);overflow-x:auto}
+  .tree b{color:var(--ink)}
+  .tree .c{color:var(--faint)}
+  .tree .g{color:var(--green)}
+  .tree .t{color:var(--faint)}
+
+  footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
+  .note{font-size:13px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">AlgoQuest · Curator</p>
+    <h1>Бэкенд-движок паттернов спортивного программирования</h1>
+    <p class="sub">Курируемая база <b>эффективных приёмов</b> из лицензированных корпусов Codeforces → карточки приёмов (Obsidian + pgvector) → выдача в продукт <b>AlgoQuest Coach</b> через API-границу. Curator строит знание — Coach его потребляет.</p>
+    <div class="pills">
+      <span class="pill">фаза: <b>PH-0 (пилот)</b></span>
+      <span class="pill">тема пилота: <b>дерево отрезков</b></span>
+      <span class="pill">корпус: <b>215 задач</b></span>
+      <span class="pill">карточек принято: <b>4</b></span>
+      <span class="pill">язык: <b>RU primary</b></span>
+      <span class="pill">лицензия данных: <b>CC BY 4.0</b></span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Содержание">
+    <a href="#overview">Обзор</a>
+    <a href="#topology">Топология</a>
+    <a href="#layers">Слои L1–L5</a>
+    <a href="#run">Как запускать</a>
+    <a href="#invariants">Инварианты</a>
+    <a href="#map">Карта файлов</a>
+    <a href="#sources">Источники</a>
+  </nav>
+
+  <section id="overview">
+    <h2><span class="n">01</span> Обзор</h2>
+    <p class="lead">Цель — собрать из <b>лицензированных</b> датасетов задач Codeforces курируемую базу эффективных приёмов и оформить её карточками, пригодными для персональной выдачи ученику. «Эффективность» приёма якорится на авторском разборе (editorial) и проверенных библиотеках, а не на перцентиле времени выполнения.</p>
+    <div class="grid cols-3">
+      <div class="card"><h3>Что внутри</h3><p class="lead">Нормализованный корпус задач (L1), карточки приёмов (L2), векторный поиск (L3) и API-хук для Coach (L5).</p></div>
+      <div class="card"><h3>Чем отличается</h3><p class="lead">Никакого скрейпинга CF и генеративного fine-tune. Курирует LLM поверх корпуса + ревью человека.</p></div>
+      <div class="card"><h3>Где граница</h3><p class="lead">Coach — клиент: зовёт <span class="mono">/recommend</span> и не лезет в хранилище напрямую.</p></div>
+    </div>
+  </section>
+
+  <section id="topology">
+    <h2><span class="n">02</span> Топология Curator ↔ Coach</h2>
+    <div class="tree" role="img" aria-label="Схема топологии">
+<span class="c">         ЛИЦЕНЗИРОВАННЫЕ ДАННЫЕ</span>
+   open-r1/codeforces · code_contests   <span class="t">(CC BY 4.0)</span>
+                 │
+                 ▼
+   ┌─────────────────────────────────────┐
+   │  <b>CURATOR</b> (бэкенд этого репозитория)  │
+   │   L1 корпус → L2 карточки → L3 RAG   │
+   └─────────────────────────────────────┘
+                 │   <b>API-граница</b>  POST /recommend
+                 ▼
+   ┌─────────────────────────────────────┐
+   │  <b>ALGOQUEST COACH</b> (продукт ученика)   │
+   │   клиент: приём + задачи на закрепл. │
+   └─────────────────────────────────────┘
+    </div>
+    <p class="note">Решение по топологии: Curator владеет слоем знаний и контрактом; Coach — потребитель. Это фиксирует, где живёт логика и кто кого вызывает.</p>
+  </section>
+
+  <section id="layers">
+    <h2><span class="n">03</span> Слои L1–L5</h2>
+
+    <details class="layer" open>
+      <summary>
+        <span class="chev">▶</span>
+        <span class="ltag">L1</span><span class="lname">Корпус</span>
+        <span class="lspace"></span>
+        <span class="badge b-done">готово</span>
+      </summary>
+      <div class="lbody">
+        <p>Превращает лицензированные датасеты в единую нормализованную таблицу задач (теги, рейтинги, editorial, тесты, атрибуция). Схема инспектируется <b>перед</b> загрузкой — колонки не предполагаются.</p>
+        <p class="files"><b>scripts/corpus_etl.py</b> · скилл <b>.claude/skills/corpus-etl</b> · выход <b>corpus/ph0_segtree.sqlite</b></p>
+        <ul>
+          <li>Пилотный срез по теме «дерево отрезков»: тег <span class="mono">data structures</span>, рейтинг 1600–1900, с непустым editorial.</li>
+          <li>Проверено: 215 задач, 0 пустых editorial, 0 потерь атрибуции, 0 дублей по <span class="mono">(contest_id, index)</span>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="layer" open>
+      <summary>
+        <span class="chev">▶</span>
+        <span class="ltag">L2</span><span class="lname">Карточки приёмов</span>
+        <span class="lspace"></span>
+        <span class="badge b-done">готово</span>
+      </summary>
+      <div class="lbody">
+        <p>Из материала задачи (editorial + эталон) LLM-куратор делает <b>карточку приёма</b> — переиспользуемое описание техники, а не разбор задачи. Поток: субагент <b>curator</b> → метрики через <b>proxy_metrics.py</b> → субагент <b>reviewer</b> (accept/revise).</p>
+        <p class="files">скилл <b>.claude/skills/pattern-card</b> · агенты <b>curator</b>, <b>reviewer</b> · <b>scripts/proxy_metrics.py</b> · vault <b>cards/</b></p>
+        <ul>
+          <li>Принято 4 карточки: точечное обновление, lazy propagation, спуск по дереву, дерево Фенвика.</li>
+          <li>Прокси-метрики «скорость написания / лёгкость отладки» — только из <span class="mono">proxy_metrics.py</span>, помечены <span class="mono">estimate</span>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="layer">
+      <summary>
+        <span class="chev">▶</span>
+        <span class="ltag">L3</span><span class="lname">Хранилище + RAG (pgvector)</span>
+        <span class="lspace"></span>
+        <span class="badge b-done">готово</span>
+      </summary>
+      <div class="lbody">
+        <p>Карточки эмбеддятся (Ollama, <span class="mono">nomic-embed-text</span>, dim 768) и индексируются в Postgres+pgvector. <span class="mono">search()</span> — поиск «как решать X», <span class="mono">recommend()</span> — подбор под профиль ученика.</p>
+        <p class="files"><b>docker-compose.yml</b> (порт 5433) · <b>rag/schema.sql</b> · <b>rag/common.py</b> · <b>rag/embed_cards.py</b> · <b>rag/retrieve.py</b></p>
+        <ul>
+          <li>Поднято после приёмки PH-0: контейнер <span class="mono">algoquest-curator-db</span> (pgvector 0.8.3), таблица <span class="mono">pattern_cards</span>, индексы HNSW + GIN.</li>
+          <li>Проиндексировано 4 карточки; <span class="mono">search</span> и <span class="mono">recommend</span> проверены (топ-результат по «сумма на отрезке с обновлением» — точечное дерево, score ≈0.71).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="layer">
+      <summary>
+        <span class="chev">▶</span>
+        <span class="ltag">L4</span><span class="lname">Граф техник</span>
+        <span class="lspace"></span>
+        <span class="badge b-todo">TODO · вторая волна</span>
+      </summary>
+      <div class="lbody">
+        <p>Связи «предыдущий/следующий приём», навигация «следующего шага» поверх карточек. Заготовка уже видна в полях <span class="mono">prerequisites</span> и <span class="mono">representative_problems</span> карточек.</p>
+        <ul><li>Не начинается до гейта PH-0 (инвариант о слоистом MVP).</li></ul>
+      </div>
+    </details>
+
+    <details class="layer">
+      <summary>
+        <span class="chev">▶</span>
+        <span class="ltag">L5</span><span class="lname">Интеграция с Coach (API-граница)</span>
+        <span class="lspace"></span>
+        <span class="badge b-todo">TODO · заготовка кода</span>
+      </summary>
+      <div class="lbody">
+        <p>FastAPI-сервис принадлежит Curator. Coach как клиент шлёт <span class="mono">POST /recommend</span> с тегами/рейтингом последней решённой задачи и получает приём + задачи на закрепление.</p>
+        <p class="files"><b>integrations/coach_hook.py</b> → вызывает <b>rag/retrieve.py</b> · <span class="mono">uvicorn ... --port 8077</span></p>
+        <ul><li>Зависит от L3; запускается после поднятия хранилища.</li></ul>
+      </div>
+    </details>
+  </section>
+
+  <section id="run">
+    <h2><span class="n">04</span> Как запускать</h2>
+
+    <h3>Окружение</h3>
+    <div class="cmd"><button class="copy" type="button">copy</button><pre>python -m venv .venv
+.venv\Scripts\activate          <span class="cmt"># Windows; на *nix: source .venv/bin/activate</span>
+pip install -r requirements.txt</pre></div>
+
+    <h3>L1 — корпус (пилотный срез)</h3>
+    <div class="cmd"><button class="copy" type="button">copy</button><pre>python scripts/corpus_etl.py inspect</pre></div>
+    <div class="cmd"><button class="copy" type="button">copy</button><pre>python scripts/corpus_etl.py build --tag "data structures" \
+    --rating-min 1600 --rating-max 1900 --require-editorial \
+    --out corpus/ph0_segtree.sqlite</pre></div>
+
+    <h3>L2 — прокси-метрики по идиоме (вывод помечен estimate)</h3>
+    <div class="cmd"><button class="copy" type="button">copy</button><pre>python scripts/proxy_metrics.py &lt;solution.cpp&gt;</pre></div>
+
+    <h3>L3 — хранилище и поиск (после гейта PH-0)</h3>
+    <div class="cmd"><button class="copy" type="button">copy</button><pre>cp .env.example .env            <span class="cmt"># задать CURATOR_DB_PASSWORD и PG_DSN</span>
+docker compose up -d curator-db <span class="cmt"># pgvector на порту 5433</span>
+psql "$PG_DSN" -f rag/schema.sql
+python rag/embed_cards.py
+python rag/retrieve.py search "сумма на отрезке с обновлением"</pre></div>
+
+    <h3>L5 — API-хук для Coach</h3>
+    <div class="cmd"><button class="copy" type="button">copy</button><pre>uvicorn integrations.coach_hook:app --port 8077</pre></div>
+    <p class="note">Секреты (пароль БД, DSN) живут в <span class="mono">.env</span> и не коммитятся. В документации — только имена переменных окружения.</p>
+  </section>
+
+  <section id="invariants">
+    <h2><span class="n">05</span> Жёсткие инварианты</h2>
+    <ul class="inv">
+      <li><b>Не скрейпить Codeforces.</b> Данные — только из лицензированных датасетов и open-source библиотек.</li>
+      <li><b>editorial — якорь эффективности.</b> Рантайм/память — вторичный шумный сигнал.</li>
+      <li><b>Прокси-метрики = estimate.</b> «Скорость написания / лёгкость отладки» — оценка с конфаундерами, только из <span class="mono">proxy_metrics.py</span>.</li>
+      <li><b>Без генеративного fine-tune как ядра.</b> Курирует LLM + ревью человека.</li>
+      <li><b>Слоистый MVP.</b> Корпус → карточки → RAG → интеграция; граф/L4 — после гейта PH-0.</li>
+      <li><b>Атрибуция лицензий обязательна.</b> Источник и лицензия хранятся в каждой записи и выводе.</li>
+      <li><b>Первичный язык — RU.</b> RO/EN — вторичные, термины через общий глоссарий.</li>
+      <li><b>Гейт PH-0.</b> Масштабирование на другие теги — только после приёмки пилота тренером.</li>
+    </ul>
+  </section>
+
+  <section id="map">
+    <h2><span class="n">06</span> Карта файлов</h2>
+    <div class="tree">
+<b>algoquest-curator/</b>
+├── <b>CLAUDE.md</b>            <span class="c"># источник истины: область, правила, инварианты</span>
+├── <b>README.md</b> · <b>KICKOFF.md</b>
+├── <b>docker-compose.yml</b>   <span class="c"># L3: pgvector (порт 5433)</span>
+├── <b>requirements.txt</b> · <b>.env.example</b>
+├── .claude/
+│   ├── skills/      <span class="c"># corpus-etl · pattern-card · project-doc</span>
+│   └── agents/      <span class="c"># curator · reviewer</span>
+├── scripts/
+│   ├── <b>corpus_etl.py</b>     <span class="c"># L1: ETL корпуса (schema-driven)</span>
+│   └── <b>proxy_metrics.py</b>  <span class="c"># L2: прокси-метрики (вывод = estimate)</span>
+├── corpus/          <span class="c"># L1: нормализованная схема </span><span class="t">(sqlite — gitignored)</span>
+├── cards/           <span class="c"># L2: Obsidian vault</span>
+│   ├── _template.md
+│   ├── <span class="g">segment-tree-point-update.md</span>      <span class="t">accept</span>
+│   ├── <span class="g">segment-tree-lazy-propagation.md</span>  <span class="t">accept</span>
+│   ├── <span class="g">segment-tree-descent.md</span>           <span class="t">accept</span>
+│   └── <span class="g">fenwick-tree-bit.md</span>               <span class="t">accept</span>
+├── rag/             <span class="c"># L3: pgvector + retrieval</span>
+│   ├── schema.sql · common.py · embed_cards.py · retrieve.py
+├── integrations/
+│   └── <b>coach_hook.py</b>     <span class="c"># L5: FastAPI /recommend (Coach — клиент)</span>
+└── docs/
+    └── <b>index.html</b>        <span class="c"># этот файл (автодок)</span>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2><span class="n">07</span> Источники и лицензии</h2>
+    <table>
+      <thead><tr><th>Источник</th><th>Что внутри</th><th>Лицензия</th><th>Роль</th></tr></thead>
+      <tbody>
+        <tr><td><span class="mono">open-r1/codeforces</span></td><td><small>10k+ задач CF, editorial (~60%), теги, рейтинги, official_tests</small></td><td>CC BY 4.0</td><td>ядро корпуса</td></tr>
+        <tr><td><span class="mono">open-r1/codeforces-cots</span></td><td><small>~100k цепочек рассуждений R1 (C++/Python)</small></td><td>CC BY 4.0 / ODC-By</td><td>примеры «ход мысли»</td></tr>
+        <tr><td><span class="mono">deepmind/code_contests</span></td><td><small>задачи + решения + тесты</small></td><td>CC BY 4.0</td><td>расширение покрытия</td></tr>
+        <tr><td>CF API <span class="mono">problemset.problems</span></td><td><small>теги, рейтинги (метаданные)</small></td><td>офиц. API</td><td>дополнение таксономии</td></tr>
+        <tr><td>KACTL · AtCoder Library · CP-Algorithms</td><td><small>канонические идиомы</small></td><td>open-source</td><td>эталон реализации</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Глоссарий ведётся для согласованности RU/RO/EN терминов, чтобы перевод не искажал смысл приёма. Любой вывод, использующий данные, сохраняет атрибуцию источника.</p>
+  </section>
+
+  <footer>
+    AlgoQuest Curator · автодокументация сгенерирована по скиллу <span class="mono">project-doc</span> и отражает фактическое состояние репозитория на фазе PH-0. Обновляйте при изменении структуры (.claude/, scripts/, rag/, integrations/, cards/) или смене статуса фазы.
+  </footer>
+
+</div>
+
+<script>
+  // Минимальный инлайн-интерактив: копирование команд. Без внешних рантаймов и localStorage.
+  document.querySelectorAll('.cmd .copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = btn.parentElement.querySelector('pre');
+      var text = pre.innerText.replace(/ /g, ' ');
+      navigator.clipboard.writeText(text).then(function(){
+        var old = btn.textContent;
+        btn.textContent = 'ok'; btn.classList.add('ok');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('ok'); }, 1200);
+      }).catch(function(){ btn.textContent = 'ctrl+c'; });
+    });
+  });
+</script>
+</body>
+</html>
