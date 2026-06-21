@@ -44,6 +44,22 @@ def search(query: str, k: int = 5, tags: list[str] | None = None,
     return rows
 
 
+def _next_step_techniques(card_ids: list[str]) -> list[dict]:
+    """Карточки, на которые ведёт ребро next-step из заданных (обход графа на 1 шаг)."""
+    if not card_ids:
+        return []
+    con = connect(); cur = con.cursor()
+    cur.execute(
+        "SELECT DISTINCT c.id, c.technique, c.representative_problems "
+        "FROM technique_edges e JOIN pattern_cards c ON c.id = e.dst "
+        "WHERE e.edge_type = 'next-step' AND e.src = ANY(%s) AND e.dst <> ALL(%s)",
+        (card_ids, card_ids))
+    cols = [d[0] for d in cur.description]
+    rows = [dict(zip(cols, r)) for r in cur.fetchall()]
+    cur.close(); con.close()
+    return rows
+
+
 def recommend(tags: list[str], rating: int | None = None,
               exclude: list[str] | None = None, k: int = 1) -> dict:
     """
@@ -58,15 +74,21 @@ def recommend(tags: list[str], rating: int | None = None,
         # запасной путь — без фильтра по тегам
         cards = search(query, k=max(k, 3), rating=rating)
     top = cards[:k]
+    next_techniques = _next_step_techniques([c["id"] for c in top])
     next_problems: list[str] = []
     for c in top:
         for p in (c.get("representative_problems") or []):
             if p not in exclude and p not in next_problems:
                 next_problems.append(p)
+    for nt in next_techniques:
+        for p in (nt.get("representative_problems") or []):
+            if p not in exclude and p not in next_problems:
+                next_problems.append(p)
     return {
         "recommended_cards": top,
+        "next_techniques": [{"id": nt["id"], "technique": nt["technique"]} for nt in next_techniques],
         "next_problems": next_problems[:5],
-        "note": "next_problems — из representative_problems карточки; граф-навигация «следующего шага» появится на L4.",
+        "note": "next_techniques — обход графа техник (next-step); next_problems дополнены их representative_problems.",
     }
 
 
