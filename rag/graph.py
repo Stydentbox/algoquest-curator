@@ -93,7 +93,7 @@ _EDGE_COLOR = {"prerequisite": "#fbbf24", "next-step": "#38bdf8", "alternative":
 def render_graph_html(nodes: list[dict], edges: list[tuple[str, str, str]]) -> str:
     """Самодостаточный HTML с inline SVG. nodes: {slug, technique, level}."""
     import html as _html
-    COL_W, ROW_H, NODE_W, NODE_H, MX, MY = 260, 90, 200, 48, 40, 40
+    COL_W, ROW_H, NODE_W, NODE_H, MX, MY = 360, 140, 230, 58, 70, 70
     by_level: dict[int, list[dict]] = {}
     for n in nodes:
         by_level.setdefault(n["level"], []).append(n)
@@ -121,8 +121,8 @@ def render_graph_html(nodes: list[dict], edges: list[tuple[str, str, str]]) -> s
     for n in nodes:
         x, y = pos[n["slug"]]
         label = _html.escape(n["technique"])
-        if len(label) > 28:
-            label = label[:27] + "…"
+        if len(label) > 32:
+            label = label[:31] + "…"
         svg_nodes.append(
             f'<g><rect x="{x}" y="{y}" width="{NODE_W}" height="{NODE_H}" rx="8" '
             f'fill="#121d36" stroke="#2c3c61"/>'
