@@ -28,3 +28,14 @@ CREATE INDEX IF NOT EXISTS idx_cards_embedding
 
 CREATE INDEX IF NOT EXISTS idx_cards_tags
     ON pattern_cards USING gin (tags);
+
+-- Граф техник (L4): рёбра между карточками-приёмами.
+-- src — существующая карточка (каскад при удалении); dst — slug (может быть forward-ref).
+CREATE TABLE IF NOT EXISTS technique_edges (
+    src       text NOT NULL REFERENCES pattern_cards(id) ON DELETE CASCADE,
+    dst       text NOT NULL,
+    edge_type text NOT NULL CHECK (edge_type IN ('prerequisite','next-step','alternative')),
+    PRIMARY KEY (src, dst, edge_type)
+);
+CREATE INDEX IF NOT EXISTS idx_edges_src ON technique_edges(src);
+CREATE INDEX IF NOT EXISTS idx_edges_dst ON technique_edges(dst);
