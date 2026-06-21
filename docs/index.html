@@ -236,12 +236,15 @@
         <span class="chev">▶</span>
         <span class="ltag">L5</span><span class="lname">Интеграция с Coach (API-граница)</span>
         <span class="lspace"></span>
-        <span class="badge b-todo">TODO · заготовка кода</span>
+        <span class="badge b-done">готово</span>
       </summary>
       <div class="lbody">
         <p>FastAPI-сервис принадлежит Curator. Coach как клиент шлёт <span class="mono">POST /recommend</span> с тегами/рейтингом последней решённой задачи и получает приём + задачи на закрепление.</p>
         <p class="files"><b>integrations/coach_hook.py</b> → вызывает <b>rag/retrieve.py</b> · <span class="mono">uvicorn ... --port 8077</span></p>
-        <ul><li>Зависит от L3; запускается после поднятия хранилища.</li></ul>
+        <ul>
+          <li>Проверено end-to-end: <span class="mono">/health</span> и <span class="mono">/recommend</span> отрабатывают через L3 (pgvector + Ollama).</li>
+          <li>Контракт фильтрует по тегам, ранжирует по близости и исключает уже решённые задачи (<span class="mono">solved</span>).</li>
+        </ul>
       </div>
     </details>
   </section>
