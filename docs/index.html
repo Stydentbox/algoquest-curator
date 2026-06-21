@@ -115,9 +115,9 @@
     <p class="sub">Курируемая база <b>эффективных приёмов</b> из лицензированных корпусов Codeforces → карточки приёмов (Obsidian + pgvector) → выдача в продукт <b>AlgoQuest Coach</b> через API-границу. Curator строит знание — Coach его потребляет.</p>
     <div class="pills">
       <span class="pill">фаза: <b>после PH-0 · масштабирование выполнено</b></span>
-      <span class="pill">темы: <b>дерево отрезков · dp · бинпоиск · графы · теория чисел</b></span>
-      <span class="pill">корпус: <b>215 + 270 + 188 + 147 + 124 задач</b></span>
-      <span class="pill">карточек принято: <b>18</b></span>
+      <span class="pill">темы: <b>дерево отрезков · dp · бинпоиск · графы · теория чисел · строки</b></span>
+      <span class="pill">корпус: <b>6 тематических срезов</b></span>
+      <span class="pill">карточек принято: <b>22</b></span>
       <span class="pill">язык: <b>RU primary</b></span>
       <span class="pill">лицензия данных: <b>CC BY 4.0</b></span>
     </div>
@@ -178,8 +178,8 @@
         <p>Превращает лицензированные датасеты в единую нормализованную таблицу задач (теги, рейтинги, editorial, тесты, атрибуция). Схема инспектируется <b>перед</b> загрузкой — колонки не предполагаются.</p>
         <p class="files"><b>scripts/corpus_etl.py</b> · скилл <b>.claude/skills/corpus-etl</b> · выходы <b>corpus/ph0_segtree.sqlite</b>, <b>corpus/dp_slice.sqlite</b></p>
         <ul>
-          <li>Срезы по темам с непустым editorial: дерево отрезков, dp, бинпоиск, графы (<span class="mono">graphs</span>) и теория чисел (<span class="mono">number theory</span>); рейтинг 1500–1900.</li>
-          <li>Проверено: 215 + 270 + 188 + 147 + 124 задач, 0 пустых editorial, 0 потерь атрибуции, 0 дублей по <span class="mono">(contest_id, index)</span>.</li>
+          <li>Шесть тематических срезов с непустым editorial: дерево отрезков, dp, бинпоиск, графы, теория чисел и строки (<span class="mono">strings</span>); рейтинг 1500–1900.</li>
+          <li>Каждый срез проверен: непустой editorial, атрибуция source/license, без дублей по <span class="mono">(contest_id, index)</span>.</li>
           <li>Конвейер масштабирования отлажен — добавление новой темы повторяет тот же путь (срез → курирование → граф).</li>
         </ul>
       </div>
@@ -196,7 +196,7 @@
         <p>Из материала задачи (editorial + эталон) LLM-куратор делает <b>карточку приёма</b> — переиспользуемое описание техники, а не разбор задачи. Поток: субагент <b>curator</b> → метрики через <b>proxy_metrics.py</b> → субагент <b>reviewer</b> (accept/revise).</p>
         <p class="files">скилл <b>.claude/skills/pattern-card</b> · агенты <b>curator</b>, <b>reviewer</b> · <b>scripts/proxy_metrics.py</b> · vault <b>cards/</b></p>
         <ul>
-          <li>Принято 18 карточек: дерево отрезков (4), dp (хаб + 4), бинпоиск, графы (хаб + 3) и теория чисел (хаб + решето, модарифметика, gcd-разности).</li>
+          <li>Принято 22 карточки: дерево отрезков (4), dp (хаб + 4), бинпоиск, графы (хаб + 3), теория чисел (хаб + 3) и строки (хаб + хеширование, префикс-функция/KMP, Z-функция).</li>
           <li>Прокси-метрики «скорость написания / лёгкость отладки» — только из <span class="mono">proxy_metrics.py</span>, помечены <span class="mono">estimate</span>.</li>
         </ul>
       </div>
@@ -330,7 +330,11 @@ python rag/retrieve.py search "сумма на отрезке с обновле�
 │   ├── <span class="g">number-theory-foundations.md</span>      <span class="t">accept · хаб</span>
 │   ├── <span class="g">sieve-eratosthenes.md</span>             <span class="t">accept</span>
 │   ├── <span class="g">modular-arithmetic.md</span>             <span class="t">accept</span>
-│   └── <span class="g">gcd-difference-trick.md</span>           <span class="t">accept</span>
+│   ├── <span class="g">gcd-difference-trick.md</span>           <span class="t">accept</span>
+│   ├── <span class="g">string-matching-foundations.md</span>    <span class="t">accept · хаб</span>
+│   ├── <span class="g">string-hashing.md</span>                 <span class="t">accept</span>
+│   ├── <span class="g">prefix-function-kmp.md</span>            <span class="t">accept</span>
+│   └── <span class="g">z-function.md</span>                     <span class="t">accept</span>
 ├── rag/             <span class="c"># L3: pgvector + retrieval</span>
 │   ├── schema.sql · common.py · embed_cards.py · retrieve.py
 │   ├── build_graph.py · export_graph.py   <span class="c"># L4: граф техник + визуализация</span>
