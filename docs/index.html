@@ -115,9 +115,9 @@
     <p class="sub">Курируемая база <b>эффективных приёмов</b> из лицензированных корпусов Codeforces → карточки приёмов (Obsidian + pgvector) → выдача в продукт <b>AlgoQuest Coach</b> через API-границу. Curator строит знание — Coach его потребляет.</p>
     <div class="pills">
       <span class="pill">фаза: <b>после PH-0 · масштабирование выполнено</b></span>
-      <span class="pill">темы: <b>8 тем · 7 связных кластеров</b></span>
-      <span class="pill">корпус: <b>8 тематических срезов</b></span>
-      <span class="pill">карточек принято: <b>27</b></span>
+      <span class="pill">темы: <b>8 тем · базовый и продвинутый dp</b></span>
+      <span class="pill">корпус: <b>9 тематических срезов</b></span>
+      <span class="pill">карточек принято: <b>30</b></span>
       <span class="pill">язык: <b>RU primary</b></span>
       <span class="pill">лицензия данных: <b>CC BY 4.0</b></span>
     </div>
@@ -196,7 +196,7 @@
         <p>Из материала задачи (editorial + эталон) LLM-куратор делает <b>карточку приёма</b> — переиспользуемое описание техники, а не разбор задачи. Поток: субагент <b>curator</b> → метрики через <b>proxy_metrics.py</b> → субагент <b>reviewer</b> (accept/revise).</p>
         <p class="files">скилл <b>.claude/skills/pattern-card</b> · агенты <b>curator</b>, <b>reviewer</b> · <b>scripts/proxy_metrics.py</b> · vault <b>cards/</b></p>
         <ul>
-          <li>Принято 27 карточек в 7 связных кластерах: дерево отрезков (4), dp (хаб + 4), графы (хаб + 3), теория чисел (хаб + 3), строки (хаб + 3), жадность (хаб + 2), два указателя (хаб + скользящее окно); плюс бинпоиск (мост к descent).</li>
+          <li>Принято 30 карточек: дерево отрезков (4), dp — базовый (хаб + 4) и продвинутый (SOS DP, профильное bitmask DP, матричное возведение), графы (хаб + 3), теория чисел (хаб + 3), строки (хаб + 3), жадность (хаб + 2), два указателя (хаб + окно); плюс бинпоиск (мост к descent).</li>
           <li>Прокси-метрики «скорость написания / лёгкость отладки» — только из <span class="mono">proxy_metrics.py</span>, помечены <span class="mono">estimate</span>.</li>
         </ul>
       </div>
@@ -322,6 +322,9 @@ python rag/retrieve.py search "сумма на отрезке с обновле�
 │   ├── <span class="g">dp-interval.md</span>                    <span class="t">accept</span>
 │   ├── <span class="g">dp-on-tree.md</span>                     <span class="t">accept</span>
 │   ├── <span class="g">dp-digit.md</span>                       <span class="t">accept</span>
+│   ├── <span class="g">sos-dp.md</span>                         <span class="t">accept · adv</span>
+│   ├── <span class="g">profile-bitmask-dp.md</span>             <span class="t">accept · adv</span>
+│   ├── <span class="g">matrix-exponentiation-dp.md</span>       <span class="t">accept · adv</span>
 │   ├── <span class="g">binary-search-on-answer.md</span>        <span class="t">accept</span>
 │   ├── <span class="g">graph-traversal-foundations.md</span>    <span class="t">accept · хаб</span>
 │   ├── <span class="g">dsu-union-find.md</span>                 <span class="t">accept</span>
