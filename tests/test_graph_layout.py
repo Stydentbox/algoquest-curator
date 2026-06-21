@@ -1,4 +1,15 @@
-from graph import layer_nodes, render_graph_html
+from graph import layer_nodes, render_graph_html, cluster_components
+
+
+def test_cluster_components_groups_connected():
+    edges = [("a", "b", "next-step"), ("b", "a", "prerequisite"),   # кластер {a,b}
+             ("c", "d", "alternative"), ("d", "c", "alternative")]  # кластер {c,d}
+    clusters = cluster_components(["a", "b", "c", "d"], edges)
+    assert clusters == [["a", "b"], ["c", "d"]]
+
+
+def test_isolated_node_is_own_cluster():
+    assert cluster_components(["x"], []) == [["x"]]
 
 
 def test_layer_levels_by_prerequisite_depth():

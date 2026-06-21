@@ -87,25 +87,69 @@ def layer_nodes(slugs: list[str], prereq_edges: list[tuple[str, str]]) -> dict[s
     return level
 
 
+def cluster_components(slugs: list[str], edges: list[tuple[str, str, str]]) -> list[list[str]]:
+    """Связные компоненты графа (рёбра как неориентированные) = тематические кластеры.
+    Возвращает список отсортированных кластеров, упорядоченных по первому slug."""
+    parent = {s: s for s in slugs}
+
+    def find(x: str) -> str:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    known = set(slugs)
+    for s, d, _ in edges:
+        if s in known and d in known:
+            parent[find(s)] = find(d)
+
+    groups: dict[str, list[str]] = {}
+    for s in slugs:
+        groups.setdefault(find(s), []).append(s)
+    clusters = [sorted(g) for g in groups.values()]
+    clusters.sort(key=lambda c: c[0])
+    return clusters
+
+
 _EDGE_COLOR = {"prerequisite": "#fbbf24", "next-step": "#38bdf8", "alternative": "#a78bfa"}
 
 
 def render_graph_html(nodes: list[dict], edges: list[tuple[str, str, str]]) -> str:
     """Самодостаточный HTML с inline SVG. nodes: {slug, technique, level}."""
     import html as _html
-    COL_W, ROW_H, NODE_W, NODE_H, MX, MY = 360, 140, 230, 58, 70, 70
-    by_level: dict[int, list[dict]] = {}
-    for n in nodes:
-        by_level.setdefault(n["level"], []).append(n)
+    COL_W, ROW_H, NODE_W, NODE_H, MX, MY = 360, 96, 230, 58, 70, 60
+    BAND_GAP = 44
+    node_by_slug = {n["slug"]: n for n in nodes}
+
+    # Раскладка по тематическим кластерам: каждый кластер — своя горизонтальная полоса,
+    # внутри полосы x = уровень prerequisite (хаб слева), y — стек узлов уровня.
+    clusters = cluster_components([n["slug"] for n in nodes], edges)
     pos: dict[str, tuple[int, int]] = {}
-    for lvl, ns in by_level.items():
-        # tie-break внутри уровня: по сложности (order), затем по slug (спека, разд. E)
-        for i, n in enumerate(sorted(ns, key=lambda x: (x.get("order", 0), x["slug"]))):
-            x = MX + lvl * COL_W
-            y = MY + i * ROW_H
-            pos[n["slug"]] = (x, y)
-    width = MX * 2 + (max(by_level) if by_level else 0) * COL_W + NODE_W
-    height = MY * 2 + (max((len(v) for v in by_level.values()), default=1) - 1) * ROW_H + NODE_H
+    bands: list[tuple[int, int]] = []        # (y_top, y_bottom) каждой полосы — для разделителей
+    y_cursor = MY
+    max_level = 0
+    for cluster in clusters:
+        by_lvl: dict[int, list[dict]] = {}
+        for slug in cluster:
+            n = node_by_slug[slug]
+            by_lvl.setdefault(n["level"], []).append(n)
+        band_rows = max((len(v) for v in by_lvl.values()), default=1)
+        for lvl, ns in by_lvl.items():
+            max_level = max(max_level, lvl)
+            # tie-break внутри уровня: по сложности (order), затем по slug (спека, разд. E)
+            for i, n in enumerate(sorted(ns, key=lambda x: (x.get("order", 0), x["slug"]))):
+                pos[n["slug"]] = (MX + lvl * COL_W, y_cursor + i * ROW_H)
+        bands.append((y_cursor - BAND_GAP // 2, y_cursor + band_rows * ROW_H - ROW_H + NODE_H + BAND_GAP // 2))
+        y_cursor += band_rows * ROW_H + BAND_GAP
+    width = MX * 2 + max_level * COL_W + NODE_W
+    height = y_cursor - BAND_GAP + MY
+
+    # тонкие разделители между полосами-кластерами
+    svg_bands = []
+    for _, y_bottom in bands[:-1]:
+        svg_bands.append(
+            f'<line x1="{MX // 2}" y1="{y_bottom}" x2="{width - MX // 2}" y2="{y_bottom}" '
+            f'stroke="#22304f" stroke-width="1" stroke-dasharray="2 6"/>')
 
     svg_edges = []
     for s, d, t in edges:
@@ -151,6 +195,7 @@ def render_graph_html(nodes: list[dict], edges: list[tuple[str, str, str]]) -> s
 <h1>Граф техник — L4 <a href="index.html">← к автодоку</a></h1>
 {legend}
 <div class="wrap"><svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Граф техник">
+{''.join(svg_bands)}
 {''.join(svg_edges)}
 {''.join(svg_nodes)}
 </svg></div>
