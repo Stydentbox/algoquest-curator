@@ -280,6 +280,18 @@ python rag/retrieve.py search "сумма на отрезке с обновле�
     <h3>L5 — API-хук для Coach</h3>
     <div class="cmd"><button class="copy" type="button">copy</button><pre>uvicorn integrations.coach_hook:app --port 8077</pre></div>
     <p class="note">Секреты (пароль БД, DSN) живут в <span class="mono">.env</span> и не коммитятся. В документации — только имена переменных окружения.</p>
+
+    <h3>Возобновление сессии</h3>
+    <p class="lead">Данные БД сохраняются в docker-volume <span class="mono">curator_pg</span> — после остановки контейнера переиндексация не нужна. Чтобы продолжить с того же места:</p>
+    <div class="cmd"><button class="copy" type="button">copy</button><pre><span class="cmt"># 1. поднять окружение L3/L4 (переменные уже в .env)</span>
+docker compose up -d curator-db   <span class="cmt"># дождаться healthy</span>
+.venv\Scripts\activate
+<span class="cmt"># 2. проверить, что всё на месте</span>
+python -m pytest tests/ -q        <span class="cmt"># ожидается 15 passed</span>
+python rag/retrieve.py search "..."
+<span class="cmt"># 3. при изменении карточек — пересобрать граф и визуализацию</span>
+python rag/embed_cards.py &amp;&amp; python rag/build_graph.py &amp;&amp; python rag/export_graph.py</pre></div>
+    <p class="note">Добавление новой темы повторяет конвейер: срез L1 → курирование (curator→reviewer) → метрики → эмбеддинг → граф → автодок → ветка/PR. Перед остановкой — <span class="mono">docker compose stop curator-db</span>.</p>
   </section>
 
   <section id="invariants">
