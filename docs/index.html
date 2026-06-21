@@ -223,11 +223,14 @@
         <span class="chev">▶</span>
         <span class="ltag">L4</span><span class="lname">Граф техник</span>
         <span class="lspace"></span>
-        <span class="badge b-todo">TODO · вторая волна</span>
+        <span class="badge b-done">готово</span>
       </summary>
       <div class="lbody">
-        <p>Связи «предыдущий/следующий приём», навигация «следующего шага» поверх карточек. Заготовка уже видна в полях <span class="mono">prerequisites</span> и <span class="mono">representative_problems</span> карточек.</p>
-        <ul><li>Не начинается до гейта PH-0 (инвариант о слоистом MVP).</li></ul>
+        <p>Типизированные связи между приёмами (<span class="mono">prerequisite</span> / <span class="mono">next-step</span> / <span class="mono">alternative</span>) — источник истины во frontmatter карточек, граф собирается в Postgres.</p>
+        <p class="files"><b>rag/graph.py</b> (чистые функции) · <b>rag/build_graph.py</b> · <b>rag/export_graph.py</b> · таблица <span class="mono">technique_edges</span></p>
+        <ul>
+          <li>Граф собран в Postgres (<span class="mono">technique_edges</span>), визуализация — <a href="graph.html">graph.html</a>; <span class="mono">recommend()</span> отдаёт <span class="mono">next_techniques</span>.</li>
+        </ul>
       </div>
     </details>
 
@@ -315,10 +318,13 @@ python rag/retrieve.py search "сумма на отрезке с обновле�
 │   └── <span class="g">fenwick-tree-bit.md</span>               <span class="t">accept</span>
 ├── rag/             <span class="c"># L3: pgvector + retrieval</span>
 │   ├── schema.sql · common.py · embed_cards.py · retrieve.py
+│   ├── build_graph.py · export_graph.py   <span class="c"># L4: граф техник + визуализация</span>
+│   └── graph.py        <span class="c"># L4: чистые функции графа</span>
 ├── integrations/
 │   └── <b>coach_hook.py</b>     <span class="c"># L5: FastAPI /recommend (Coach — клиент)</span>
 └── docs/
-    └── <b>index.html</b>        <span class="c"># этот файл (автодок)</span>
+    ├── <b>index.html</b>        <span class="c"># этот файл (автодок)</span>
+    └── <b>graph.html</b>        <span class="c"># L4: визуализация графа техник</span>
     </div>
   </section>
 
