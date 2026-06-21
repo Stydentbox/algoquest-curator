@@ -5,6 +5,9 @@ tags: ["data structures", "segment tree"]
 prerequisites: ["рекурсия", "двоичное дерево", "ассоциативная операция"]
 difficulty_range: [1500, 1900]
 representative_problems: ["339/D"]
+prerequisite_techniques: []
+next_steps: ["segment-tree-lazy-propagation", "segment-tree-descent"]
+alternatives: ["fenwick-tree-bit"]
 source: "open-r1/codeforces"
 license: "CC BY 4.0"
 lang_primary: "ru"

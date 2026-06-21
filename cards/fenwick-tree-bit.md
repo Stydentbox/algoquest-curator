@@ -5,6 +5,9 @@ tags: ["data structures", "fenwick tree", "prefix sums"]
 prerequisites: ["префиксные суммы", "двоичное представление числа (lowbit)", "сжатие координат"]
 difficulty_range: [1800, 1900]
 representative_problems: ["1042/D", "1311/F", "1227/D2"]
+prerequisite_techniques: []
+next_steps: []
+alternatives: ["segment-tree-point-update"]
 source: "open-r1/codeforces"
 license: "CC BY 4.0"
 lang_primary: "ru"

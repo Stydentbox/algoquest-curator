@@ -5,6 +5,9 @@ tags: ["data structures", "segment tree", "lazy propagation"]
 prerequisites: ["дерево отрезков (точечное обновление)", "рекурсия", "push-down / отложенные метки", "ассоциативная операция"]
 difficulty_range: [1700, 2100]
 representative_problems: ["1477/B"]
+prerequisite_techniques: ["segment-tree-point-update"]
+next_steps: []
+alternatives: []
 source: "open-r1/codeforces"
 license: "CC BY 4.0"
 lang_primary: "ru"
