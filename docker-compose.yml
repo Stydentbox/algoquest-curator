@@ -1,0 +1,29 @@
+# docker-compose.yml — БД слоя L3 (pgvector) для AlgoQuest Curator.
+# Порт 5433, чтобы не конфликтовать с существующим pgvector (EDU RAG).
+# Пароль берётся из .env (CURATOR_DB_PASSWORD) — секреты в репозиторий не коммитятся.
+#
+#   cp .env.example .env   &&  отредактируй пароль
+#   docker compose up -d curator-db
+#   psql "$PG_DSN" -f rag/schema.sql
+
+services:
+  curator-db:
+    image: pgvector/pgvector:pg17
+    container_name: algoquest-curator-db
+    environment:
+      POSTGRES_DB: algoquest
+      POSTGRES_USER: curator
+      POSTGRES_PASSWORD: ${CURATOR_DB_PASSWORD:?set CURATOR_DB_PASSWORD in .env}
+    ports:
+      - "5433:5432"
+    volumes:
+      - curator_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U curator -d algoquest"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  curator_pg:

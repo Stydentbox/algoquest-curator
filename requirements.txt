@@ -1,0 +1,18 @@
+# CP Pattern Engine — зависимости по слоям
+
+# L1 corpus ETL
+datasets>=2.18
+
+# L2 pattern cards (proxy_metrics — только stdlib)
+PyYAML>=6.0
+
+# L3 RAG (эмбеддинги + pgvector retrieval)
+requests>=2.31
+psycopg2-binary>=2.9
+
+# L5 хук в Coach (API-граница)
+fastapi>=0.110
+uvicorn>=0.29
+
+# Эмбеддер — локальная модель через Ollama (nomic-embed-text, dim=768),
+# отдельной pip-зависимости не требует.
