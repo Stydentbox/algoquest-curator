@@ -31,7 +31,9 @@
    паттернов» — вне области. Маленький fine-tune эмбеддера под поиск допустим только
    после MVP и только по отдельному решению.
 5. **Слоистый MVP, без scope creep.** Порядок: корпус → карточки → RAG → интеграция;
-   граф техник — отдельной волной. Нельзя начинать L4/граф раньше, чем пройден гейт PH-0.
+   граф техник — отдельной волной. Гейт PH-0 **пройден** (пилот по дереву отрезков принят);
+   слои **L1–L5 и граф техник L4 реализованы**. Новые крупные волны — по-прежнему по
+   отдельному решению, не раньше явного гейта.
 6. **Атрибуция лицензий обязательна.** Каждая запись корпуса хранит поле источника и
    лицензии. Вывод, использующий данные, сохраняет атрибуцию.
 7. **Первичный язык — RU.** RO и EN — вторичные. Технические термины — через общий
@@ -64,17 +66,23 @@ cp-pattern-engine/
 ├── data/                          # сырые датасеты (gitignored)
 ├── corpus/                        # L1: нормализованная схема (SQLite/Parquet)
 ├── cards/                         # L2/L3: Obsidian vault (_template.md + карточки)
-├── rag/                           # L3: pgvector + retrieval
-│   ├── schema.sql                 #   таблица pattern_cards (vector 768)
+├── rag/                           # L3: pgvector + retrieval · L4: граф техник
+│   ├── schema.sql                 #   таблицы pattern_cards (vector 768), technique_edges (L4)
 │   ├── common.py                  #   конфиг, эмбеддинг через Ollama, парсинг карточек
 │   ├── embed_cards.py             #   индексация карточек в pgvector
-│   └── retrieve.py                #   search() и recommend()
+│   ├── retrieve.py                #   search() и recommend() (+ next_techniques из графа)
+│   ├── graph.py                   # L4: чистые функции графа (extract/validate/layout/render)
+│   ├── build_graph.py             # L4: сборка графа из frontmatter → technique_edges
+│   └── export_graph.py            # L4: генерация docs/graph.html (inline SVG)
 └── integrations/                  # L5: API-граница для Coach
     └── coach_hook.py              #   FastAPI /recommend (Coach — клиент)
 ```
 
 > `docs/index.html` — интерактивная автодокументация проекта (генерируется по скиллу
-> `project-doc`). `KICKOFF.md` — стартовый промпт для Claude Code.
+> `project-doc`); `docs/graph.html` — визуализация графа техник (L4). `KICKOFF.md` —
+> стартовый промпт для Claude Code.
+> Рёбра графа L4 — типизированные (`prerequisite` / `next-step` / `alternative`), источник
+> истины — поля frontmatter карточек (`prerequisite_techniques` / `next_steps` / `alternatives`).
 
 ---
 
@@ -123,5 +131,5 @@ cp-pattern-engine/
 - Не писать скрейпер Codeforces.
 - Не считать рантайм первичной мерой качества приёма.
 - Не запускать обучение генеративной модели.
-- Не начинать граф/L4 до прохождения гейта PH-0.
+- Не начинать новые крупные слои/волны без явного решения (гейт PH-0 пройден, граф L4 реализован).
 - Не выдавать прокси-оценки за измеренные факты.
