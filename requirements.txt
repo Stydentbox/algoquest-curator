@@ -19,3 +19,10 @@ uvicorn>=0.29
 
 # Эмбеддер — локальная модель через Ollama (nomic-embed-text, dim=768),
 # отдельной pip-зависимости не требует.
+
+# Retrieval v2 — eval harness + cross-encoder reranker
+PyYAML>=6.0                  # golden_set.yaml (уже выше, продублировано для ясности секции)
+# Кросс-энкодер реранкер (heavy: тянет torch + ~2ГБ весов bge-reranker-v2-m3; GPU желателен — R1).
+FlagEmbedding>=1.2
+# FlagEmbedding несовместим с transformers 5.x (там удалён tokenizer.prepare_for_model).
+transformers>=4.44,<5
