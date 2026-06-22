@@ -6,7 +6,7 @@ prerequisites: ["бордер (префикс=суффикс)", "период с
 difficulty_range: [1500, 1900]
 representative_problems: ["1137/B"]
 prerequisite_techniques: ["string-matching-foundations"]   # slug'и техник, которые надо знать ДО этой (граф L4)
-next_steps: []                # slug'и усложнений/продолжений (граф L4)
+next_steps: ["aho-corasick"]  # slug'и усложнений/продолжений (граф L4)
 alternatives: []              # slug'и альтернативных приёмов для похожих задач (граф L4)
 source: "open-r1/codeforces"
 license: "CC BY 4.0"

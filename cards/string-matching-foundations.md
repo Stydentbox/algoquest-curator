@@ -6,7 +6,7 @@ prerequisites: ["индексация подстрок", "префиксы и с
 difficulty_range: [800, 1500]
 representative_problems: ["1137/B"]
 prerequisite_techniques: []
-next_steps: ["string-hashing", "prefix-function-kmp", "z-function"]
+next_steps: ["string-hashing", "prefix-function-kmp", "z-function", "trie-prefix-tree", "manacher-palindromes"]
 alternatives: []
 source: "CP-Algorithms"
 license: "CC BY-SA 4.0"
