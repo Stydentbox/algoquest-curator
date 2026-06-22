@@ -6,7 +6,7 @@ prerequisites: ["компоненты связности", "амортизаци
 difficulty_range: [1600, 1900]
 representative_problems: ["1213/G"]
 prerequisite_techniques: ["graph-traversal-foundations"]
-next_steps: []
+next_steps: ["mst-kruskal"]
 alternatives: []
 source: "open-r1/codeforces"
 license: "CC BY 4.0"

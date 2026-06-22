@@ -6,7 +6,7 @@ prerequisites: ["список смежности", "очередь и стек",
 difficulty_range: [800, 1500]
 representative_problems: ["689/B", "1259/E"]
 prerequisite_techniques: []
-next_steps: ["dsu-union-find", "dijkstra-shortest-paths", "topological-sort"]
+next_steps: ["dsu-union-find", "dijkstra-shortest-paths", "topological-sort", "floyd-warshall", "bridges-articulation", "scc-condensation"]
 alternatives: []
 source: "CP-Algorithms"
 license: "CC BY-SA 4.0"
@@ -76,5 +76,7 @@ void dfs(int v) {            // обход в глубину; рекурсия =
 ## Похожие задачи / следующий шаг
 - Следующие шаги графа — конкретные приёмы поверх обходов:
   [[dijkstra-shortest-paths]] (взвешенные кратчайшие пути), [[topological-sort]]
-  (порядок на DAG), [[dsu-union-find]] (объединение компонент без явного обхода).
+  (порядок на DAG), [[dsu-union-find]] (объединение компонент без явного обхода),
+  [[floyd-warshall]] (все пары кратчайших), [[bridges-articulation]] (мосты/точки
+  сочленения), [[scc-condensation]] (сильно связные компоненты → конденсация-DAG).
 - [[689-B]], [[1259-E]] — где базовый BFS/DFS решает задачу напрямую.
