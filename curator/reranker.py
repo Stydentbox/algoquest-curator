@@ -2,8 +2,15 @@
 
 
 class FlagReranker:
-    def __init__(self, model: str = "BAAI/bge-reranker-v2-m3", use_fp16: bool = True):
+    def __init__(self, model: str = "BAAI/bge-reranker-v2-m3", use_fp16: bool | None = None):
         from FlagEmbedding import FlagReranker as _FR  # lazy: heavy torch import
+        if use_fp16 is None:
+            # fp16 is a big win on CUDA but EMULATED (10-50x slower) on CPU — auto-detect.
+            try:
+                import torch
+                use_fp16 = torch.cuda.is_available()
+            except Exception:
+                use_fp16 = False
         self._m = _FR(model, use_fp16=use_fp16)
         self.name = model
 

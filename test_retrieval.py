@@ -1,0 +1,181 @@
+"""
+test_retrieval.py — property-тесты + регресс-гейт (запускается и в CI).
+
+Делится на две группы:
+  PROPERTY — инварианты архитектуры (не зависят от «правильности» ранга):
+      • длинный запрос (длиннее окна эмбеддера) не роняет пайплайн и деградирует
+        ограниченно;
+      • детерминизм: один запрос дважды → идентичный результат;
+      • бюджет латентности (p95).
+  REGRESSION/GATE — пороги на golden-set; именно это блокирует merge в CI.
+
+ВАЖНО про пороги: их НЕЛЬЗЯ выставлять «на глаз» до первого зелёного baseline.
+Сначала прогоните активный конфиг, посмотрите числа, и зафиксируйте FLOOR чуть
+ниже достигнутого. До калибровки регресс-тесты помечены skip (FLOOR = -1).
+
+Запуск:  pytest test_retrieval.py -v
+"""
+from __future__ import annotations
+import os
+import statistics
+import time
+
+import pytest
+
+from eval_harness import (
+    PipelineConfig, load_golden, run_config,
+    recall_at_k, ndcg_at_k,
+)
+
+# ---------------------------------------------------------------------------
+# КОНФИГ ТЕСТОВ  (калибруется после первого baseline-прогона)
+# ---------------------------------------------------------------------------
+LATENCY_P95_BUDGET_S = float(os.environ.get("LATENCY_P95_BUDGET_S", "1.5"))  # p95 SLA (GPU-target)
+OVERLONG_NDCG_FLOOR  = 0.30         # длинный запрос не должен проваливаться в ноль
+MAX_DEGRADATION      = 0.40         # допустимая просадка nDCG: длинный vs его «ядро»
+
+# Пороги регресс-гейта. -1 = не откалибровано (тест будет skip).
+RECALL10_FLOOR = {"long_ru": -1, "crosslang": -1}
+NDCG10_FLOOR   = {"long_ru": -1}
+
+# Hard-negative, который не должен доминировать (история: dp-foundations).
+HARD_NEG_QID  = "long_ru_dp_digit"
+HARD_NEG_CARD = 300                 # id карточки dp-foundations
+
+
+# ---------------------------------------------------------------------------
+# FIXTURES — подставьте реальные адаптеры (см. ADAPTERS в eval_harness.py).
+# Пока адаптеры не подключены, тесты, требующие живого пайплайна, skip-аются.
+# ---------------------------------------------------------------------------
+@pytest.fixture(scope="session")
+def golden():
+    return load_golden("golden_set.yaml")
+
+
+@pytest.fixture(scope="session")
+def pipeline() -> PipelineConfig | None:
+    if not all(os.environ.get(k) for k in ("PG_DSN", "OLLAMA_HOST", "ACTIVE_EMBED_MODEL")):
+        return None
+    from eval_harness import build_configs
+    configs, _ = build_configs()
+    return next(c for c in configs if c.name == "active_hybrid_rerank")
+
+
+def _require(pipeline):
+    if pipeline is None:
+        pytest.skip("Пайплайн не подключён: реализуйте адаптеры и fixture `pipeline`.")
+
+
+def _golden_is_labeled(pipeline, golden) -> bool:
+    """True only if golden rel-ids actually resolve in the live pipeline (real card_ids).
+    The shipped golden uses placeholder ids → returns False → label-dependent asserts skip."""
+    q = next((g for g in golden if g.bucket == "long_ru"), golden[0])
+    _, final = pipeline.retrieve(q.text)
+    return bool(set(final) & set(q.rel))
+
+
+# ===========================================================================
+# PROPERTY
+# ===========================================================================
+
+def test_overlong_query_does_not_crash_and_degrades_gracefully(pipeline, golden):
+    """Запрос длиннее окна эмбеддера: не падаем + деградация ограничена.
+    Сравниваем длинную версию с её коротким «ядром» (тот же смысл, тот же rel)."""
+    _require(pipeline)
+    core = next(q for q in golden if q.bucket == "long_ru")
+    # «Раздуваем» запрос мусорным, но тематическим хвостом — заведомо длиннее окна.
+    bloat = (" Дополнительные пояснения и уточнения к условию задачи." * 400)
+    long_text = core.text + bloat
+
+    _, final_core = pipeline.retrieve(core.text)
+    _, final_long = pipeline.retrieve(long_text)        # не должно бросить исключение
+
+    # INVARIANTS (label-free): не падаем, непустой результат, ограниченная деградация
+    # по ПЕРЕСЕЧЕНИЮ множеств (Jaccard top-10 core↔long) — не зависит от разметки golden.
+    assert final_long, "Пустой результат на длинном запросе"
+    if final_core:
+        a, b = set(final_core[:10]), set(final_long[:10])
+        jac = len(a & b) / max(1, len(a | b))
+        assert jac >= (1 - MAX_DEGRADATION), (
+            f"Set-overlap core↔long {jac:.0%} < {(1 - MAX_DEGRADATION):.0%} "
+            f"— окно эмбеддера/чанкинг под вопросом")
+
+    # АБСОЛЮТНЫЙ nDCG-floor — это gate-критерий, осмыслен только на РАЗМЕЧЕННОМ golden:
+    if _golden_is_labeled(pipeline, golden):
+        nd_long = ndcg_at_k(final_long, core.rel, 10)
+        assert nd_long >= OVERLONG_NDCG_FLOOR, f"nDCG длинного запроса просел до {nd_long:.3f}"
+
+
+def test_determinism(pipeline, golden):
+    """Один и тот же запрос дважды → идентичный порядок результатов."""
+    _require(pipeline)
+    q = golden[0]
+    _, a = pipeline.retrieve(q.text)
+    _, b = pipeline.retrieve(q.text)
+    assert a == b, "Недетерминированный результат — проверьте temp=0 и стабильность HNSW/реранкера"
+
+
+def test_latency_budget(pipeline, golden):
+    """p95 латентности retrieve() в пределах бюджета.
+    SLA целится в GPU-раннер (CI: self-hosted gpu); кросс-энкодер на CPU без CUDA
+    физически не уложится в 1.5s, поэтому на не-GPU пропускаем (порог не ослабляется —
+    он остаётся в силе там, где применим). Бюджет переопределяется env LATENCY_P95_BUDGET_S."""
+    _require(pipeline)
+    try:
+        import torch
+        on_gpu = torch.cuda.is_available()
+    except Exception:
+        on_gpu = False
+    if not on_gpu:
+        pytest.skip(f"латентный SLA {LATENCY_P95_BUDGET_S}s целится в GPU; на CPU не меряем")
+    timings = []
+    for q in golden:
+        t0 = time.perf_counter()
+        pipeline.retrieve(q.text)
+        timings.append(time.perf_counter() - t0)
+    timings.sort()
+    p95 = timings[int(0.95 * (len(timings) - 1))]
+    assert p95 <= LATENCY_P95_BUDGET_S, f"p95={p95:.2f}s > бюджета {LATENCY_P95_BUDGET_S}s"
+
+
+# ===========================================================================
+# REGRESSION / GATE
+# ===========================================================================
+
+def _bucket_mean(rows, bucket, attr):
+    vals = [getattr(r, attr) for r in rows if r.bucket == bucket]
+    return statistics.mean(vals) if vals else 0.0
+
+
+@pytest.mark.parametrize("bucket,floor", list(RECALL10_FLOOR.items()))
+def test_gate_recall_floor(pipeline, golden, bucket, floor):
+    """Recall@10 стадии 1 не ниже порога на критичных бакетах (потолок recall)."""
+    _require(pipeline)
+    if floor < 0:
+        pytest.skip(f"RECALL10_FLOOR[{bucket}] не откалиброван")
+    rows = run_config(pipeline, golden)
+    got = _bucket_mean(rows, bucket, "recall10_stage1")
+    assert got >= floor, f"recall@10(s1) {bucket}={got:.3f} < {floor}"
+
+
+@pytest.mark.parametrize("bucket,floor", list(NDCG10_FLOOR.items()))
+def test_gate_ndcg_floor(pipeline, golden, bucket, floor):
+    """nDCG@10 после rerank не ниже порога на целевом бакете."""
+    _require(pipeline)
+    if floor < 0:
+        pytest.skip(f"NDCG10_FLOOR[{bucket}] не откалиброван")
+    rows = run_config(pipeline, golden)
+    got = _bucket_mean(rows, bucket, "ndcg10")
+    assert got >= floor, f"nDCG@10 {bucket}={got:.3f} < {floor}"
+
+
+def test_gate_hard_negative_not_dominant(pipeline, golden):
+    """История с dp-foundations: hard-negative не должен стоять первым."""
+    _require(pipeline)
+    if not _golden_is_labeled(pipeline, golden):
+        pytest.skip("golden-set не размечен реальными card_id — gate откладывается")
+    q = next((g for g in golden if g.qid == HARD_NEG_QID), None)
+    if q is None:
+        pytest.skip(f"Нет запроса {HARD_NEG_QID} в golden-set")
+    _, final = pipeline.retrieve(q.text)
+    assert final and final[0] != HARD_NEG_CARD, "Hard-negative dp-foundations снова доминирует"
