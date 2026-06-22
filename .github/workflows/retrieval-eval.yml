@@ -1,0 +1,55 @@
+# .github/workflows/retrieval-eval.yml
+#
+# Гейт блокирует merge, если property-тесты или пороги golden-set нарушены.
+# ВАЖНО: живому пайплайну нужны pgvector + Ollama (+GPU для bge-m3/реранкера),
+# чего на github-hosted раннерах нет. Поэтому целимся в SELF-HOSTED раннер
+# (ваши GPU-серверы). Альтернатива для облачного раннера — гонять только
+# метрики/property на засиженной фикстуре-БД без GPU-моделей.
+
+name: retrieval-eval
+
+on:
+  pull_request:
+    paths:
+      - "curator/**"
+      - "eval_harness.py"
+      - "test_retrieval.py"
+      - "golden_set.yaml"
+  workflow_dispatch: {}
+
+jobs:
+  gate:
+    runs-on: [self-hosted, gpu]          # раннер с доступом к pgvector + Ollama
+    timeout-minutes: 20
+    env:
+      PG_DSN: ${{ secrets.PG_DSN }}      # postgresql://...:5433/algoquest
+      OLLAMA_HOST: http://localhost:11434
+      ACTIVE_EMBED_MODEL: bge-m3
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: pip install -r requirements.txt pytest pyyaml psycopg
+
+      - name: Sanity — модели подняты
+        run: |
+          curl -fsS "$OLLAMA_HOST/api/tags" > /dev/null
+          curl -fsS "$OLLAMA_HOST/api/tags" | grep -q "$ACTIVE_EMBED_MODEL"
+
+      - name: Property + regression gate
+        run: pytest test_retrieval.py -v --maxfail=1
+
+      - name: Ablation-отчёт (информативно, не блокирует)
+        if: always()
+        run: python eval_harness.py | tee ablation_report.txt
+
+      - name: Сохранить отчёт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ablation-report
+          path: ablation_report.txt
