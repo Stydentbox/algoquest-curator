@@ -122,6 +122,45 @@ def _print_report(res: dict) -> None:
     print("  " + ", ".join(res["unmatched"]))
 
 
+def build_golden_set(queries: list[dict], mapping: dict[str, int]) -> tuple[list[dict], list[str]]:
+    """Translate relevant_techniques -> relevant {card_id: grade} via confirmed mapping.
+    Max grade wins on collision (two techniques -> same card). Drop queries with no resolved
+    relevant card (cannot be evaluated against this corpus). Returns (built, dropped_qids)."""
+    out, dropped = [], []
+    for q in queries:
+        rel: dict[int, int] = {}
+        for tech, grade in (q.get("relevant_techniques") or {}).items():
+            cid = mapping.get(tech)
+            if cid is None:
+                continue
+            rel[cid] = max(rel.get(cid, 0), int(grade))
+        if not rel:
+            dropped.append(q["id"])
+            continue
+        entry = {"id": q["id"], "bucket": q["bucket"], "text": q["text"].strip(), "relevant": rel}
+        hn = sorted({mapping[t] for t in (q.get("hard_negatives") or []) if t in mapping})
+        if hn:
+            entry["hard_negatives"] = hn   # ignored by eval_harness; kept for Phase D / docs
+        out.append(entry)
+    return out, dropped
+
+
+def build(queries_path: str = "golden_queries.yaml",
+          mapping_path: str = "golden_mapping.confirmed.yaml",
+          out_path: str = "golden_set.yaml") -> dict:
+    queries = yaml.safe_load(open(queries_path, encoding="utf-8"))["queries"]
+    mapping = yaml.safe_load(open(mapping_path, encoding="utf-8"))["mapping"]
+    built, dropped = build_golden_set(queries, mapping)
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write("# golden_set.yaml — СГЕНЕРИРОВАН build_golden.py build из golden_queries.yaml\n")
+        f.write("# + golden_mapping.confirmed.yaml. Не править вручную; правь источник + маппинг.\n")
+        yaml.safe_dump({"queries": built}, f, allow_unicode=True, sort_keys=False)
+    by_bucket: dict[str, int] = {}
+    for e in built:
+        by_bucket[e["bucket"]] = by_bucket.get(e["bucket"], 0) + 1
+    return {"built": len(built), "dropped": len(dropped), "dropped_qids": dropped, "by_bucket": by_bucket}
+
+
 def propose(conn, queries_path: str = "golden_queries.yaml") -> dict:
     queries = yaml.safe_load(open(queries_path, encoding="utf-8"))["queries"]
     cards = load_cards(conn)
@@ -134,8 +173,15 @@ def propose(conn, queries_path: str = "golden_queries.yaml") -> dict:
 if __name__ == "__main__":
     from db import connect  # type: ignore
     cmd = sys.argv[1] if len(sys.argv) > 1 else "propose"
+    if cmd == "build":
+        stats = build()
+        print(f"built {stats['built']} queries -> golden_set.yaml; dropped {stats['dropped']} (unresolved)")
+        print("by bucket:", stats["by_bucket"])
+        if stats["dropped_qids"]:
+            print("dropped:", ", ".join(stats["dropped_qids"]))
+        sys.exit(0)
     if cmd != "propose":
-        sys.exit("Phase A: только `propose`. Сборка golden_set.yaml — Phase B (после подтверждения маппинга).")
+        sys.exit("usage: build_golden.py [propose|build]")
     res = propose(connect())
     _print_report(res)
     # human-editable proposal artifact; mapping = matched (+ review entries the human keeps)
