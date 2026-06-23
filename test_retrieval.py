@@ -34,13 +34,14 @@ LATENCY_P95_BUDGET_S = float(os.environ.get("LATENCY_P95_BUDGET_S", "1.5"))  # p
 OVERLONG_NDCG_FLOOR  = 0.30         # длинный запрос не должен проваливаться в ноль
 MAX_DEGRADATION      = 0.40         # допустимая просадка nDCG: длинный vs его «ядро»
 
-# Пороги регресс-гейта. -1 = не откалибровано (тест будет skip).
-RECALL10_FLOOR = {"long_ru": -1, "crosslang": -1}
-NDCG10_FLOOR   = {"long_ru": -1}
+# Пороги регресс-гейта. Phase D: откалиброваны по GPU-baseline (observed − ~1 CI-half-width,
+# см. docs/retrieval-v2-phase-d-gates.md). -1 = не откалибровано (тест будет skip).
+RECALL10_FLOOR = {"long_ru": 0.70, "crosslang": 0.85}   # observed 0.804 / 0.950
+NDCG10_FLOOR   = {"long_ru": 0.55}                       # observed 0.666 (после rerank)
 
 # Hard-negative, который не должен доминировать (история: dp-foundations).
 HARD_NEG_QID  = "long_ru_dp_digit"
-HARD_NEG_CARD = 300                 # id карточки dp-foundations
+HARD_NEG_CARD = 10                  # id карточки dp-foundations (реальный, не placeholder)
 
 
 # ---------------------------------------------------------------------------
@@ -170,12 +171,35 @@ def test_gate_ndcg_floor(pipeline, golden, bucket, floor):
 
 
 def test_gate_hard_negative_not_dominant(pipeline, golden):
-    """История с dp-foundations: hard-negative не должен стоять первым."""
+    """dp-foundations не должен доминировать. НЕвакуумный гейт: доказываем, что приманка
+    реально извлекается и присутствует в выдаче, но релевантная карточка ранжируется выше.
+
+    Проверяет: (1) HARD_NEG_CARD — это dp-foundations; (2) она извлечена в stage1;
+    (3) осталась в final; (4) в final есть хотя бы одна релевантная карточка;
+    (5) лучшая релевантная стоит ВЫШЕ приманки."""
     _require(pipeline)
     if not _golden_is_labeled(pipeline, golden):
         pytest.skip("golden-set не размечен реальными card_id — gate откладывается")
     q = next((g for g in golden if g.qid == HARD_NEG_QID), None)
     if q is None:
         pytest.skip(f"Нет запроса {HARD_NEG_QID} в golden-set")
-    _, final = pipeline.retrieve(q.text)
-    assert final and final[0] != HARD_NEG_CARD, "Hard-negative dp-foundations снова доминирует"
+
+    # (1) HARD_NEG_CARD действительно dp-foundations (иначе гейт бессмыслен)
+    import psycopg2
+    con = psycopg2.connect(os.environ["PG_DSN"]); cur = con.cursor()
+    cur.execute("SELECT slug FROM cards WHERE id=%s", (HARD_NEG_CARD,))
+    row = cur.fetchone(); cur.close(); con.close()
+    assert row and row[0] == "dp-foundations", f"HARD_NEG_CARD={HARD_NEG_CARD} != dp-foundations"
+
+    stage1, final = pipeline.retrieve(q.text)
+    # (2)/(3) приманка реально извлечена и присутствует в выдаче (иначе тест вакуумный)
+    assert HARD_NEG_CARD in stage1, "dp-foundations не извлечена в stage1 — гейт был бы вакуумным"
+    assert HARD_NEG_CARD in final, "dp-foundations выпала из final — гейт был бы вакуумным"
+    # (4) есть релевантная карточка в final
+    rel_in_final = [c for c in final if c in q.rel]
+    assert rel_in_final, "нет ни одной релевантной карточки в final"
+    # (5) лучшая релевантная ранжируется ВЫШЕ приманки
+    best_rel = min(rel_in_final, key=lambda c: final.index(c))
+    assert final.index(best_rel) < final.index(HARD_NEG_CARD), (
+        f"dp-foundations (idx {final.index(HARD_NEG_CARD)}) доминирует над "
+        f"релевантной {best_rel} (idx {final.index(best_rel)})")
