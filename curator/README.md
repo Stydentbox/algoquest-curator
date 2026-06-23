@@ -8,6 +8,15 @@ Required models:
 - reranker `BAAI/bge-reranker-v2-m3` auto-downloads via FlagEmbedding (not ollama).
   Requires `transformers<5` (5.x removed `tokenizer.prepare_for_model`).
 
+GPU (for the cross-encoder reranker — CPU is ~50 s/query, dev-only): install a CUDA torch
+wheel matching the GPU + driver, e.g. for Blackwell (sm_120) / CUDA 12.8:
+
+    python -m pip install --force-reinstall torch --index-url https://download.pytorch.org/whl/cu128
+    python -c "import torch; assert torch.cuda.is_available()"   # verify
+
+The reranker auto-detects the device (fp16 on CUDA, fp32 on CPU). The p95 latency SLA
+(1.5 s) is GPU-targeted; on CPU the latency test skips with that reason.
+
 Bring-up:
 
     psql "$PG_DSN" -f rag/schema_v2.sql
