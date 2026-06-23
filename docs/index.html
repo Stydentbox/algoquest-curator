@@ -132,6 +132,7 @@
     <a href="#invariants">Инварианты</a>
     <a href="#map">Карта файлов</a>
     <a href="#sources">Источники</a>
+    <a href="#resume">Возобновление</a>
   </nav>
 
   <section id="overview">
@@ -475,6 +476,36 @@ python rag/embed_cards.py &amp;&amp; python rag/build_graph.py &amp;&amp; python
       </tbody>
     </table>
     <p class="note">Глоссарий ведётся для согласованности RU/RO/EN терминов, чтобы перевод не искажал смысл приёма. Любой вывод, использующий данные, сохраняет атрибуцию источника.</p>
+  </section>
+
+  <section id="resume">
+    <h2><span class="n">↻</span> Возобновление сессии</h2>
+    <p class="lead">Контейнер <span class="mono">curator-db</span> остановлен (том <span class="mono">curator_pg</span> цел — переиндексация не нужна). Скопируй промпт ниже в начало новой сессии.</p>
+    <div class="cmd"><button class="copy" type="button">copy</button><pre>Проект: AlgoQuest Curator (C:\project_claude\algoquest-curator). Возобновляю retrieval-v2.
+
+СОСТОЯНИЕ
+- Ветка retrieval-v2, PR #24 OPEN, НЕ смержён. origin HEAD = 23e7a72 (Phase D gates).
+- Локально незапушенные коммиты (index.html и т.п.) — push только по моему явному слову.
+- curator/ (мультимодельные embeddings, dense/sparse/hybrid, cross-encoder reranker FlagEmbedding);
+  eval_harness.py — контракт метрик НЕ трогать; golden_set.yaml (101 запрос, 5 бакетов). Phase A-D готовы.
+- Phase D гейты активны и проходят: RECALL10{long_ru:0.70, crosslang:0.85}, NDCG10{long_ru:0.55},
+  HARD_NEG_CARD=10 (dp-foundations). Локально на GPU: pytest tests/ 31 passed; test_retrieval.py 7 passed.
+
+ОКРУЖЕНИЕ (поднять перед работой)
+- docker compose up -d curator-db        (том curator_pg цел)
+- .venv: torch 2.11.0+cu128, GPU RTX 5070 Ti (sm_120), CUDA OK; transformers&lt;5; reranker GPU-only.
+- env: PG_DSN=postgresql://curator:...@localhost:5433/algoquest ; OLLAMA_HOST=http://localhost:11434 ;
+  ACTIVE_EMBED_MODEL=bge-m3 . Ollama: bge-m3 + nomic-embed-text.
+- Полный Phase C на GPU: scripts/run_phase_c_gpu_eval.ps1
+
+РЕШЕНИЕ НА ЗАВТРА (отложено)
+- CI PR #24 = queued: 0 self-hosted runners; workflow требует [self-hosted, gpu]; green невозможен без раннера.
+  Option A: зарегистрировать GPU runner (labels self-hosted,gpu) -> green CI -> merge   [рекомендация]
+  Option B: локальная GPU-верификация как gate of record -> merge вручную
+- Правила: eval_harness math не трогать; тесты не ослаблять; reranker без /api/embed; конфиг из env;
+  БЕЗ merge и push без явного слова.
+
+ЗАДАЧА: &lt;выбери A или B; пушить ли локальные коммиты; дальше действуй по варианту&gt;</pre></div>
   </section>
 
   <footer>
