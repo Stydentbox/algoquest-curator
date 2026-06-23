@@ -127,6 +127,7 @@
     <a href="#overview">Обзор</a>
     <a href="#topology">Топология</a>
     <a href="#layers">Слои L1–L5</a>
+    <a href="#retrieval-v2">Retrieval v2</a>
     <a href="#run">Как запускать</a>
     <a href="#invariants">Инварианты</a>
     <a href="#map">Карта файлов</a>
@@ -249,6 +250,100 @@
           <li>Проверено end-to-end: <span class="mono">/health</span> и <span class="mono">/recommend</span> отрабатывают через L3 (pgvector + Ollama).</li>
           <li>Контракт фильтрует по тегам, ранжирует по близости и исключает уже решённые задачи (<span class="mono">solved</span>).</li>
         </ul>
+      </div>
+    </details>
+  </section>
+
+  <section id="retrieval-v2">
+    <h2><span class="n">R2</span> Retrieval v2 — три проблемы поиска</h2>
+    <p class="lead">Эволюция L3. Несущий принцип архитектуры: <b>эмбеддер — не несущая конструкция</b>. Датасеты английские, запросы русские (+ имена алгоритмов) → каждый запрос фактически кросс-языковой, и одностадийный dense-поиск это не вывозит. Ниже — три проблемы, на которые отвечает v2, и решения. Реализация на ветке <span class="mono">retrieval-v2</span> (PR #24), <b>не смержено</b>; цифры — из GPU-baseline (RTX 5070 Ti).</p>
+
+    <details class="layer" open>
+      <summary>
+        <span class="chev">▶</span>
+        <span class="ltag">ЯЗЫК</span><span class="lname">Языковая проблема — кросс-язык</span>
+        <span class="lspace"></span>
+        <span class="badge b-wip">решено на ветке</span>
+      </summary>
+      <div class="lbody">
+        <p><b>Симптом.</b> Корпус английский (<span class="mono">open-r1/codeforces</span>, <span class="mono">code_contests</span>), запросы русские + имена алгоритмов → каждый запрос фактически <b>кросс-языковой</b>. Англоцентричный <span class="mono">nomic-embed-text</span> на русских концептуальных запросах сжимает близость в узкую полосу (≈0.65–0.74), и хаб <span class="mono">dp-foundations</span> всплывает универсальным «аттрактором». Эмпирически профильная карточка <b>проваливалась из топ-4</b> для «LCA», «мостов», «Манакера», «суффиксного массива».</p>
+        <p><b>Почему один sparse не спасает.</b> BM25/<span class="mono">tsv</span> кросс-язык не переживает: «Ахо-Корасик» лексически не сматчится с англоязычной карточкой.</p>
+        <p><b>Решение.</b></p>
+        <ul>
+          <li><b>Мультиязычный dense</b> — <span class="mono">bge-m3</span> (1024-dim, окно 8192), сильный на RU.</li>
+          <li><b>Двуязычное обогащение карточек</b> при курировании: <span class="mono">technique_ru</span>, RU-<span class="mono">aliases</span> (транслитерации + принятые в RU-олимпиадах термины), <span class="mono">idea_ru</span>. В dense уходит <span class="mono">full_text = technique | technique_ru | aliases | idea_ru | idea</span> (RU впереди — важно для моделей с малым окном).</li>
+          <li><b>Двуязычный sparse-арм</b> на <span class="mono">tsv</span>: <span class="mono">setweight('simple', technique+aliases, 'A') ⊕ ('russian', idea_ru, 'B') ⊕ ('english', idea, 'B')</span>. Итог: «Манакер»→<span class="mono">manacher-palindromes</span>, «Ахо-Корасик»→<span class="mono">aho-corasick</span> матчатся по имени.</li>
+        </ul>
+        <table>
+          <thead><tr><th>nDCG@10 (GPU)</th><th>nomic</th><th>bge dense</th><th>+rerank</th></tr></thead>
+          <tbody>
+            <tr><td>long_ru</td><td>0.179</td><td>0.590</td><td><b style="color:var(--green)">0.666</b></td></tr>
+            <tr><td>crosslang</td><td>0.382</td><td>0.864</td><td><b style="color:var(--green)">0.943</b></td></tr>
+          </tbody>
+        </table>
+        <p class="note">Все Δ vs nomic значимы — bootstrap-CI не включает 0 ни в одном бакете.</p>
+      </div>
+    </details>
+
+    <details class="layer" open>
+      <summary>
+        <span class="chev">▶</span>
+        <span class="ltag">DIM</span><span class="lname">Проблема размерности эмбеддингов</span>
+        <span class="lspace"></span>
+        <span class="badge b-wip">решено на ветке</span>
+      </summary>
+      <div class="lbody">
+        <p><b>Симптом.</b> Разные эмбеддеры — разная размерность: <span class="mono">nomic</span> 768, <span class="mono">bge-m3</span> 1024. Схема v1 (<span class="mono">pattern_cards</span>) хранила вектор <b>инлайн</b> как <span class="mono">embedding vector(768)</span> — жёстко привязана к одной модели. Смена эмбеддера = смена схемы + полный реиндекс + риск рассогласования БД с <span class="mono">.env</span>.</p>
+        <p><b>Решение — мультимодельное хранилище</b> с ключом по модели:</p>
+        <div class="cmd"><button class="copy" type="button">copy</button><pre>CREATE TABLE embeddings (
+  card_id    bigint REFERENCES cards(id) ON DELETE CASCADE,
+  model_name text NOT NULL,   <span class="cmt">-- 'nomic-embed-text', 'bge-m3', 'qwen3-emb-768'</span>
+  dim        int  NOT NULL,   <span class="cmt">-- размерность валидируется в приложении</span>
+  vec        vector,          <span class="cmt">-- БЕЗ размерности: модели сосуществуют</span>
+  PRIMARY KEY (card_id, model_name));</pre></div>
+        <p>Несколько моделей живут рядом, A/B без реиндекса, адопция = смена <span class="mono">ACTIVE_EMBED_MODEL</span>, откат мгновенный (старые вектора не удаляются).</p>
+        <p><b>Ловушка HNSW.</b> На безразмерной <span class="mono">vector</span>-колонке индекс не строится: <span class="mono">«column does not have dimensions»</span>. Решение — индекс по выражению с явным кастом, и dense-запрос использует тот же каст:</p>
+        <div class="cmd"><button class="copy" type="button">copy</button><pre>CREATE INDEX ... USING hnsw ((vec::vector(1024)) vector_cosine_ops)
+  WHERE model_name = 'bge-m3';
+<span class="cmt">-- запрос:</span> ORDER BY vec::vector(1024) &lt;=&gt; %s::vector(1024)</pre></div>
+        <ul>
+          <li><b>Per-model partial HNSW</b> — отдельный индекс на каждую активную модель.</li>
+          <li><b>Matryoshka</b> (Qwen3-Embedding) — размерность можно усечь до 768 и не менять схему.</li>
+          <li><b>Малое окно ≠ только dim.</b> <span class="mono">paraphrase-multilingual</span> (MPNet, ~128 токенов) отдаёт HTTP 500 на длинном <span class="mono">full_text</span> → требует усечения; <span class="mono">bge-m3</span> (8192) снимает проблему.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="layer" open>
+      <summary>
+        <span class="chev">▶</span>
+        <span class="ltag">АРХ</span><span class="lname">Архитектурная проблема — эмбеддер не несущий</span>
+        <span class="lspace"></span>
+        <span class="badge b-wip">решено на ветке</span>
+      </summary>
+      <div class="lbody">
+        <p><b>Симптом.</b> Одностадийный dense-поиск хрупок и к качеству/смене эмбеддера, и к кросс-языку; score разных моделей несопоставимы (0.4–0.62 у одной vs 0.65–0.74 у другой) — наивно складывать/нормировать нельзя.</p>
+        <p><b>Решение — двухстадийный пайплайн</b> (смена модели = конфиг, не переписывание):</p>
+        <div class="tree" role="img" aria-label="Двухстадийный retrieval">
+запрос (RU, возможно длинный)
+   │
+   ├─ dense:  bge-m3 → pgvector HNSW   top-100   <span class="t">(кросс-язык)</span>
+   ├─ sparse: websearch_to_tsquery → tsv top-100   <span class="t">(точные имена)</span>
+   │
+   └─ <b>RRF-fusion</b> (k=60, без нормализации шкал) → cand[:100]   <span class="g">STAGE 1 · recall</span>
+                          │
+                  <b>cross-encoder rerank</b>   <span class="g">STAGE 2 · precision</span>
+                  bge-reranker-v2-m3(query, full_text)
+                          │
+                      top-5/10
+        </div>
+        <ul>
+          <li><b>RRF</b> вместо взвешенной суммы — не требует нормализации несопоставимых шкал.</li>
+          <li><b>Реранкер — cross-encoder</b> (НЕ <span class="mono">/api/embed</span>; FlagEmbedding <span class="mono">compute_score</span>): видит полный запрос + полную карточку → длинный RU обрабатывается без обрезки. Ортогонален эмбеддеру.</li>
+          <li><b>Метрики раздельно:</b> recall@10(stage1) — потолок recall; nDCG@10(после rerank) — качество ранга; bootstrap-CI на разницу (на 20–30 запросах разница часто = шум).</li>
+          <li><b>Латентность</b> (RTX 5070 Ti): stage1 p95 192мс · rerank 454мс · total <b>645мс</b> — PASS vs 1.5s SLA. Реранкер <b>GPU-only</b>: на CPU ≈47с/запрос → в dev опционален/выключен.</li>
+        </ul>
+        <p class="files">пакет <b>curator/</b> (Protocols Embedder/Sparse/Reranker/Fuser) · <b>eval_harness.py</b> (метрики/RRF/ablation/bootstrap-CI — контракт неизменён) · <b>golden_set.yaml</b> (101 размеченный запрос, 5 бакетов) · Phase D гейты активны (RECALL10 long_ru≥0.70, crosslang≥0.85; NDCG10 long_ru≥0.55; hard-negative dp-foundations=10). Ветка <b>retrieval-v2</b> / PR #24 — не смержено.</p>
       </div>
     </details>
   </section>
