@@ -43,12 +43,14 @@ jobs:
 
       - name: Property + regression gate
         shell: powershell
-        run: & $env:VENV_PYTHON -m pytest test_retrieval.py -v --maxfail=1
+        run: |
+          & $env:VENV_PYTHON -m pytest test_retrieval.py -v --maxfail=1
 
       - name: Ablation-отчёт (информативно, не блокирует)
         if: always()
         shell: powershell
-        run: & $env:VENV_PYTHON eval_harness.py | Tee-Object ablation_report.txt
+        run: |
+          & $env:VENV_PYTHON eval_harness.py | Tee-Object ablation_report.txt
 
       - name: Сохранить отчёт
         if: always()
