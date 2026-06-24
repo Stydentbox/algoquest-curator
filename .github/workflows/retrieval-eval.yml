@@ -36,9 +36,12 @@ jobs:
         run: pip install -r requirements.txt pytest pyyaml psycopg
 
       - name: Sanity — модели подняты
+        shell: powershell
         run: |
-          curl -fsS "$OLLAMA_HOST/api/tags" > /dev/null
-          curl -fsS "$OLLAMA_HOST/api/tags" | grep -q "$ACTIVE_EMBED_MODEL"
+          $tags = (Invoke-RestMethod "$env:OLLAMA_HOST/api/tags").models.name
+          if (-not ($tags -match $env:ACTIVE_EMBED_MODEL)) {
+            throw "Ollama model '$env:ACTIVE_EMBED_MODEL' not found"
+          }
 
       - name: Property + regression gate
         run: pytest test_retrieval.py -v --maxfail=1
