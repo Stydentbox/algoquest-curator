@@ -25,6 +25,7 @@ jobs:
       PG_DSN: ${{ secrets.PG_DSN }}      # postgresql://...:5433/algoquest
       OLLAMA_HOST: http://localhost:11434
       ACTIVE_EMBED_MODEL: bge-m3
+      PYTHONUTF8: "1"                     # UTF-8 stdout: иначе cp1251 валит печать Δ/кириллицы
     steps:
       - uses: actions/checkout@v4
 
@@ -48,6 +49,7 @@ jobs:
 
       - name: Ablation-отчёт (информативно, не блокирует)
         if: always()
+        continue-on-error: true
         shell: powershell
         run: |
           & $env:VENV_PYTHON eval_harness.py | Tee-Object ablation_report.txt
