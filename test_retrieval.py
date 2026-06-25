@@ -34,10 +34,13 @@ LATENCY_P95_BUDGET_S = float(os.environ.get("LATENCY_P95_BUDGET_S", "1.5"))  # p
 OVERLONG_NDCG_FLOOR  = 0.30         # длинный запрос не должен проваливаться в ноль
 MAX_DEGRADATION      = 0.40         # допустимая просадка nDCG: длинный vs его «ядро»
 
-# Пороги регресс-гейта. Phase D: откалиброваны по GPU-baseline (observed − ~1 CI-half-width,
-# см. docs/retrieval-v2-phase-d-gates.md). -1 = не откалибровано (тест будет skip).
-RECALL10_FLOOR = {"long_ru": 0.70, "crosslang": 0.85}   # observed 0.804 / 0.950
-NDCG10_FLOOR   = {"long_ru": 0.55}                       # observed 0.666 (после rerank)
+# Пороги регресс-гейта. Per-bucket калибровка по свежему каноническому прогону
+# active_hybrid_rerank на 0d78215 (наблюдаемое − запас ~0.08–0.10; запас named расширен
+# по решению владельца). -1 = не откалибровано (тест будет skip).
+# observed nDCG@10:   tag 0.950 · named 0.903 · paraphrase 0.820 · crosslang 0.943 · long_ru 0.666
+# observed recall@10: tag 0.957 · named 0.933 · paraphrase 0.900 · crosslang 0.950 · long_ru 0.804
+RECALL10_FLOOR = {"tag": 0.88, "named": 0.85, "paraphrase": 0.82, "crosslang": 0.87, "long_ru": 0.72}
+NDCG10_FLOOR   = {"tag": 0.86, "named": 0.79, "paraphrase": 0.73, "crosslang": 0.85, "long_ru": 0.57}
 
 # Hard-negative, который не должен доминировать (история: dp-foundations).
 HARD_NEG_QID  = "long_ru_dp_digit"
