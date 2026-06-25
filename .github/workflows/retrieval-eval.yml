@@ -1,0 +1,62 @@
+# .github/workflows/retrieval-eval.yml
+#
+# Гейт блокирует merge, если property-тесты или пороги golden-set нарушены.
+# ВАЖНО: живому пайплайну нужны pgvector + Ollama (+GPU для bge-m3/реранкера),
+# чего на github-hosted раннерах нет. Поэтому целимся в SELF-HOSTED раннер
+# (ваши GPU-серверы). Альтернатива для облачного раннера — гонять только
+# метрики/property на засиженной фикстуре-БД без GPU-моделей.
+
+name: retrieval-eval
+
+on:
+  pull_request:
+    paths:
+      - "curator/**"
+      - "eval_harness.py"
+      - "test_retrieval.py"
+      - "golden_set.yaml"
+  workflow_dispatch: {}
+
+jobs:
+  gate:
+    runs-on: [self-hosted, gpu]          # раннер с доступом к pgvector + Ollama
+    timeout-minutes: 20
+    env:
+      PG_DSN: ${{ secrets.PG_DSN }}      # postgresql://...:5433/algoquest
+      OLLAMA_HOST: http://localhost:11434
+      ACTIVE_EMBED_MODEL: bge-m3
+      PYTHONUTF8: "1"                     # UTF-8 stdout: иначе cp1251 валит печать Δ/кириллицы
+    steps:
+      - uses: actions/checkout@v4
+
+      # На выделенном GPU-раннере НЕ ставим Python/депы с нуля: torch+cu128 и
+      # GPU-only реранкер уже провижинены в .venv. Интерпретатор берём из
+      # runner-env VENV_PYTHON (см. <runner>/.env), чтобы не хардкодить путь.
+      - name: Sanity — venv + модели подняты
+        shell: powershell
+        run: |
+          if (-not $env:VENV_PYTHON) { throw "VENV_PYTHON не задан (см. <runner>/.env)" }
+          if (-not (Test-Path $env:VENV_PYTHON)) { throw "venv python отсутствует: $env:VENV_PYTHON" }
+          $tags = (Invoke-RestMethod "$env:OLLAMA_HOST/api/tags").models.name
+          if (-not ($tags -match $env:ACTIVE_EMBED_MODEL)) {
+            throw "Ollama model '$env:ACTIVE_EMBED_MODEL' not found"
+          }
+
+      - name: Property + regression gate
+        shell: powershell
+        run: |
+          & $env:VENV_PYTHON -m pytest test_retrieval.py -v --maxfail=1
+
+      - name: Ablation-отчёт (информативно, не блокирует)
+        if: always()
+        continue-on-error: true
+        shell: powershell
+        run: |
+          & $env:VENV_PYTHON eval_harness.py | Tee-Object ablation_report.txt
+
+      - name: Сохранить отчёт
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ablation-report
+          path: ablation_report.txt

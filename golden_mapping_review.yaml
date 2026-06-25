@@ -1,0 +1,595 @@
+_note: 'ПОДТВЕРДИ: pick = верный card_id (или null=UNMATCHED). candidates отсортированы.
+  Phase B берёт pick.'
+stats:
+  n_queries: 150
+  n_techniques: 75
+  n_resolved: 35
+  n_ambiguous: 20
+  n_unmatched: 20
+  n_cards: 47
+techniques:
+  aho-corasick:
+    pick: 1
+    candidates:
+    - card_id: 1
+      slug: aho-corasick
+      cover: 1.0
+  articulation-points:
+    pick: 4
+    candidates:
+    - card_id: 4
+      slug: bridges-articulation
+      cover: 1.0
+  binary-search-answer:
+    pick: 2
+    candidates:
+    - card_id: 2
+      slug: binary-search-on-answer
+      cover: 1.0
+    - card_id: 33
+      slug: segment-tree-descent
+      cover: 0.67
+    - card_id: 16
+      slug: fenwick-tree-bit
+      cover: 0.33
+    - card_id: 24
+      slug: lca-binary-lifting
+      cover: 0.33
+  binomial-coefficients:
+    pick: 3
+    candidates:
+    - card_id: 3
+      slug: binomial-coefficients-modular
+      cover: 1.0
+  bipartite-matching:
+    pick: null
+    candidates:
+    - card_id: 1
+      slug: aho-corasick
+      cover: 0.5
+    - card_id: 41
+      slug: string-matching-foundations
+      cover: 0.5
+  bitmask-dp:
+    pick: 8
+    candidates:
+    - card_id: 8
+      slug: dp-bitmask-subsets
+      cover: 1.0
+    - card_id: 38
+      slug: sos-dp
+      cover: 0.5
+    - card_id: 9
+      slug: dp-digit
+      cover: 0.5
+    - card_id: 12
+      slug: dp-on-tree
+      cover: 0.5
+  bridges:
+    pick: 4
+    candidates:
+    - card_id: 4
+      slug: bridges-articulation
+      cover: 1.0
+  centroid-decomposition:
+    pick: 5
+    candidates:
+    - card_id: 5
+      slug: centroid-decomposition
+      cover: 1.0
+    - card_id: 22
+      slug: heavy-light-decomposition
+      cover: 0.5
+  difference-array:
+    pick: null
+    candidates:
+    - card_id: 47
+      slug: z-function
+      cover: 0.5
+    - card_id: 42
+      slug: suffix-array
+      cover: 0.5
+    - card_id: 18
+      slug: gcd-difference-trick
+      cover: 0.5
+  digit-dp:
+    pick: 9
+    candidates:
+    - card_id: 9
+      slug: dp-digit
+      cover: 1.0
+    - card_id: 38
+      slug: sos-dp
+      cover: 0.5
+    - card_id: 12
+      slug: dp-on-tree
+      cover: 0.5
+    - card_id: 11
+      slug: dp-interval
+      cover: 0.5
+  dijkstra:
+    pick: 7
+    candidates:
+    - card_id: 7
+      slug: dijkstra-shortest-paths
+      cover: 1.0
+  divide-conquer-dp:
+    pick: null
+    candidates:
+    - card_id: 5
+      slug: centroid-decomposition
+      cover: 0.67
+    - card_id: 38
+      slug: sos-dp
+      cover: 0.33
+    - card_id: 9
+      slug: dp-digit
+      cover: 0.33
+    - card_id: 12
+      slug: dp-on-tree
+      cover: 0.33
+  dp-foundations:
+    pick: 10
+    candidates:
+    - card_id: 10
+      slug: dp-foundations
+      cover: 1.0
+    - card_id: 38
+      slug: sos-dp
+      cover: 0.5
+    - card_id: 9
+      slug: dp-digit
+      cover: 0.5
+    - card_id: 12
+      slug: dp-on-tree
+      cover: 0.5
+  dp-on-trees:
+    pick: 12
+    candidates:
+    - card_id: 12
+      slug: dp-on-tree
+      cover: 1.0
+    - card_id: 38
+      slug: sos-dp
+      cover: 0.5
+    - card_id: 9
+      slug: dp-digit
+      cover: 0.5
+    - card_id: 11
+      slug: dp-interval
+      cover: 0.5
+  dsu:
+    pick: 13
+    candidates:
+    - card_id: 28
+      slug: mst-kruskal
+      cover: 1.0
+    - card_id: 13
+      slug: dsu-union-find
+      cover: 1.0
+  dsu-on-tree:
+    pick: null
+    candidates:
+    - card_id: 28
+      slug: mst-kruskal
+      cover: 1.0
+    - card_id: 12
+      slug: dp-on-tree
+      cover: 0.5
+    - card_id: 13
+      slug: dsu-union-find
+      cover: 0.5
+    - card_id: 16
+      slug: fenwick-tree-bit
+      cover: 0.5
+  dsu-rollback:
+    pick: null
+    candidates:
+    - card_id: 28
+      slug: mst-kruskal
+      cover: 0.5
+    - card_id: 13
+      slug: dsu-union-find
+      cover: 0.5
+  euler-tour:
+    pick: 14
+    candidates:
+    - card_id: 14
+      slug: euler-tour-subtree
+      cover: 1.0
+  fast-exponentiation:
+    pick: 27
+    candidates:
+    - card_id: 27
+      slug: modular-arithmetic
+      cover: 0.5
+    - card_id: 26
+      slug: matrix-exponentiation-dp
+      cover: 0.5
+  fenwick:
+    pick: 16
+    candidates:
+    - card_id: 16
+      slug: fenwick-tree-bit
+      cover: 1.0
+  floyd-warshall:
+    pick: 17
+    candidates:
+    - card_id: 17
+      slug: floyd-warshall
+      cover: 1.0
+  gcd-euclid:
+    pick: null
+    candidates:
+    - card_id: 18
+      slug: gcd-difference-trick
+      cover: 0.5
+    - card_id: 29
+      slug: number-theory-foundations
+      cover: 0.5
+  hashing:
+    pick: 40
+    candidates:
+    - card_id: 40
+      slug: string-hashing
+      cover: 1.0
+  hld:
+    pick: 22
+    candidates:
+    - card_id: 22
+      slug: heavy-light-decomposition
+      cover: 1.0
+  kmp:
+    pick: 30
+    candidates:
+    - card_id: 30
+      slug: prefix-function-kmp
+      cover: 1.0
+  knuth-opt:
+    pick: null
+    candidates:
+    - card_id: 21
+      slug: greedy-foundations
+      cover: 0.5
+    - card_id: 30
+      slug: prefix-function-kmp
+      cover: 0.5
+  lca-binary-lifting:
+    pick: 24
+    candidates:
+    - card_id: 24
+      slug: lca-binary-lifting
+      cover: 1.0
+    - card_id: 16
+      slug: fenwick-tree-bit
+      cover: 0.33
+    - card_id: 27
+      slug: modular-arithmetic
+      cover: 0.33
+    - card_id: 33
+      slug: segment-tree-descent
+      cover: 0.33
+  lca-euler-rmq:
+    pick: null
+    candidates:
+    - card_id: 14
+      slug: euler-tour-subtree
+      cover: 0.33
+    - card_id: 24
+      slug: lca-binary-lifting
+      cover: 0.33
+  li-chao:
+    pick: null
+    candidates:
+    - card_id: 1
+      slug: aho-corasick
+      cover: 0.5
+    - card_id: 37
+      slug: sliding-window
+      cover: 0.5
+    - card_id: 40
+      slug: string-hashing
+      cover: 0.5
+    - card_id: 21
+      slug: greedy-foundations
+      cover: 0.5
+  linear-sieve:
+    pick: 36
+    candidates:
+    - card_id: 36
+      slug: sieve-eratosthenes
+      cover: 0.5
+    - card_id: 23
+      slug: inclusion-exclusion
+      cover: 0.5
+    - card_id: 25
+      slug: manacher-palindromes
+      cover: 0.5
+    - card_id: 26
+      slug: matrix-exponentiation-dp
+      cover: 0.5
+  lis:
+    pick: null
+    candidates:
+    - card_id: 37
+      slug: sliding-window
+      cover: 1.0
+  manacher:
+    pick: 25
+    candidates:
+    - card_id: 25
+      slug: manacher-palindromes
+      cover: 1.0
+  matrix-exponentiation:
+    pick: 26
+    candidates:
+    - card_id: 26
+      slug: matrix-exponentiation-dp
+      cover: 1.0
+    - card_id: 27
+      slug: modular-arithmetic
+      cover: 0.5
+  min-cost-flow:
+    pick: null
+    candidates:
+    - card_id: 28
+      slug: mst-kruskal
+      cover: 0.67
+    - card_id: 9
+      slug: dp-digit
+      cover: 0.33
+    - card_id: 10
+      slug: dp-foundations
+      cover: 0.33
+    - card_id: 17
+      slug: floyd-warshall
+      cover: 0.33
+  min-cut:
+    pick: null
+    candidates:
+    - card_id: 9
+      slug: dp-digit
+      cover: 0.5
+    - card_id: 28
+      slug: mst-kruskal
+      cover: 0.5
+    - card_id: 10
+      slug: dp-foundations
+      cover: 0.5
+    - card_id: 17
+      slug: floyd-warshall
+      cover: 0.5
+  modular-inverse:
+    pick: 27
+    candidates:
+    - card_id: 27
+      slug: modular-arithmetic
+      cover: 1.0
+    - card_id: 3
+      slug: binomial-coefficients-modular
+      cover: 0.5
+  mos:
+    pick: null
+    candidates:
+    - card_id: 24
+      slug: lca-binary-lifting
+      cover: 1.0
+  mst-kruskal:
+    pick: 28
+    candidates:
+    - card_id: 28
+      slug: mst-kruskal
+      cover: 1.0
+  mst-prim:
+    pick: 28
+    candidates:
+    - card_id: 28
+      slug: mst-kruskal
+      cover: 0.5
+    - card_id: 36
+      slug: sieve-eratosthenes
+      cover: 0.5
+    - card_id: 29
+      slug: number-theory-foundations
+      cover: 0.5
+    - card_id: 3
+      slug: binomial-coefficients-modular
+      cover: 0.5
+  prefix-function:
+    pick: 30
+    candidates:
+    - card_id: 30
+      slug: prefix-function-kmp
+      cover: 1.0
+    - card_id: 47
+      slug: z-function
+      cover: 0.5
+    - card_id: 42
+      slug: suffix-array
+      cover: 0.5
+    - card_id: 40
+      slug: string-hashing
+      cover: 0.5
+  prefix-sums:
+    pick: null
+    candidates:
+    - card_id: 42
+      slug: suffix-array
+      cover: 0.5
+    - card_id: 40
+      slug: string-hashing
+      cover: 0.5
+    - card_id: 45
+      slug: trie-prefix-tree
+      cover: 0.5
+    - card_id: 30
+      slug: prefix-function-kmp
+      cover: 0.5
+  scc-kosaraju:
+    pick: 32
+    candidates:
+    - card_id: 32
+      slug: scc-condensation
+      cover: 1.0
+  scc-tarjan:
+    pick: 32
+    candidates:
+    - card_id: 32
+      slug: scc-condensation
+      cover: 0.5
+  segment-tree:
+    pick: 35
+    candidates:
+    - card_id: 33
+      slug: segment-tree-descent
+      cover: 1.0
+    - card_id: 35
+      slug: segment-tree-point-update
+      cover: 1.0
+    - card_id: 34
+      slug: segment-tree-lazy-propagation
+      cover: 1.0
+    - card_id: 12
+      slug: dp-on-tree
+      cover: 0.5
+  segment-tree-lazy:
+    pick: 34
+    candidates:
+    - card_id: 34
+      slug: segment-tree-lazy-propagation
+      cover: 1.0
+    - card_id: 33
+      slug: segment-tree-descent
+      cover: 0.67
+    - card_id: 35
+      slug: segment-tree-point-update
+      cover: 0.67
+    - card_id: 12
+      slug: dp-on-tree
+      cover: 0.33
+  sieve:
+    pick: 36
+    candidates:
+    - card_id: 36
+      slug: sieve-eratosthenes
+      cover: 1.0
+    - card_id: 23
+      slug: inclusion-exclusion
+      cover: 1.0
+  sos-dp:
+    pick: 38
+    candidates:
+    - card_id: 38
+      slug: sos-dp
+      cover: 1.0
+    - card_id: 9
+      slug: dp-digit
+      cover: 0.5
+    - card_id: 12
+      slug: dp-on-tree
+      cover: 0.5
+    - card_id: 11
+      slug: dp-interval
+      cover: 0.5
+  sqrt-decomposition:
+    pick: null
+    candidates:
+    - card_id: 5
+      slug: centroid-decomposition
+      cover: 0.5
+    - card_id: 22
+      slug: heavy-light-decomposition
+      cover: 0.5
+  suffix-array:
+    pick: 42
+    candidates:
+    - card_id: 42
+      slug: suffix-array
+      cover: 1.0
+    - card_id: 47
+      slug: z-function
+      cover: 0.5
+  suffix-automaton:
+    pick: null
+    candidates:
+    - card_id: 1
+      slug: aho-corasick
+      cover: 0.5
+    - card_id: 42
+      slug: suffix-array
+      cover: 0.5
+  topo-sort:
+    pick: 43
+    candidates:
+    - card_id: 43
+      slug: topological-sort
+      cover: 1.0
+    - card_id: 42
+      slug: suffix-array
+      cover: 0.5
+    - card_id: 20
+      slug: greedy-by-sorting
+      cover: 0.5
+  trie:
+    pick: 45
+    candidates:
+    - card_id: 1
+      slug: aho-corasick
+      cover: 1.0
+    - card_id: 45
+      slug: trie-prefix-tree
+      cover: 1.0
+  two-pointers:
+    pick: 46
+    candidates:
+    - card_id: 37
+      slug: sliding-window
+      cover: 1.0
+    - card_id: 46
+      slug: two-pointers-foundations
+      cover: 1.0
+    - card_id: 24
+      slug: lca-binary-lifting
+      cover: 0.5
+  two-sat:
+    pick: null
+    candidates:
+    - card_id: 37
+      slug: sliding-window
+      cover: 0.5
+    - card_id: 32
+      slug: scc-condensation
+      cover: 0.5
+    - card_id: 46
+      slug: two-pointers-foundations
+      cover: 0.5
+  z-function:
+    pick: 47
+    candidates:
+    - card_id: 47
+      slug: z-function
+      cover: 1.0
+    - card_id: 30
+      slug: prefix-function-kmp
+      cover: 1.0
+unmatched:
+- bellman-ford
+- cht
+- coordinate-compression
+- crt
+- edit-distance
+- eertree
+- ext-euclid
+- fft-ntt
+- gauss
+- knapsack
+- lucas
+- max-flow-dinic
+- meet-in-the-middle
+- mobius
+- monotonic-deque
+- monotonic-stack
+- persistent-segtree
+- sparse-table
+- spfa
+- treap
