@@ -40,6 +40,8 @@ MAX_DEGRADATION      = 0.40         # допустимая просадка nDCG
 # observed nDCG@10:   tag 0.950 · named 0.903 · paraphrase 0.820 · crosslang 0.943 · long_ru 0.666
 # observed recall@10: tag 0.957 · named 0.933 · paraphrase 0.900 · crosslang 0.950 · long_ru 0.804
 RECALL10_FLOOR = {"tag": 0.88, "named": 0.85, "paraphrase": 0.82, "crosslang": 0.87, "long_ru": 0.72}
+# floor якорён к active_hybrid_rerank (long_ru observed 0.666). При смене
+#  prod-конфига (напр. без reranker) пороги пересчитать — иначе ложный red.
 NDCG10_FLOOR   = {"tag": 0.86, "named": 0.79, "paraphrase": 0.73, "crosslang": 0.85, "long_ru": 0.57}
 
 # Hard-negative, который не должен доминировать (история: dp-foundations).
