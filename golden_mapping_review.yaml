@@ -1,12 +1,5 @@
 _note: 'ПОДТВЕРДИ: pick = верный card_id (или null=UNMATCHED). candidates отсортированы.
   Phase B берёт pick.'
-stats:
-  n_queries: 150
-  n_techniques: 75
-  n_resolved: 35
-  n_ambiguous: 20
-  n_unmatched: 20
-  n_cards: 47
 techniques:
   aho-corasick:
     pick: 1
