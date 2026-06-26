@@ -8,11 +8,17 @@ representative_problems: ["1715/D", "776/D", "780/D"]
 prerequisite_techniques: ["scc-condensation", "graph-traversal-foundations"]
 next_steps: []
 alternatives: ["dsu-union-find"]
-source: "open-r1/codeforces"
-license: "CC BY 4.0"
+source: "CP-Algorithms"
+license: "CC BY-SA 4.0"
 lang_primary: "ru"
 needs_editorial: false
 ---
+
+> Карточка приёма: канонический метод 2-SAT. Якорь **идиомы** — CP-Algorithms
+> (импликационный граф + SCC), поэтому `source`/`license` — `CP-Algorithms` / `CC BY-SA 4.0`
+> (как у хабов-`*-foundations`). Представительные задачи `1715/D`, `776/D`, `780/D` и их
+> разборы — из **open-r1/codeforces (CC BY 4.0)**; сам приём изложен канонически, а не по
+> их ad-hoc решениям (атрибуция сохранена здесь и в разделе «Похожие задачи»).
 
 ## Идея
 2-SAT решает задачу выполнимости булевой формулы, заданной в КНФ, где **каждая клауза —
