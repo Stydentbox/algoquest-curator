@@ -6,7 +6,7 @@ prerequisites: ["ориентированный граф", "достижимос
 difficulty_range: [1900, 2300]
 representative_problems: ["999/E"]
 prerequisite_techniques: ["graph-traversal-foundations"]
-next_steps: ["topological-sort"]
+next_steps: ["topological-sort", "two-sat"]
 alternatives: []
 source: "open-r1/codeforces"
 license: "CC BY 4.0"

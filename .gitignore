@@ -6,3 +6,4 @@ corpus/*.parquet
 __pycache__/
 *.pyc
 .obsidian/
+scripts/longru_misses.json
