@@ -64,7 +64,11 @@ def rank_of(cid, ranking):
     return ranking.index(cid) if cid in ranking else None
 
 misses = []
-recalls = []
+# @10 — гейтовая метрика (как в eval_harness, НЕ меняем гейт здесь).
+# @20/@30 — ТОЛЬКО диагностика: показывают, насколько «ближние» промахи
+# (все наблюдаемые rel-промахи long_ru лежат на ранге <=26).
+RECALL_KS = (10, 20, 30)
+recalls = {k: [] for k in RECALL_KS}
 for q in golden:
     stage1, _ = cfg.retrieve(q.text)
     stage1_d, _ = dense_only.retrieve(q.text)
@@ -72,7 +76,8 @@ for q in golden:
     rel_ids = [cid for cid, g in q.rel.items() if g > 0]
     top10 = set(stage1[:10])
     rec = recall_at_k(stage1, q.rel, 10)
-    recalls.append(rec)
+    for k in RECALL_KS:
+        recalls[k].append(recall_at_k(stage1, q.rel, k))
     missing = [cid for cid in rel_ids if cid not in top10]
     if missing:
         miss_detail = []
@@ -93,11 +98,16 @@ for q in golden:
             "missing": miss_detail,
         })
 
-print(f"MEAN_RECALL10_STAGE1: {sum(recalls)/len(recalls):.4f}")
+mean = {k: sum(v) / len(v) for k, v in recalls.items()}
+print(f"MEAN_RECALL10_STAGE1: {mean[10]:.4f}  (GATE metric)")
+print("DIAGNOSTIC recall@k(stage1) — NOT a gate (measures how near the misses are):")
+for k in RECALL_KS:
+    print(f"  recall@{k}(stage1): {mean[k]:.4f}")
 print(f"N_QUERIES_WITH_MISS: {len(misses)}")
 outpath = os.path.join(os.path.dirname(__file__), "longru_misses.json")
 with open(outpath, "w", encoding="utf-8") as f:
-    json.dump({"mean_recall10_stage1": sum(recalls)/len(recalls),
+    json.dump({"mean_recall_stage1": {str(k): mean[k] for k in RECALL_KS},
+               "mean_recall10_stage1": mean[10],
                "n_longru": len(golden), "n_with_miss": len(misses),
                "content_col": content_col, "misses": misses}, f, ensure_ascii=False, indent=1)
 print("WROTE:", outpath)
