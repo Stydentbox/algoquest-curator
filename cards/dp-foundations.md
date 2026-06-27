@@ -6,7 +6,7 @@ prerequisites: ["рекурсия", "индукция / разбиение на 
 difficulty_range: [800, 1600]
 representative_problems: ["1728/D", "1153/D"]
 prerequisite_techniques: []
-next_steps: ["dp-bitmask-subsets", "dp-interval", "dp-on-tree", "dp-digit"]
+next_steps: ["dp-bitmask-subsets", "dp-interval", "dp-on-tree", "dp-digit", "dp-knapsack"]
 alternatives: []
 source: "CP-Algorithms"
 license: "CC BY-SA 4.0"
