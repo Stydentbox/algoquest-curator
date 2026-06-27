@@ -5,7 +5,7 @@ tags: ["data structures", "implementation"]
 prerequisites: ["массив", "кумулятивная (накопительная) сумма", "включение-исключение для 2D", "0/1-индексация"]
 difficulty_range: [1500, 1600]
 representative_problems: ["1426/D", "1519/D", "1829/G"]
-prerequisite_techniques: []   # базовый приём, у него нет карточки-предпосылки
+prerequisite_techniques: ["basics-foundations"]   # хаб кластера базовых приёмов
 next_steps: ["difference-array"]   # обратный/парный приём
 alternatives: []
 source: "open-r1/codeforces"

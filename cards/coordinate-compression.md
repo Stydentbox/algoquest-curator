@@ -5,7 +5,7 @@ tags: ["data structures", "sortings"]
 prerequisites: ["сортировка", "бинарный поиск / lower_bound", "ранг значения в упорядоченном множестве", "удаление дубликатов (unique)"]
 difficulty_range: [1700, 1800]
 representative_problems: ["1462/F", "1000/C"]
-prerequisite_techniques: []
+prerequisite_techniques: ["basics-foundations"]
 next_steps: ["fenwick-tree-bit"]   # сжатие часто предшествует BIT/сканлайну по большим координатам
 alternatives: []
 source: "open-r1/codeforces"

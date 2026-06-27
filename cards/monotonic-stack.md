@@ -5,7 +5,7 @@ tags: ["data structures"]
 prerequisites: ["стек (LIFO)", "инвариант монотонности", "амортизированный анализ", "0/1-индексация"]
 difficulty_range: [1900, 2300]
 representative_problems: ["1849/E", "1913/D"]
-prerequisite_techniques: []
+prerequisite_techniques: ["basics-foundations"]
 next_steps: ["monotonic-deque"]
 alternatives: []
 source: "open-r1/codeforces"
