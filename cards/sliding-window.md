@@ -6,7 +6,7 @@ prerequisites: ["монотонность условия по окну", "сор
 difficulty_range: [1400, 1800]
 representative_problems: ["1166/C"]
 prerequisite_techniques: ["two-pointers-foundations"]
-next_steps: []
+next_steps: ["monotonic-deque"]
 alternatives: []
 source: "open-r1/codeforces"
 license: "CC BY 4.0"

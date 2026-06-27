@@ -586,3 +586,23 @@ unmatched:
 - sparse-table
 - spfa
 - treap
+# reviewer 2026-06-26: кандидаты ниже — фаззи-шум неверной техники, ОТКЛОНЕНЫ;
+# техники остаются реальными пробелами (см. docs/curation-roadmap.md).
+# two-sat исключён (карточка создана в волне PR #25).
+rejected_picknull:
+- bipartite-matching
+- difference-array
+- divide-conquer-dp
+- dsu-on-tree
+- dsu-rollback
+- gcd-euclid
+- knuth-opt
+- lca-euler-rmq
+- li-chao
+- lis
+- min-cost-flow
+- min-cut
+- mos
+- prefix-sums
+- sqrt-decomposition
+- suffix-automaton
