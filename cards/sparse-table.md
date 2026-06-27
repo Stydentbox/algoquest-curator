@@ -5,7 +5,7 @@ tags: ["data structures"]
 prerequisites: ["идемпотентная ассоциативная операция (min/max/gcd/and/or)", "степени двойки и floor(log2)", "неизменяемый (статический) массив", "предпосчёт логарифмов"]
 difficulty_range: [1700, 1700]
 representative_problems: ["1709/D", "1731/D"]
-prerequisite_techniques: []   # базовый статический приём, без карточки-предпосылки
+prerequisite_techniques: ["basics-foundations"]   # хаб кластера базовых приёмов
 next_steps: []
 alternatives: ["segment-tree-point-update"]   # дерево отрезков — когда нужны обновления или неидемпотентная операция
 source: "open-r1/codeforces"
