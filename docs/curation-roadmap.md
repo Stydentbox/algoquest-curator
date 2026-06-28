@@ -1,0 +1,143 @@
+# Карта курирования недостающих карточек (приоритизация)
+
+**Дата:** 2026-06-26 · **Тип:** только анализ и план (read-only; карточки НЕ создаются).
+**Источники:** `golden_mapping_review.yaml` (классы пробелов), `golden_queries.yaml`
+(грейд/бакет каждой техники), локальные `corpus/*_slice.sqlite` (проверка editorial-якоря,
+инвариант №2). **Контекст:** диагностический цикл long_ru закрыт (PR #25); карточка
+`two-sat` уже создана и заэмбеждена в этой волне — из списка пробелов исключена.
+
+> Это план для выбора владельцем «что и в каком порядке создавать». Создание карточек,
+> правки golden/FLOOR/eval_harness/кода/live-БД — НЕ здесь.
+
+---
+
+## Два класса пробелов (не путать)
+
+| класс | смысл | сколько |
+|---|---|---|
+| **UNMATCHED** | техника из запроса, для которой резолвер не нашёл **ни одного** кандидата-карточки | **20** |
+| **pick:null** | кандидат(ы) есть, но ревьюер **не подтвердил** (cover<1.0 = фаззи-совпадение) | **17** (вкл. `two-sat` — сделана) |
+
+**Вывод по `pick:null`:** все 17 «кандидатов» — **фаззи-шум неверной техники**
+(`mos→lca-binary-lifting` cover 1.0, `lis→sliding-window` 1.0, `dsu-on-tree→mst-kruskal`
+1.0, `prefix-sums→suffix-array` 0.5, `bipartite-matching→aho-corasick` 0.5 …). **Доразрешать
+(подтвердить кандидата) нечего — 0 из 17.** Каждая `pick:null` = такой же реальный пробел,
+как UNMATCHED, просто с обманчивым фаззи-кандидатом → **рекомендация: все кандидаты отклонить**
+(оставить `pick:null`), технику закрывать собственной карточкой.
+
+---
+
+## Модель приоритета
+
+Список техник в review **выведен** из запросов `golden_queries.yaml`, поэтому «всплывает в
+golden» — true почти для всех. Дифференциатор:
+
+1. **Грейд-3 цель в НЕ-tag бакете** (`paraphrase`/`crosslang`/`long_ru`) = техника, на которую
+   реальный запрос целевого workload указывает как на точную, а карточки нет → **структурный
+   промах** (как `two-sat` в `long_ru_2sat`). Высший вес.
+2. **Базовость/частотность на CF** (estimate) — базовые приёмы тянут много задач.
+3. **Якорь editorial есть локально** (инвариант №2) — без чистого якоря карточку не выдумывать.
+
+`tag`-бакет — контрольный (не целевой workload), поэтому grade-3 только в `tag` → понижает приоритет.
+
+### Якорь — оговорка
+Проверка якоря — **keyword-поиск** по `tags/title/editorial` срезов. Он может **пропускать**
+(напр. `two-sat` не нашёлся по «two sat», хотя в корпусе тег «2-sat»). Поэтому «⚠ не найден» =
+**проверить вручную перед карточкой**, а не «якоря нет». «✓ slice:проблема(поле,×N)» = найден.
+
+---
+
+## Рекомендованный порядок P1 (быстрые победы + высокий nq)
+
+Базовые приёмы с чистым якорем и реальной grade-3 целью — первыми (дёшево, тянут многое):
+
+1. **prefix-sums** — базовейший; ✓ `combinatorics:1204E`. (кандидат `suffix-array` — шум)
+2. **coordinate-compression** — базовый компаньон; ✓ `adv_dp:1950G` (×4).
+3. **difference-array** — пара к prefix-sums; ✓ `ph0_segtree:1707B`. (кандидат `z-function` — шум)
+4. **monotonic-stack** — частый (nearest-greater/largest-rectangle); ✓ `adv_dp:1913D`.
+5. **monotonic-deque** — sliding-window max; ✓ `ph0_segtree:1290A`.
+6. **sparse-table** — базовый RMQ, nq=4; ✓ `binsearch:1709D` (×4).
+7. **knapsack** — базовый DP, очень частый; ✓ `adv_dp:1132E`.
+8. **lis** — базовый DP; ✓ `greedy:1817A` (×3). (кандидат `sliding-window` 1.0 — шум)
+9. **bipartite-matching** — nq=5, цель в long_ru; открывает кластер matchings/flows; ✓ `graphs:1949I` (tag ×10).
+10. **max-flow-dinic** — макс. nq=8, хаб потоков; ✓ `graphs:730I` (×5).
+11. **mos** — офлайн-запросы, цель в long_ru; ✓ `number_theory:1444A` (sqrt ×32). (кандидат `lca` 1.0 — шум)
+12. **cht** (Convex Hull Trick) — DP-опт, цель в crosslang/long_ru; ✓ `adv_dp:988F` (×3).
+
+> Первые **8** — базовые «строительные» приёмы (могут пересекаться с хабами-foundations —
+> см. «Нужно решение владельца»). Пункты **9–12** открывают/усиливают кластеры потоков и
+> офлайн-запросов и попадают в целевые бакеты.
+
+---
+
+## Полная таблица (36 активных пробелов + two-sat=DONE)
+
+Класс: **UNM** = unmatched · **PN→cand** = pick:null (кандидат-шум, отклонить).
+golden: максимальный грейд @ бакеты (nq = число запросов). Якорь: ✓ найден / ⚠ проверить.
+
+| техника | класс | всплывает в golden (grade@bucket, nq) | якорь | приоритет | примечание |
+|---|---|---|---|---|---|
+| prefix-sums | PN→suffix-array(.5) | g3 @paraphrase; long_ru (nq2) | ✓ combinatorics:1204E | **P1** | базовейший; cand=шум→reject |
+| coordinate-compression | UNM | g3 @paraphrase; long_ru (nq3) | ✓ adv_dp:1950G ×4 | **P1** | базовый компаньон |
+| difference-array | PN→z-function(.5) | g3 @paraphrase (nq1) | ✓ ph0_segtree:1707B | **P1** | пара к prefix-sums; reject |
+| monotonic-stack | UNM | g3 @paraphrase (nq1) | ✓ adv_dp:1913D ×2 | **P1** | частый |
+| monotonic-deque | UNM | g3 @paraphrase (nq1) | ✓ ph0_segtree:1290A | **P1** | sliding-window max |
+| sparse-table | UNM | g3 @crosslang,paraphrase,tag (nq4) | ✓ binsearch:1709D ×4 | **P1** | базовый RMQ |
+| knapsack | UNM | g3 @crosslang,long_ru,paraphrase (nq3) | ✓ adv_dp:1132E | **P1** | базовый DP; hard-neg |
+| lis | PN→sliding-window(1.0) | g3 @crosslang,paraphrase (nq2) | ✓ greedy:1817A ×3 | **P1** | cover1.0=ШУМ→reject |
+| bipartite-matching | PN→aho-corasick(.5) | g3 @crosslang,long_ru,named,tag (nq5) | ✓ graphs:1949I tag×10 | **P1** | хаб matchings; reject |
+| max-flow-dinic | UNM | g3 @crosslang,named,tag (nq8) | ✓ graphs:730I ×5 | **P1** | хаб потоков, макс nq |
+| mos | PN→lca-binary-lifting(1.0) | g3 @long_ru,paraphrase,tag (nq3) | ✓ number_theory:1444A ×32 | **P1** | офлайн; cover1.0=ШУМ→reject |
+| cht | UNM | g3 @crosslang,long_ru,named (nq4) | ✓ adv_dp:988F ×3 | **P1** | DP-опт |
+| fft-ntt | UNM | g3 @crosslang,long_ru,named (nq3) | ✓ combinatorics:1559E tag×4 | **P2** | продвинутый; тяжёлая карточка |
+| divide-conquer-dp | PN→centroid(.67) | g3 @named; long_ru (nq3) | ✓ adv_dp:1285D tag×26 | **P2** | DP-опт; reject |
+| dsu-on-tree | PN→mst-kruskal(1.0) | g3 @long_ru,named,tag (nq3) | ✓ adv_dp:1132E (sack) | **P2** | деревья; cover1.0=ШУМ→reject |
+| min-cost-flow | PN→mst-kruskal(.67) | g3 @long_ru,tag (nq2) | ✓ graphs:1511D | **P2** | после max-flow; reject |
+| min-cut | PN→dp-digit(.5) | g3 @crosslang,tag (nq3) | ✓ graphs:808F ×2 | **P2** | семейство потоков; reject |
+| bellman-ford | UNM | g3 @named,paraphrase (nq3) | ⚠ graphs:1187G ×1 r2500 (тонкий) | **P2** | якорь тонкий → возможно CP-Algorithms |
+| crt | UNM | g3 @crosslang,named (nq2) | ✓ combinatorics:1748D tag | **P2** | теория чисел |
+| meet-in-the-middle | UNM | g3 @paraphrase (nq1) | ✓ adv_dp:1006F tag×5 | **P2** | — |
+| edit-distance | UNM | g3 @paraphrase (nq1) | ⚠ не найден keyword | **P2** | базовый строковый DP; **проверить якорь** |
+| persistent-segtree | UNM | g3 @long_ru (nq1) | ✓ adv_dp:960F ×2 | **P2** | продвинутый |
+| treap | UNM | g3 @crosslang,named (nq2) | ✓ trees:1286B (cartesian) ×3 | **P2** | BBST, продвинутый |
+| li-chao | PN→aho-corasick(.5) | g3 @named; crosslang,long_ru (nq3) | ✓ adv_dp:988F | **P2** | родств. CHT; reject |
+| suffix-automaton | PN→aho-corasick(.5) | g3 @named,tag (nq2) | ✓ strings:1202E | **P3** | продвинутые строки; reject |
+| eertree | UNM | g3 @named,tag (nq2) | ✓ adv_dp:1771D (palindromic tree) | **P3** | продвинутые строки |
+| gauss | UNM | g3 @named (nq1) | ✓ graphs:845G ×3 | **P3** | СЛАУ по модулю, продвинутый |
+| mobius | UNM | g3 @named (nq1) | ✓ combinatorics:1559E ×3 | **P3** | продвинутая NT |
+| dsu-rollback | PN→mst-kruskal(.5) | g3 @tag only (nq2) | ✓ graphs:1324F ×3 | **P3** | цель только в tag; reject (или alias к dsu) |
+| gcd-euclid | PN→gcd-difference-trick(.5) | g2 @named (nq1) | ✓ number_theory:1458A ×7 | **P3** | не grade-3; покрыто NT-хабом; reject |
+| lca-euler-rmq | PN→euler-tour-subtree(.33) | g2 @paraphrase,tag (nq2) | ✓ trees:877E ×6 | **P3** | альт. LCA; не grade-3 → alias к lca-binary-lifting? reject |
+| sqrt-decomposition | PN→centroid(.5) | g1 @tag (nq1) | ✓ trees:1286B ×3 | **P3** | только tag/grade1; низкий; reject |
+| spfa | UNM | g2 @named,tag (nq2) | ⚠ не найден | **P3** | не grade-3; редко именуется → alias к bellman-ford |
+| ext-euclid | UNM | g3 @named (nq1) | ⚠ не найден keyword | **P3** | базовый NT; **проверить якорь** (likely в NT) |
+| knuth-opt | PN→greedy-foundations(.5) | g3 @named (nq1) | ⚠ не найден | **P3** | редкая DP-опт; нет якоря → **отложить**/CP-Algorithms; reject |
+| lucas | UNM | g3 @named (nq1) | ⚠ не найден | **P3** | продвинутая комбинаторика; **отложить** до якоря |
+| two-sat | (был PN→sliding-window .5) | g3 @long_ru,tag (nq3) | — | **DONE** | карточка создана и заэмбеждена (PR #25) |
+
+---
+
+## Нужно решение владельца
+
+1. **Старт P1.** Подтвердить порядок (или переставить). Рекомендация: начать с 6 базовых
+   (`prefix-sums`, `coordinate-compression`, `difference-array`, `monotonic-stack`,
+   `monotonic-deque`, `sparse-table`) — дёшево, чистые якоря, тянут paraphrase/crosslang.
+2. **Базовые приёмы: карточка vs секция хаба.** `prefix-sums`/`difference-array`/
+   `monotonic-*`/`coordinate-compression` могут быть либо отдельными карточками, либо частью
+   хаба (`two-pointers-foundations`/новый `basics-foundations`). Это влияет на гранулярность
+   графа L4 — твоё решение до старта.
+3. **`pick:null` — массовый reject.** Рекомендую все 16 активных кандидатов отклонить (они —
+   фаззи-шум). Технически это правка `golden_mapping_review.yaml` (human-review файл) —
+   **не делал** (вне read-only). Подтверди — оформлю отдельным заходом.
+4. **Кластер потоков.** `max-flow-dinic`/`bipartite-matching`/`min-cost-flow`/`min-cut` —
+   связный новый кластер, но editorial-якоря частичные (потоки не были отдельным срезом).
+   Возможно нужен отдельный `flows_slice` (ETL) перед карточками — отдельная волна/решение.
+5. **«⚠ якорь не найден»** (`edit-distance`, `ext-euclid`, `lucas`, `knuth-opt`, `spfa`):
+   keyword-поиск мог пропустить (как с two-sat). До карточки — ручная проверка якоря; где
+   якоря реально нет — **CP-Algorithms** (как у хабов) или **отложить**, карточку не выдумывать.
+6. **Слияния/алиасы вместо карточек:** `spfa`→alias `bellman-ford`; `lca-euler-rmq`→alternative
+   `lca-binary-lifting`; `gcd-euclid`→секция `number-theory-foundations`. Решить, что не плодить
+   отдельной карточкой.
+7. **two-sat в golden.** Напоминание из прошлой волны: golden rel для `long_ru_2sat` всё ещё
+   указывает на `scc-condensation`; ввод `two-sat` в golden rel + пере-проверка FLOOR — отдельное
+   решение (не в этом плане).
