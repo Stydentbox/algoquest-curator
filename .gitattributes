@@ -1,0 +1,12 @@
+# Normalize all text files to LF on commit (Windows-safe).
+* text=auto eol=lf
+
+# Binaries — never touch EOL.
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+*.pkl binary
+*.parquet binary
+*.db binary
+*.sqlite binary
