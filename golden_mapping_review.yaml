@@ -1,12 +1,12 @@
-_note: 'ПОДТВЕРДИ: pick = верный card_id (или null=UNMATCHED). candidates отсортированы.
-  Phase B берёт pick.'
+_note: 'ПОДТВЕРДИ: в каждой технике поле pick = верный card_id (или null=UNMATCHED).
+  candidates — отсортированы. Phase B (build) берёт pick.'
 stats:
   n_queries: 150
   n_techniques: 75
-  n_resolved: 39
-  n_ambiguous: 21
-  n_unmatched: 15
-  n_cards: 55
+  n_resolved: 42
+  n_ambiguous: 19
+  n_unmatched: 14
+  n_cards: 60
 techniques:
   aho-corasick:
     pick: 1
@@ -42,10 +42,16 @@ techniques:
       slug: binomial-coefficients-modular
       cover: 1.0
   bipartite-matching:
-    pick: null
+    pick: 676
     candidates:
+    - card_id: 676
+      slug: bipartite-matching
+      cover: 1.0
     - card_id: 1
       slug: aho-corasick
+      cover: 0.5
+    - card_id: 675
+      slug: bipartite-check
       cover: 0.5
     - card_id: 41
       slug: string-matching-foundations
@@ -257,6 +263,12 @@ techniques:
     - card_id: 30
       slug: prefix-function-kmp
       cover: 1.0
+  knapsack:
+    pick: 679
+    candidates:
+    - card_id: 679
+      slug: dp-knapsack
+      cover: 1.0
   knuth-opt:
     pick: null
     candidates:
@@ -351,10 +363,19 @@ techniques:
       slug: modular-arithmetic
       cover: 0.5
   max-flow-dinic:
-    pick: null
+    pick: 677
     candidates:
+    - card_id: 677
+      slug: max-flow-dinic
+      cover: 1.0
+    - card_id: 678
+      slug: flows-foundations
+      cover: 0.67
     - card_id: 617
       slug: monotonic-deque
+      cover: 0.33
+    - card_id: 676
+      slug: bipartite-matching
       cover: 0.33
   min-cost-flow:
     pick: null
@@ -362,18 +383,21 @@ techniques:
     - card_id: 28
       slug: mst-kruskal
       cover: 0.67
+    - card_id: 678
+      slug: flows-foundations
+      cover: 0.67
     - card_id: 9
       slug: dp-digit
       cover: 0.33
     - card_id: 10
       slug: dp-foundations
       cover: 0.33
-    - card_id: 17
-      slug: floyd-warshall
-      cover: 0.33
   min-cut:
-    pick: null
+    pick: 678
     candidates:
+    - card_id: 678
+      slug: flows-foundations
+      cover: 1.0
     - card_id: 9
       slug: dp-digit
       cover: 0.5
@@ -382,9 +406,6 @@ techniques:
       cover: 0.5
     - card_id: 10
       slug: dp-foundations
-      cover: 0.5
-    - card_id: 17
-      slug: floyd-warshall
       cover: 0.5
   modular-inverse:
     pick: 27
@@ -620,6 +641,9 @@ techniques:
     - card_id: 46
       slug: two-pointers-foundations
       cover: 1.0
+    - card_id: 678
+      slug: flows-foundations
+      cover: 0.5
     - card_id: 24
       slug: lca-binary-lifting
       cover: 0.5
@@ -635,8 +659,8 @@ techniques:
     - card_id: 32
       slug: scc-condensation
       cover: 0.5
-    - card_id: 46
-      slug: two-pointers-foundations
+    - card_id: 678
+      slug: flows-foundations
       cover: 0.5
   z-function:
     pick: 47
@@ -656,7 +680,6 @@ unmatched:
 - ext-euclid
 - fft-ntt
 - gauss
-- knapsack
 - lucas
 - meet-in-the-middle
 - mobius

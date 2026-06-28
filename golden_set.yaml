@@ -69,6 +69,18 @@ queries:
   text: центроидная декомпозиция
   relevant:
     5: 3
+- id: tag_matching
+  bucket: tag
+  text: паросочетание в двудольном графе
+  relevant:
+    676: 3
+    677: 1
+- id: tag_maxflow
+  bucket: tag
+  text: макс. поток / Диниц
+  relevant:
+    677: 3
+    678: 2
 - id: tag_segtree
   bucket: tag
   text: дерево отрезков
@@ -137,6 +149,11 @@ queries:
   text: алгоритм Манакера для всех палиндромных подстрок
   relevant:
     25: 3
+- id: named_kuhn
+  bucket: named
+  text: алгоритм Куна для максимального паросочетания
+  relevant:
+    676: 3
 - id: named_tarjan
   bucket: named
   text: алгоритм Тарьяна для компонент сильной связности
@@ -183,6 +200,17 @@ queries:
   text: z-функция строки
   relevant:
     47: 3
+- id: named_dinic
+  bucket: named
+  text: алгоритм Диница для максимального потока
+  relevant:
+    677: 3
+- id: named_hopcroft
+  bucket: named
+  text: алгоритм Хопкрофта-Карпа
+  relevant:
+    676: 3
+    677: 1
 - id: named_sieve
   bucket: named
   text: решето Эратосфена
@@ -283,6 +311,11 @@ queries:
   text: сжать большие или разрежённые координаты в маленькие индексы перед обработкой
   relevant:
     614: 3
+- id: para_knapsack
+  bucket: paraphrase
+  text: набрать максимальную суммарную ценность, не превысив вместимость
+  relevant:
+    679: 3
 - id: para_digit
   bucket: paraphrase
   text: сколько чисел в диапазоне удовлетворяют ограничению на свои цифры
@@ -369,6 +402,18 @@ queries:
   text: связать все вершины графа с минимальной суммарной стоимостью рёбер
   relevant:
     28: 3
+- id: cross_maxflow
+  bucket: crosslang
+  text: максимальный поток через сеть с заданными пропускными способностями
+  relevant:
+    677: 3
+    678: 2
+- id: cross_mincut
+  bucket: crosslang
+  text: минимальный разрез, разделяющий исток и сток сети
+  relevant:
+    678: 3
+    677: 2
 - id: cross_kmp
   bucket: crosslang
   text: поиск образца в тексте за линейное время без возвратов указателя
@@ -400,6 +445,11 @@ queries:
   text: поиск порогового значения параметра с монотонным предикатом
   relevant:
     2: 3
+- id: cross_knapsack
+  bucket: crosslang
+  text: оптимальный выбор предметов при ограничении суммарного веса
+  relevant:
+    679: 3
 - id: cross_digit
   bucket: crosslang
   text: подсчёт чисел по ограничениям на их десятичные цифры
@@ -435,6 +485,11 @@ queries:
   text: критические рёбра, увеличивающие число компонент связности при удалении
   relevant:
     4: 3
+- id: cross_matching
+  bucket: crosslang
+  text: максимальное паросочетание в двудольном графе
+  relevant:
+    676: 3
 - id: cross_aho
   bucket: crosslang
   text: конечный автомат для одновременного поиска многих образцов в тексте
@@ -455,6 +510,7 @@ queries:
     9: 3
   hard_negatives:
   - 10
+  - 679
 - id: long_ru_bridges_online
   bucket: long_ru
   text: Дан неориентированный граф, рёбра добавляются по запросам. После каждого добавления
@@ -486,6 +542,15 @@ queries:
     проезда. Как расширить состояние вершины?
   relevant:
     7: 3
+- id: long_ru_knapsack_count
+  bucket: long_ru
+  text: Есть монеты нескольких номиналов в неограниченном количестве. Сколькими способами
+    можно набрать сумму S, если порядок монет не важен? Какую динамику использовать
+    и в каком порядке вести перебор номиналов?
+  relevant:
+    679: 3
+  hard_negatives:
+  - 10
 - id: long_ru_string_period
   bucket: long_ru
   text: Дана строка; для каждого её префикса нужно определить, является ли он периодическим,
@@ -517,6 +582,14 @@ queries:
     динамики, чтобы уложиться по времени?
   relevant:
     8: 3
+- id: long_ru_maxflow_assign
+  bucket: long_ru
+  text: Есть работники и задачи; каждый работник может выполнять лишь подмножество
+    задач. Назначить максимум задач так, чтобы один работник выполнял не более одной
+    задачи. К какой классической графовой модели сводится задача?
+  relevant:
+    676: 3
+    677: 2
 - id: long_ru_seglazy_paint
   bucket: long_ru
   text: На прямой выполняются операции «покрасить отрезок [l, r] в цвет c», а в конце
@@ -615,6 +688,13 @@ queries:
   relevant:
     27: 3
     3: 2
+- id: long_ru_mincost_transport
+  bucket: long_ru
+  text: Есть склады с запасами и магазины со спросом, для каждой пары задана стоимость
+    перевозки единицы товара. Нужно удовлетворить спрос с минимальной суммарной стоимостью
+    доставки. К какой потоковой модели сводится задача?
+  relevant:
+    677: 1
 - id: long_ru_persistent_kth
   bucket: long_ru
   text: Нужно отвечать на запросы «k-й по величине элемент на отрезке [l, r]» в неизменяемом
