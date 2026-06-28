@@ -46,13 +46,13 @@ NDCG10_FLOOR   = {"tag": 0.86, "named": 0.79, "paraphrase": 0.73, "crosslang": 0
 
 # ---------------------------------------------------------------------------
 # PROD_FLOOR — пороги для prod-пути (retrieve_v2: bge-m3 dense-only, без reranker).
-# Калиброваны на golden_set.yaml (108 запросов, после перегенерации шага C).
-# observed bge-m3 dense: tag R=0.938/N=0.935 · named R=0.938/N=0.891 ·
-#   paraphrase R=0.875/N=0.688 · crosslang R=0.952/N=0.831 · long_ru R=0.826/N=0.610
+# Калиброваны на golden_set.yaml (121 запрос, 60 карточек после merge p1-batch-2).
+# observed bge-m3 dense: tag R=0.923/N=0.934 · named R=0.947/N=0.888 ·
+#   paraphrase R=0.860/N=0.693 · crosslang R=0.940/N=0.841 · long_ru R=0.808/N=0.581
 # Запас: Recall−0.08; nDCG−0.10 (tag/crosslang), −0.12 (named/paraphrase/long_ru).
-# Пороги НЕ ослаблены ради CI — фактические запасы 0.082–0.128.
-PROD_RECALL10_FLOOR = {"tag": 0.85, "named": 0.85, "paraphrase": 0.79, "crosslang": 0.87, "long_ru": 0.74}
-PROD_NDCG10_FLOOR   = {"tag": 0.83, "named": 0.77, "paraphrase": 0.56, "crosslang": 0.73, "long_ru": 0.49}
+# Пороги НЕ ослаблены ради CI — фактические запасы 0.082–0.121.
+PROD_RECALL10_FLOOR = {"tag": 0.84, "named": 0.86, "paraphrase": 0.78, "crosslang": 0.86, "long_ru": 0.72}
+PROD_NDCG10_FLOOR   = {"tag": 0.83, "named": 0.76, "paraphrase": 0.57, "crosslang": 0.74, "long_ru": 0.46}
 
 # Hard-negative, который не должен доминировать (история: dp-foundations).
 HARD_NEG_QID  = "long_ru_dp_digit"
