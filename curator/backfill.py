@@ -21,12 +21,13 @@ def compose_full_text(fm: dict, idea_ru: str) -> str:
 
 
 UPSERT = """
-INSERT INTO cards (slug, technique, technique_ru, aliases, tags, idea, idea_ru, full_text, difficulty, source)
-VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+INSERT INTO cards (slug, technique, technique_ru, aliases, tags, idea, idea_ru, full_text, difficulty, difficulty_max, source, representative_problems)
+VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
 ON CONFLICT (slug) DO UPDATE SET
   technique=EXCLUDED.technique, technique_ru=EXCLUDED.technique_ru, aliases=EXCLUDED.aliases,
   tags=EXCLUDED.tags, idea=EXCLUDED.idea, idea_ru=EXCLUDED.idea_ru, full_text=EXCLUDED.full_text,
-  difficulty=EXCLUDED.difficulty, source=EXCLUDED.source;
+  difficulty=EXCLUDED.difficulty, difficulty_max=EXCLUDED.difficulty_max,
+  source=EXCLUDED.source, representative_problems=EXCLUDED.representative_problems;
 """
 
 # tsv is computed here (query context) — to_tsvector/array_to_string are STABLE and thus
@@ -55,7 +56,8 @@ def backfill(conn) -> int:
         cur.execute(UPSERT, (
             slug, fm.get("technique"), fm.get("technique"), fm.get("aliases") or [],
             fm.get("tags") or [], "", idea_ru, compose_full_text(fm, idea_ru),
-            rng[0], fm.get("source"),
+            rng[0], rng[1] if len(rng) > 1 else None, fm.get("source"),
+            fm.get("representative_problems") or [],
         ))
         n += 1
     cur.execute(TSV_UPDATE)
