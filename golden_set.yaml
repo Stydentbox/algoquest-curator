@@ -31,10 +31,12 @@ queries:
   text: компоненты сильной связности
   relevant:
     32: 3
+    612: 1
 - id: tag_2sat
   bucket: tag
   text: 2-SAT
   relevant:
+    612: 3
     32: 2
 - id: tag_topo
   bucket: tag
@@ -56,6 +58,7 @@ queries:
   text: LCA двоичными подъёмами
   relevant:
     24: 3
+    14: 2
 - id: tag_hld
   bucket: tag
   text: HLD / тяжёлые-лёгкие пути
@@ -83,6 +86,11 @@ queries:
   text: дерево Фенвика
   relevant:
     16: 3
+- id: tag_sparse
+  bucket: tag
+  text: разреженная таблица / RMQ
+  relevant:
+    618: 3
 - id: tag_kmp
   bucket: tag
   text: KMP / префикс-функция
@@ -180,6 +188,11 @@ queries:
   text: решето Эратосфена
   relevant:
     36: 3
+- id: named_euclid
+  bucket: named
+  text: расширенный алгоритм Евклида
+  relevant:
+    29: 2
 - id: named_lucas
   bucket: named
   text: теорема Люка для биномиальных коэффициентов по модулю
@@ -205,6 +218,7 @@ queries:
   bucket: paraphrase
   text: как за константу отвечать на минимум на отрезке, если массив не изменяется
   relevant:
+    618: 3
     35: 1
 - id: para_fenwick
   bucket: paraphrase
@@ -222,6 +236,7 @@ queries:
   text: найти ближайшего общего предка двух вершин в корневом дереве
   relevant:
     24: 3
+    14: 2
 - id: para_bridges
   bucket: paraphrase
   text: найти рёбра, удаление которых разбивает связный граф на части
@@ -256,7 +271,18 @@ queries:
   bucket: paraphrase
   text: быстро отвечать на сумму на любом подотрезке после одной предобработки
   relevant:
+    613: 3
     16: 1
+- id: para_diff
+  bucket: paraphrase
+  text: много раз прибавлять на отрезке, а итоговый массив нужен лишь в конце
+  relevant:
+    615: 3
+- id: para_coord
+  bucket: paraphrase
+  text: сжать большие или разрежённые координаты в маленькие индексы перед обработкой
+  relevant:
+    614: 3
 - id: para_digit
   bucket: paraphrase
   text: сколько чисел в диапазоне удовлетворяют ограничению на свои цифры
@@ -267,6 +293,17 @@ queries:
   text: перебор по состоянию, где состояние — набор уже посещённых элементов
   relevant:
     8: 3
+- id: para_monostack
+  bucket: paraphrase
+  text: для каждого элемента найти ближайший больший слева
+  relevant:
+    616: 3
+- id: para_monodeque
+  bucket: paraphrase
+  text: поддерживать максимум в скользящем окне фиксированной ширины
+  relevant:
+    617: 3
+    618: 1
 - id: para_matexp
   bucket: paraphrase
   text: посчитать n-й член линейной рекуррентности при очень большом n
@@ -353,6 +390,11 @@ queries:
   text: двоичное индексированное дерево для накопительных префиксных сумм
   relevant:
     16: 3
+- id: cross_sparse
+  bucket: crosslang
+  text: предобработка для запросов минимума на неизменяемом массиве
+  relevant:
+    618: 3
 - id: cross_binans
   bucket: crosslang
   text: поиск порогового значения параметра с монотонным предикатом
@@ -482,6 +524,7 @@ queries:
     структуры и предварительные приёмы здесь нужны?
   relevant:
     34: 3
+    614: 2
 - id: long_ru_twoptr_sub
   bucket: long_ru
   text: В массиве из неотрицательных чисел нужно найти количество подотрезков, сумма
@@ -489,6 +532,7 @@ queries:
     решение не проходит. Как считать линейно?
   relevant:
     46: 3
+    613: 1
 - id: long_ru_binans_split
   bucket: long_ru
   text: Нужно разделить массив на K последовательных групп так, чтобы максимальная
@@ -517,6 +561,7 @@ queries:
     Нужно проверить, существует ли назначение, удовлетворяющее всем ограничениям,
     и при наличии — построить его. К чему сводится задача?
   relevant:
+    612: 3
     32: 2
 - id: long_ru_sieve_divisors
   bucket: long_ru
@@ -546,6 +591,7 @@ queries:
     n log n?
   relevant:
     16: 3
+    614: 1
 - id: long_ru_hashing_dup
   bucket: long_ru
   text: В наборе строк суммарной длины до 10^6 нужно проверить, существуют ли две

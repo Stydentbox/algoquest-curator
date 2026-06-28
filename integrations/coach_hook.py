@@ -20,7 +20,7 @@ import sys
 
 # rag/ — соседний пакет; добавляем корень репозитория в путь
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "rag"))
-from retrieve import recommend  # noqa: E402
+from retrieve_v2 import recommend  # noqa: E402
 
 from fastapi import FastAPI  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
