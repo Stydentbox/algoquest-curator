@@ -1,5 +1,12 @@
 _note: 'ПОДТВЕРДИ: pick = верный card_id (или null=UNMATCHED). candidates отсортированы.
   Phase B берёт pick.'
+stats:
+  n_queries: 150
+  n_techniques: 75
+  n_resolved: 39
+  n_ambiguous: 21
+  n_unmatched: 15
+  n_cards: 55
 techniques:
   aho-corasick:
     pick: 1
@@ -73,17 +80,29 @@ techniques:
     - card_id: 22
       slug: heavy-light-decomposition
       cover: 0.5
-  difference-array:
-    pick: null
+  coordinate-compression:
+    pick: 614
     candidates:
+    - card_id: 614
+      slug: coordinate-compression
+      cover: 1.0
+    - card_id: 619
+      slug: basics-foundations
+      cover: 1.0
+  difference-array:
+    pick: 615
+    candidates:
+    - card_id: 615
+      slug: difference-array
+      cover: 1.0
+    - card_id: 619
+      slug: basics-foundations
+      cover: 1.0
     - card_id: 47
       slug: z-function
       cover: 0.5
-    - card_id: 42
-      slug: suffix-array
-      cover: 0.5
-    - card_id: 18
-      slug: gcd-difference-trick
+    - card_id: 613
+      slug: prefix-sums
       cover: 0.5
   digit-dp:
     pick: 9
@@ -212,7 +231,7 @@ techniques:
       slug: floyd-warshall
       cover: 1.0
   gcd-euclid:
-    pick: null
+    pick: 29
     candidates:
     - card_id: 18
       slug: gcd-difference-trick
@@ -263,17 +282,26 @@ techniques:
       slug: segment-tree-descent
       cover: 0.33
   lca-euler-rmq:
-    pick: null
+    pick: 14
     candidates:
+    - card_id: 618
+      slug: sparse-table
+      cover: 0.33
     - card_id: 14
       slug: euler-tour-subtree
       cover: 0.33
     - card_id: 24
       slug: lca-binary-lifting
       cover: 0.33
+    - card_id: 619
+      slug: basics-foundations
+      cover: 0.33
   li-chao:
     pick: null
     candidates:
+    - card_id: 612
+      slug: two-sat
+      cover: 0.5
     - card_id: 1
       slug: aho-corasick
       cover: 0.5
@@ -282,9 +310,6 @@ techniques:
       cover: 0.5
     - card_id: 40
       slug: string-hashing
-      cover: 0.5
-    - card_id: 21
-      slug: greedy-foundations
       cover: 0.5
   linear-sieve:
     pick: 36
@@ -307,6 +332,9 @@ techniques:
     - card_id: 37
       slug: sliding-window
       cover: 1.0
+    - card_id: 617
+      slug: monotonic-deque
+      cover: 1.0
   manacher:
     pick: 25
     candidates:
@@ -322,6 +350,12 @@ techniques:
     - card_id: 27
       slug: modular-arithmetic
       cover: 0.5
+  max-flow-dinic:
+    pick: null
+    candidates:
+    - card_id: 617
+      slug: monotonic-deque
+      cover: 0.33
   min-cost-flow:
     pick: null
     candidates:
@@ -361,9 +395,36 @@ techniques:
     - card_id: 3
       slug: binomial-coefficients-modular
       cover: 0.5
+  monotonic-deque:
+    pick: 617
+    candidates:
+    - card_id: 617
+      slug: monotonic-deque
+      cover: 1.0
+    - card_id: 616
+      slug: monotonic-stack
+      cover: 0.5
+    - card_id: 619
+      slug: basics-foundations
+      cover: 0.5
+  monotonic-stack:
+    pick: 616
+    candidates:
+    - card_id: 616
+      slug: monotonic-stack
+      cover: 1.0
+    - card_id: 617
+      slug: monotonic-deque
+      cover: 0.5
+    - card_id: 619
+      slug: basics-foundations
+      cover: 0.5
   mos:
     pick: null
     candidates:
+    - card_id: 615
+      slug: difference-array
+      cover: 1.0
     - card_id: 24
       slug: lca-binary-lifting
       cover: 1.0
@@ -382,11 +443,11 @@ techniques:
     - card_id: 36
       slug: sieve-eratosthenes
       cover: 0.5
+    - card_id: 614
+      slug: coordinate-compression
+      cover: 0.5
     - card_id: 29
       slug: number-theory-foundations
-      cover: 0.5
-    - card_id: 3
-      slug: binomial-coefficients-modular
       cover: 0.5
   prefix-function:
     pick: 30
@@ -397,15 +458,18 @@ techniques:
     - card_id: 47
       slug: z-function
       cover: 0.5
+    - card_id: 613
+      slug: prefix-sums
+      cover: 0.5
     - card_id: 42
       slug: suffix-array
       cover: 0.5
-    - card_id: 40
-      slug: string-hashing
-      cover: 0.5
   prefix-sums:
-    pick: null
+    pick: 613
     candidates:
+    - card_id: 613
+      slug: prefix-sums
+      cover: 1.0
     - card_id: 42
       slug: suffix-array
       cover: 0.5
@@ -415,18 +479,21 @@ techniques:
     - card_id: 45
       slug: trie-prefix-tree
       cover: 0.5
-    - card_id: 30
-      slug: prefix-function-kmp
-      cover: 0.5
   scc-kosaraju:
     pick: 32
     candidates:
     - card_id: 32
       slug: scc-condensation
       cover: 1.0
+    - card_id: 612
+      slug: two-sat
+      cover: 0.5
   scc-tarjan:
     pick: 32
     candidates:
+    - card_id: 612
+      slug: two-sat
+      cover: 0.5
     - card_id: 32
       slug: scc-condensation
       cover: 0.5
@@ -484,6 +551,12 @@ techniques:
     - card_id: 11
       slug: dp-interval
       cover: 0.5
+  sparse-table:
+    pick: 618
+    candidates:
+    - card_id: 618
+      slug: sparse-table
+      cover: 1.0
   sqrt-decomposition:
     pick: null
     candidates:
@@ -501,6 +574,12 @@ techniques:
       cover: 1.0
     - card_id: 47
       slug: z-function
+      cover: 0.5
+    - card_id: 613
+      slug: prefix-sums
+      cover: 0.5
+    - card_id: 615
+      slug: difference-array
       cover: 0.5
   suffix-automaton:
     pick: null
@@ -545,8 +624,11 @@ techniques:
       slug: lca-binary-lifting
       cover: 0.5
   two-sat:
-    pick: null
+    pick: 612
     candidates:
+    - card_id: 612
+      slug: two-sat
+      cover: 1.0
     - card_id: 37
       slug: sliding-window
       cover: 0.5
@@ -568,7 +650,6 @@ techniques:
 unmatched:
 - bellman-ford
 - cht
-- coordinate-compression
 - crt
 - edit-distance
 - eertree
@@ -577,32 +658,8 @@ unmatched:
 - gauss
 - knapsack
 - lucas
-- max-flow-dinic
 - meet-in-the-middle
 - mobius
-- monotonic-deque
-- monotonic-stack
 - persistent-segtree
-- sparse-table
 - spfa
 - treap
-# reviewer 2026-06-26: кандидаты ниже — фаззи-шум неверной техники, ОТКЛОНЕНЫ;
-# техники остаются реальными пробелами (см. docs/curation-roadmap.md).
-# two-sat исключён (карточка создана в волне PR #25).
-rejected_picknull:
-- bipartite-matching
-- difference-array
-- divide-conquer-dp
-- dsu-on-tree
-- dsu-rollback
-- gcd-euclid
-- knuth-opt
-- lca-euler-rmq
-- li-chao
-- lis
-- min-cost-flow
-- min-cut
-- mos
-- prefix-sums
-- sqrt-decomposition
-- suffix-automaton
