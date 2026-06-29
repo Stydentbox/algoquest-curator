@@ -6,7 +6,7 @@ prerequisites: ["связный ацикличный граф", "список с
 difficulty_range: [800, 1700]
 representative_problems: ["698/B", "1153/D"]
 prerequisite_techniques: ["graph-traversal-foundations"]
-next_steps: ["lca-binary-lifting", "euler-tour-subtree", "centroid-decomposition", "dp-on-tree"]
+next_steps: ["lca-binary-lifting", "euler-tour-subtree", "centroid-decomposition", "dp-on-tree", "dsu-on-tree"]
 alternatives: []
 source: "CP-Algorithms"
 license: "CC BY-SA 4.0"
