@@ -2,11 +2,11 @@ _note: 'ПОДТВЕРДИ: в каждой технике поле pick = ве�
   candidates — отсортированы. Phase B (build) берёт pick.'
 stats:
   n_queries: 154
-  n_techniques: 76
-  n_resolved: 43
+  n_techniques: 77
+  n_resolved: 44
   n_ambiguous: 19
   n_unmatched: 14
-  n_cards: 62
+  n_cards: 64
 techniques:
   aho-corasick:
     pick: 1
@@ -132,8 +132,11 @@ techniques:
       slug: dijkstra-shortest-paths
       cover: 1.0
   divide-conquer-dp:
-    pick: null
+    pick: 682
     candidates:
+    - card_id: 682
+      slug: divide-conquer-dp
+      cover: 1.0
     - card_id: 5
       slug: centroid-decomposition
       cover: 0.67
@@ -142,9 +145,6 @@ techniques:
       cover: 0.33
     - card_id: 9
       slug: dp-digit
-      cover: 0.33
-    - card_id: 12
-      slug: dp-on-tree
       cover: 0.33
   dp-foundations:
     pick: 10
@@ -182,12 +182,18 @@ techniques:
     - card_id: 28
       slug: mst-kruskal
       cover: 1.0
+    - card_id: 683
+      slug: dsu-on-tree
+      cover: 1.0
     - card_id: 13
       slug: dsu-union-find
       cover: 1.0
   dsu-on-tree:
-    pick: null
+    pick: 683
     candidates:
+    - card_id: 683
+      slug: dsu-on-tree
+      cover: 1.0
     - card_id: 28
       slug: mst-kruskal
       cover: 1.0
@@ -197,14 +203,14 @@ techniques:
     - card_id: 13
       slug: dsu-union-find
       cover: 0.5
-    - card_id: 16
-      slug: fenwick-tree-bit
-      cover: 0.5
   dsu-rollback:
     pick: null
     candidates:
     - card_id: 28
       slug: mst-kruskal
+      cover: 0.5
+    - card_id: 683
+      slug: dsu-on-tree
       cover: 0.5
     - card_id: 13
       slug: dsu-union-find
@@ -230,6 +236,21 @@ techniques:
     - card_id: 16
       slug: fenwick-tree-bit
       cover: 1.0
+  flows-foundations:
+    pick: 678
+    candidates:
+    - card_id: 678
+      slug: flows-foundations
+      cover: 1.0
+    - card_id: 10
+      slug: dp-foundations
+      cover: 0.5
+    - card_id: 44
+      slug: trees-foundations
+      cover: 0.5
+    - card_id: 21
+      slug: greedy-foundations
+      cover: 0.5
   floyd-warshall:
     pick: 17
     candidates:
@@ -272,6 +293,9 @@ techniques:
   knuth-opt:
     pick: null
     candidates:
+    - card_id: 682
+      slug: divide-conquer-dp
+      cover: 0.5
     - card_id: 21
       slug: greedy-foundations
       cover: 0.5
@@ -314,14 +338,14 @@ techniques:
     - card_id: 612
       slug: two-sat
       cover: 0.5
+    - card_id: 683
+      slug: dsu-on-tree
+      cover: 0.5
     - card_id: 1
       slug: aho-corasick
       cover: 0.5
     - card_id: 37
       slug: sliding-window
-      cover: 0.5
-    - card_id: 40
-      slug: string-hashing
       cover: 0.5
   linear-sieve:
     pick: 36
@@ -685,12 +709,6 @@ techniques:
       cover: 1.0
     - card_id: 30
       slug: prefix-function-kmp
-      cover: 1.0
-  flows-foundations:
-    pick: 678
-    candidates:
-    - card_id: 678
-      slug: flows-foundations
       cover: 1.0
 unmatched:
 - bellman-ford
