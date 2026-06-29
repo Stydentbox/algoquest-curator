@@ -124,8 +124,8 @@ queries:
   - { id: cross_dijkstra,  bucket: crosslang, text: "поиск кратчайшего пути в взвешенном графе без отрицательных рёбер", relevant_techniques: { dijkstra: 3 } }
   - { id: cross_topo,      bucket: crosslang, text: "линейное упорядочивание вершин ориентированного ациклического графа", relevant_techniques: { topo-sort: 3 } }
   - { id: cross_mst,       bucket: crosslang, text: "связать все вершины графа с минимальной суммарной стоимостью рёбер", relevant_techniques: { mst-kruskal: 3, mst-prim: 2 } }
-  - { id: cross_maxflow,   bucket: crosslang, text: "максимальный поток через сеть с заданными пропускными способностями", relevant_techniques: { max-flow-dinic: 3, min-cut: 2 } }
-  - { id: cross_mincut,    bucket: crosslang, text: "минимальный разрез, разделяющий исток и сток сети", relevant_techniques: { min-cut: 3, max-flow-dinic: 2 } }
+  - { id: cross_maxflow,   bucket: crosslang, text: "максимальный поток через сеть с заданными пропускными способностями", relevant_techniques: { max-flow-dinic: 3, flows-foundations: 1 } }
+  - { id: cross_mincut,    bucket: crosslang, text: "минимальный разрез, разделяющий исток и сток сети", relevant_techniques: { max-flow-dinic: 2, flows-foundations: 1 } }
   - { id: cross_kmp,       bucket: crosslang, text: "поиск образца в тексте за линейное время без возвратов указателя", relevant_techniques: { kmp: 3, z-function: 1 } }
   - { id: cross_suffarray, bucket: crosslang, text: "лексикографически отсортированный массив всех суффиксов строки", relevant_techniques: { suffix-array: 3 } }
   - { id: cross_hashing,   bucket: crosslang, text: "полиномиальное хеширование строк для сравнения подстрок", relevant_techniques: { hashing: 3 } }
@@ -301,3 +301,16 @@ queries:
     bucket: long_ru
     text: "Нужно отвечать на запросы «k-й по величине элемент на отрезке [l, r]» в неизменяемом массиве, запросов очень много. Какая структура с сохранением версий по префиксам позволяет это делать за логарифм?"
     relevant_techniques: { persistent-segtree: 3, segment-tree: 1 }
+
+  # --- min-cost-flow (named bucket) ---
+  - { id: named_mcmf,        bucket: named, text: "алгоритм MCMF, поток минимальной стоимости методом последовательных кратчайших путей", relevant_techniques: { min-cost-flow: 3 } }
+
+  # --- min-cut-bipartite-reduction (3 запроса: tag / paraphrase / long_ru) ---
+  - { id: tag_mwis_bipartite, bucket: tag, text: "двудольный граф взвешенное независимое множество поток", relevant_techniques: { min-cut-bipartite-reduction: 3 } }
+
+  - { id: para_mwis_mincut,   bucket: paraphrase, text: "выбрать набор вершин двудольного графа с максимальным суммарным весом, запретив включение обоих концов каждого ребра конфликта", relevant_techniques: { min-cut-bipartite-reduction: 3, max-flow-dinic: 1 } }
+
+  - id: long_ru_mwis_project
+    bucket: long_ru
+    text: "В двудольном графе каждой вершине назначен положительный вес выгоды. Некоторые пары (a, b) несовместимы: ни одна из двух вершин не может войти одновременно в выбранное множество. Нужно выбрать независимое множество вершин с максимальной суммарной выгодой. Как свести к потоку: что соединяется с истоком и стоком, какова ёмкость рёбер конфликта, и как из значения максимального потока вычислить ответ?"
+    relevant_techniques: { min-cut-bipartite-reduction: 3, max-flow-dinic: 1 }

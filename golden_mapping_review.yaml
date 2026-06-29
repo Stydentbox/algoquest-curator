@@ -1,12 +1,12 @@
 _note: 'ПОДТВЕРДИ: в каждой технике поле pick = верный card_id (или null=UNMATCHED).
   candidates — отсортированы. Phase B (build) берёт pick.'
 stats:
-  n_queries: 150
-  n_techniques: 75
-  n_resolved: 42
+  n_queries: 154
+  n_techniques: 76
+  n_resolved: 43
   n_ambiguous: 19
   n_unmatched: 14
-  n_cards: 60
+  n_cards: 62
 techniques:
   aho-corasick:
     pick: 1
@@ -368,35 +368,38 @@ techniques:
     - card_id: 677
       slug: max-flow-dinic
       cover: 1.0
+    - card_id: 680
+      slug: min-cost-flow
+      cover: 0.67
     - card_id: 678
       slug: flows-foundations
       cover: 0.67
-    - card_id: 617
-      slug: monotonic-deque
-      cover: 0.33
-    - card_id: 676
-      slug: bipartite-matching
-      cover: 0.33
+    - card_id: 681
+      slug: min-cut-bipartite-reduction
+      cover: 0.67
   min-cost-flow:
-    pick: null
+    pick: 680
     candidates:
+    - card_id: 680
+      slug: min-cost-flow
+      cover: 1.0
     - card_id: 28
       slug: mst-kruskal
       cover: 0.67
     - card_id: 678
       slug: flows-foundations
       cover: 0.67
-    - card_id: 9
-      slug: dp-digit
-      cover: 0.33
-    - card_id: 10
-      slug: dp-foundations
-      cover: 0.33
+    - card_id: 681
+      slug: min-cut-bipartite-reduction
+      cover: 0.67
   min-cut:
-    pick: 678
+    pick: null
     candidates:
     - card_id: 678
       slug: flows-foundations
+      cover: 1.0
+    - card_id: 681
+      slug: min-cut-bipartite-reduction
       cover: 1.0
     - card_id: 9
       slug: dp-digit
@@ -404,9 +407,21 @@ techniques:
     - card_id: 28
       slug: mst-kruskal
       cover: 0.5
-    - card_id: 10
-      slug: dp-foundations
+  min-cut-bipartite-reduction:
+    pick: 681
+    candidates:
+    - card_id: 681
+      slug: min-cut-bipartite-reduction
+      cover: 1.0
+    - card_id: 678
+      slug: flows-foundations
       cover: 0.5
+    - card_id: 9
+      slug: dp-digit
+      cover: 0.25
+    - card_id: 28
+      slug: mst-kruskal
+      cover: 0.25
   modular-inverse:
     pick: 27
     candidates:
@@ -670,6 +685,12 @@ techniques:
       cover: 1.0
     - card_id: 30
       slug: prefix-function-kmp
+      cover: 1.0
+  flows-foundations:
+    pick: 678
+    candidates:
+    - card_id: 678
+      slug: flows-foundations
       cover: 1.0
 unmatched:
 - bellman-ford
