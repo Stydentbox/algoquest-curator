@@ -84,11 +84,11 @@ golden: максимальный грейд @ бакеты (nq = число за
 | monotonic-deque | UNM | g3 @paraphrase (nq1) | ✓ ph0_segtree:1290A | **P1** | sliding-window max |
 | sparse-table | UNM | g3 @crosslang,paraphrase,tag (nq4) | ✓ binsearch:1709D ×4 | **P1** | базовый RMQ |
 | knapsack | UNM | g3 @crosslang,long_ru,paraphrase (nq3) | ✓ adv_dp:1132E | **P1** | базовый DP; hard-neg |
-| lis | PN→sliding-window(1.0) | g3 @crosslang,paraphrase (nq2) | ✓ greedy:1817A ×3 | **P1** | cover1.0=ШУМ→reject |
+| lis | PN→sliding-window(1.0) | g3 @crosslang,paraphrase (nq2) | ✗ нет чистого якоря (1304/D — конструктив; 960/F — граф-вариант; O(n log n) tails не покрыт) | **→ отложено** | cover1.0=ШУМ→reject; нужен срез с задачей, где binsearch/patience sorting — основной приём |
 | bipartite-matching | PN→aho-corasick(.5) | g3 @crosslang,long_ru,named,tag (nq5) | ✓ graphs:1949I tag×10 | **P1** | хаб matchings; reject |
 | max-flow-dinic | UNM | g3 @crosslang,named,tag (nq8) | ✓ graphs:730I ×5 | **P1** | хаб потоков, макс nq |
-| mos | PN→lca-binary-lifting(1.0) | g3 @long_ru,paraphrase,tag (nq3) | ✓ number_theory:1444A ×32 | **P1** | офлайн; cover1.0=ШУМ→reject |
-| cht | UNM | g3 @crosslang,long_ru,named (nq4) | ✓ adv_dp:988F ×3 | **P1** | DP-опт |
+| mos | PN→lca-binary-lifting(1.0) | g3 @long_ru,paraphrase,tag (nq3) | ✗ нет чистого якоря (1335/E2 и 1771/F — оба editorial отвергают Mo's в пользу другого решения) | **→ отложено** | cover1.0=ШУМ→reject; нужен ETL offline/sqrt-decomposition срез |
+| cht | UNM | g3 @crosslang,long_ru,named (nq4) | ✗ нет чистого якоря (1715/E — только DP-формула, механика огибающей не описана; 988/F — Li Chao tree, не CHT) | **→ отложено** | отделить от li-chao; нужен срез с разбором построения hull |
 | fft-ntt | UNM | g3 @crosslang,long_ru,named (nq3) | ✓ combinatorics:1559E tag×4 | **P2** | продвинутый; тяжёлая карточка |
 | divide-conquer-dp | PN→centroid(.67) | g3 @named; long_ru (nq3) | ✓ adv_dp:1285D tag×26 | **P2** | DP-опт; reject |
 | dsu-on-tree | PN→mst-kruskal(1.0) | g3 @long_ru,named,tag (nq3) | ✓ adv_dp:1132E (sack) | **P2** | деревья; cover1.0=ШУМ→reject |
@@ -141,3 +141,69 @@ golden: максимальный грейд @ бакеты (nq = число за
 7. **two-sat в golden.** Напоминание из прошлой волны: golden rel для `long_ru_2sat` всё ещё
    указывает на `scc-condensation`; ввод `two-sat` в golden rel + пере-проверка FLOOR — отдельное
    решение (не в этом плане).
+
+---
+
+## Отложено: нужен ETL/материал (фиксация 2026-06-29)
+
+Разведка editorial-якорей проведена read-only (все срезы corpus/*.sqlite). Три техники
+переведены из P1 в «отложено» — не «нет карточки», а «нет чистого anchor для pattern-card».
+CP-Algorithms-fallback для них не применять (правило: хабы-foundations — CP-Algorithms,
+конкретные приёмы — editorial-first).
+
+| техника | что нашлось | почему не якорь | что нужно |
+|---|---|---|---|
+| **mos** | `1335/E2`: *"Mo's is possible but hard to implement, so I won't describe it here"*; `1771/F`: *"If this were not online mode, Mo Algorithm could be used"* | Оба editorial **отвергают** технику в пользу другого решения | Новый ETL-срез с тегами `offline` + `sqrt-decomposition`; нужна задача, где Mo's — основной приём |
+| **lis** | `1304/D` (Shortest/Longest LIS) — конструктив O(n); `960/F` (Pathwalks) — LIS на графе через map | `1304/D` учит конструированию перестановки, не алгоритму. `960/F` использует `std::map`, не `lower_bound`/tails array; граф-вариант | Нужен срез с задачей, где O(n log n) patience sorting / binary search on tails — **основной** приём |
+| **cht** | `1715/E` (Long Way Home) — есть формула `min_u(d[u]+(u−v)²)`; `988/F` — Li Chao tree; `1625/C`, `1858/D` — однострочные упоминания | `1715/E` называет CHT, но не объясняет построение огибающей. `988/F` — Li Chao, не классическая CHT (deque/monotone hull) | Нужен срез с задачей, где editorial разбирает построение convex hull из прямых и запрос минимума |
+
+> `li-chao` (P2 в таблице) — **отдельная** техника с отдельным якорем (`988/F` подходит для
+> карточки Li Chao tree). Не смешивать с CHT.
+
+---
+
+## Состояние P1 на 2026-06-29 / Что создавать дальше
+
+### P1: итог
+
+| # | техника | статус |
+|---|---|---|
+| 1 | prefix-sums | **DONE** — `cards/prefix-sums.md` |
+| 2 | coordinate-compression | **DONE** — `cards/coordinate-compression.md` |
+| 3 | difference-array | **DONE** — `cards/difference-array.md` |
+| 4 | monotonic-stack | **DONE** — `cards/monotonic-stack.md` |
+| 5 | monotonic-deque | **DONE** — `cards/monotonic-deque.md` |
+| 6 | sparse-table | **DONE** — `cards/sparse-table.md` |
+| 7 | knapsack | **DONE** — `cards/dp-knapsack.md` |
+| 8 | lis | **→ отложено** (нет editorial-якоря) |
+| 9 | bipartite-matching | **DONE** — `cards/bipartite-matching.md` |
+| 10 | max-flow-dinic | **DONE** — `cards/max-flow-dinic.md` |
+| 11 | mos | **→ отложено** (нет editorial-якоря) |
+| 12 | cht | **→ отложено** (нет editorial-якоря) |
+
+P1 полностью закрыт, кроме трёх отложенных.
+
+### Готово к созданию без нового ETL (P2, чистый anchor)
+
+| техника | anchor | приоритет |
+|---|---|---|
+| **divide-conquer-dp** | `adv_dp:1285D` tag×26 | P2 |
+| **dsu-on-tree** | `adv_dp:1132E` (small-to-large / DSU on tree) | P2 |
+| **min-cost-flow** | `graphs:1511D` | P2 |
+| **min-cut** | `graphs:808F` ×2 | P2 |
+| **crt** | `combinatorics:1748D` tag | P2 |
+| **meet-in-the-middle** | `adv_dp:1006F` tag×5 | P2 |
+| **persistent-segtree** | `adv_dp:960F` ×2 | P2 |
+| **treap** | `trees:1286B` (cartesian tree) ×3 | P2 |
+| **li-chao** | `adv_dp:988F` (Li Chao tree — отдельно от CHT) | P2 |
+| **fft-ntt** | `combinatorics:1559E` tag×4 | P2, тяжёлая |
+| **suffix-automaton** | `strings:1202E` | P3 |
+| **eertree** | `adv_dp:1771D` (palindromic tree) | P3 |
+| **gauss** | `graphs:845G` ×3 | P3 |
+| **mobius** | `combinatorics:1559E` ×3 | P3 |
+
+### Требует ручной проверки якоря до карточки (⚠)
+
+`bellman-ford` (anchor тонкий: r2500), `edit-distance` (keyword не найден),
+`ext-euclid` (keyword не найден), `knuth-opt` (нет якоря → вероятно отложить),
+`lucas` (нет якоря → вероятно отложить), `spfa` (нет якоря → alias к bellman-ford?).
