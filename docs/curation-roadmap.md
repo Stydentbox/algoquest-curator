@@ -207,3 +207,39 @@ P1 полностью закрыт, кроме трёх отложенных.
 `bellman-ford` (anchor тонкий: r2500), `edit-distance` (keyword не найден),
 `ext-euclid` (keyword не найден), `knuth-opt` (нет якоря → вероятно отложить),
 `lucas` (нет якоря → вероятно отложить), `spfa` (нет якоря → alias к bellman-ford?).
+
+---
+
+## ⚠ Операционные подвохи build_golden (зафиксировано 2026-06-29)
+
+### 1. `propose` ПЕРЕЗАПИСЫВАЕТ ручные picks
+
+`build_golden.py propose` перезаписывает **весь** `golden_mapping_review.yaml`,
+сбрасывая ранее подтверждённые picks для AMBIGUOUS-техник (cover < 1.0 или несколько
+кандидатов) в `null`. AUTO-PICK перехватывает новые слаги, но старые ручные пики теряются.
+
+**Протокол после каждого `propose`:**
+1. `git show HEAD:golden_mapping_review.yaml` — извлечь старые подтверждённые picks.
+2. Влить их обратно в новый файл скриптом (как `curator/backfill.py`-паттерн), сохраняя
+   только новые авто-пики и добавляя новые ручные.
+3. Затем запускать `build` (Phase B).
+
+Без этого шага каждый `propose` тихо деградирует golden: часть техник выпадает из
+mapping → часть запросов дропается → метрики падают без видимой причины.
+
+### 2. Известные ложные авто-пики (занулять при каждом `propose`)
+
+| slug | авто-пик | почему ложный |
+|---|---|---|
+| `dsu-on-tree` | `28:mst-kruskal` | cover=1.0 по токену «dsu», но Краскал ≠ DSU on tree |
+| `divide-conquer-dp` | `5:centroid-decomposition` | cover=0.67, centroid-decomp ≠ D&C DP |
+
+Оба slug → `null` вручную после propose (у техник нет карточек).
+`dsu-on-tree` появится как AUTO-PICK снова при следующем propose — проверять.
+
+### 3. `min-cut` — оставлять `null`
+
+Slug `min-cut` фаззи-матчится на `flows-foundations` и `min-cut-bipartite-reduction`.
+Правильное состояние: `pick: null`. Карточки-алгоритма min-cut не создавать.
+Запросы `cross_maxflow` / `cross_mincut` покрыты через явный `flows-foundations: 1`
+в `relevant_techniques` (`golden_queries.yaml` строки 127–128).
