@@ -41,6 +41,8 @@ python rag/embed_cards.py                # проиндексировать ка
 python rag/retrieve.py search "сумма на отрезке с обновлением"
 ```
 
-## Лицензии источников
-`open-r1/codeforces` — CC BY 4.0 · `deepmind/code_contests` — CC BY 4.0. Атрибуция обязательна
-и сохраняется в каждой записи корпуса.
+## Source licenses
+- `open-r1/codeforces` — ODC-By 4.0
+- `google-deepmind/code_contests` — Apache-2.0 (code), CC BY 4.0 (non-code materials)
+
+Attribution is mandatory and preserved in every corpus record. See [LICENSE](./LICENSE).
