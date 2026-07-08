@@ -1,5 +1,13 @@
 # CP Pattern Engine
 
+> **English summary**
+> A curated knowledge base of effective competitive-programming techniques, built from
+> LICENSED corpora only. Pipeline: licensed datasets → LLM-curated pattern cards, human-reviewed
+> → Obsidian + pgvector → integrated into AlgoQuest Coach for personalized delivery.
+> License: code is MIT; source data retains its own terms (ODC-By 4.0 / Apache-2.0 + CC BY 4.0
+> — see [LICENSE](./LICENSE)).
+> Built by a CS teacher in Moldova for olympiad training.
+
 Курируемая база **эффективных приёмов** спортивного программирования из лицензированных
 корпусов задач Codeforces → карточки приёмов (Obsidian + pgvector) → интеграция в **AlgoQuest Coach**.
 
@@ -41,8 +49,8 @@ python rag/embed_cards.py                # проиндексировать ка
 python rag/retrieve.py search "сумма на отрезке с обновлением"
 ```
 
-## Лицензии источников
-`open-r1/codeforces` — CC BY 4.0 · `deepmind/code_contests` — CC BY 4.0. Атрибуция обязательна
-и сохраняется в каждой записи корпуса.
+## Source licenses
+- `open-r1/codeforces` — ODC-By 4.0
+- `google-deepmind/code_contests` — Apache-2.0 (code), CC BY 4.0 (non-code materials)
 
-See [LICENSE](./LICENSE)
+Attribution is mandatory and preserved in every corpus record. See [LICENSE](./LICENSE).
