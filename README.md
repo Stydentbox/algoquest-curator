@@ -1,5 +1,13 @@
 # CP Pattern Engine
 
+> **English summary**
+> A curated knowledge base of effective competitive-programming techniques, built from
+> LICENSED corpora only. Pipeline: licensed datasets → LLM-curated pattern cards, human-reviewed
+> → Obsidian + pgvector → integrated into AlgoQuest Coach for personalized delivery.
+> License: code is MIT; source data retains its own terms (ODC-By 4.0 / Apache-2.0 + CC BY 4.0
+> — see [LICENSE](./LICENSE)).
+> Built by a CS teacher in Moldova for olympiad training.
+
 Курируемая база **эффективных приёмов** спортивного программирования из лицензированных
 корпусов задач Codeforces → карточки приёмов (Obsidian + pgvector) → интеграция в **AlgoQuest Coach**.
 
