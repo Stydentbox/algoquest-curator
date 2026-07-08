@@ -42,6 +42,7 @@ python rag/retrieve.py search "сумма на отрезке с обновле�
 ```
 
 ## Source licenses
-`open-r1/codeforces` — ODC-By 4.0 · `google-deepmind/code_contests` — Apache-2.0 (code), CC BY 4.0
-(non-code materials). Attribution is mandatory and preserved in every corpus record.
-See [LICENSE](./LICENSE).
+- `open-r1/codeforces` — ODC-By 4.0
+- `google-deepmind/code_contests` — Apache-2.0 (code), CC BY 4.0 (non-code materials)
+
+Attribution is mandatory and preserved in every corpus record. See [LICENSE](./LICENSE).
