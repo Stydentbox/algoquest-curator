@@ -44,3 +44,5 @@ python rag/retrieve.py search "сумма на отрезке с обновле�
 ## Лицензии источников
 `open-r1/codeforces` — CC BY 4.0 · `deepmind/code_contests` — CC BY 4.0. Атрибуция обязательна
 и сохраняется в каждой записи корпуса.
+
+See [LICENSE](./LICENSE)
