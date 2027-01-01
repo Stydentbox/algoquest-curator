@@ -204,8 +204,11 @@ techniques:
       slug: dsu-union-find
       cover: 0.5
   dsu-rollback:
-    pick: null
+    pick: 704
     candidates:
+    - card_id: 704
+      slug: dsu-rollback
+      cover: 1.0
     - card_id: 28
       slug: mst-kruskal
       cover: 0.5
@@ -710,6 +713,12 @@ techniques:
     - card_id: 30
       slug: prefix-function-kmp
       cover: 1.0
+  meet-in-the-middle:
+    pick: 721
+    candidates:
+    - card_id: 721
+      slug: meet-in-the-middle
+      cover: 1.0
 unmatched:
 - bellman-ford
 - cht
@@ -720,7 +729,6 @@ unmatched:
 - fft-ntt
 - gauss
 - lucas
-- meet-in-the-middle
 - mobius
 - persistent-segtree
 - spfa
