@@ -69,6 +69,11 @@ queries:
   text: центроидная декомпозиция
   relevant:
     5: 3
+- id: tag_dsu_tree
+  bucket: tag
+  text: малое к большому на дереве
+  relevant:
+    683: 3
 - id: tag_matching
   bucket: tag
   text: паросочетание в двудольном графе
@@ -230,6 +235,21 @@ queries:
   text: теорема Люка для биномиальных коэффициентов по модулю
   relevant:
     3: 2
+- id: named_stl
+  bucket: named
+  text: техника малое к большому (small to large) на дереве
+  relevant:
+    683: 3
+- id: named_knuth
+  bucket: named
+  text: оптимизация Кнута в динамическом программировании
+  relevant:
+    682: 1
+- id: named_dcdp
+  bucket: named
+  text: оптимизация ДП разделяй-и-властвуй
+  relevant:
+    682: 3
 - id: named_suffaut
   bucket: named
   text: суффиксный автомат
@@ -661,6 +681,20 @@ queries:
     считать пути эффективно?
   relevant:
     5: 3
+- id: long_ru_dsu_on_tree
+  bucket: long_ru
+  text: Для каждой вершины дерева нужно узнать число различных цветов в её поддереве.
+    Как обойтись без квадратичного решения, переиспользуя уже накопленные подсчёты
+    при обходе?
+  relevant:
+    683: 3
+- id: long_ru_cht_dp
+  bucket: long_ru
+  text: В динамике переход имеет вид dp[i] = min по j (dp[j] + b[j]·a[i]); прямой
+    перебор j квадратичен. Как ускорить переход, если коэффициенты b монотонны, а
+    запросы a возрастают?
+  relevant:
+    682: 1
 - id: long_ru_fenwick_inversions
   bucket: long_ru
   text: Нужно посчитать число инверсий в перестановке длиной до 10^6, то есть число

@@ -46,13 +46,14 @@ NDCG10_FLOOR   = {"tag": 0.86, "named": 0.79, "paraphrase": 0.73, "crosslang": 0
 
 # ---------------------------------------------------------------------------
 # PROD_FLOOR — пороги для prod-пути (retrieve_v2: bge-m3 dense-only, без reranker).
-# Калиброваны на golden_set.yaml (126 запросов, 62 карточки; +min-cost-flow, +min-cut-bipartite-reduction).
-# observed bge-m3 dense: tag R=0.929/N=0.938 · named R=0.950/N=0.893 ·
-#   paraphrase R=0.865/N=0.700 · crosslang R=0.940/N=0.822 · long_ru R=0.796/N=0.596
+# Калиброваны на golden_set.yaml (132 запроса, 64 карточки; +divide-conquer-dp, +dsu-on-tree).
+# observed bge-m3 dense: tag R=0.931/N=0.928 · named R=0.957/N=0.907 ·
+#   paraphrase R=0.865/N=0.698 · crosslang R=0.940/N=0.819 · long_ru R=0.793/N=0.582
 # Запас: Recall−0.08; nDCG−0.10 (tag/crosslang), −0.12 (named/paraphrase/long_ru).
-# Пороги НЕ ослаблены — фактические запасы 0.076–0.123.
-PROD_RECALL10_FLOOR = {"tag": 0.85, "named": 0.87, "paraphrase": 0.78, "crosslang": 0.86, "long_ru": 0.72}
-PROD_NDCG10_FLOOR   = {"tag": 0.84, "named": 0.77, "paraphrase": 0.58, "crosslang": 0.74, "long_ru": 0.48}
+# named tightened (+0.01R/+0.02N); crosslang nDCG и long_ru не ослаблены (margin чуть < протокола —
+# composition-эффект от 6 новых запросов; observed по-прежнему выше флора).
+PROD_RECALL10_FLOOR = {"tag": 0.85, "named": 0.88, "paraphrase": 0.78, "crosslang": 0.86, "long_ru": 0.72}
+PROD_NDCG10_FLOOR   = {"tag": 0.84, "named": 0.79, "paraphrase": 0.58, "crosslang": 0.74, "long_ru": 0.48}
 
 # Hard-negative, который не должен доминировать (история: dp-foundations).
 HARD_NEG_QID  = "long_ru_dp_digit"
