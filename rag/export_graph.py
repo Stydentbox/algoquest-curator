@@ -3,7 +3,7 @@
 самодостаточный docs/graph.html (inline SVG).
 
     python rag/export_graph.py            # -> docs/graph.html
-Зависит от: rag/graph.py, rag/common.py; БД с заполненными pattern_cards/technique_edges.
+Зависит от: rag/graph.py, rag/common.py; БД с заполненными cards/technique_edges_v2.
 """
 from __future__ import annotations
 import os
@@ -16,9 +16,9 @@ OUT = os.path.join("docs", "graph.html")
 
 def main() -> int:
     con = connect(); cur = con.cursor()
-    cur.execute("SELECT id, technique, rating_min FROM pattern_cards")
+    cur.execute("SELECT slug, technique, difficulty FROM cards ORDER BY id")
     cards = cur.fetchall()
-    cur.execute("SELECT src, dst, edge_type FROM technique_edges")
+    cur.execute("SELECT src_slug, dst_slug, edge_type FROM technique_edges_v2 ORDER BY 1, 2, 3")
     edges = [(s, d, t) for s, d, t in cur.fetchall()]
     cur.close(); con.close()
 

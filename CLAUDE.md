@@ -43,7 +43,7 @@
 
 ## Текущее покрытие базы знаний (кластеры)
 
-60 карточек в связных тематических кластерах графа L4 (хаб-`*-foundations` + техники).
+67 карточек в связных тематических кластерах графа L4 (хаб-`*-foundations` + техники).
 Каждый кластер собран по конвейеру: срез L1 → `curator`→`reviewer` → `proxy_metrics` →
 эмбеддинг → граф. Хабы якорятся на CP-Algorithms (CC BY-SA 4.0), техники — на editorial
 из `open-r1/codeforces` (CC BY 4.0).
@@ -51,16 +51,17 @@
 | Кластер | Карточки |
 |---|---|
 | **Дерево отрезков** | точечное обновление · lazy propagation · спуск по дереву · дерево Фенвика |
-| **Динамическое программирование** | `dp-foundations` · bitmask · интервальное · на дереве · цифровое · SOS DP · профильное bitmask DP · матричное возведение · задача о рюкзаке (`dp-knapsack`) |
-| **Графы** | `graph-traversal-foundations` · DSU/union-find · Дейкстра · топсорт/DAG DP · MST/Краскал · Флойд–Уоршелл · мосты/точки сочленения · конденсация SCC · 2-SAT |
-| **Деревья** | `trees-foundations` · LCA/двоичные подъёмы · обход Эйлера · HLD · центроидная декомпозиция |
+| **Динамическое программирование** | `dp-foundations` · bitmask · интервальное · на дереве · цифровое · SOS DP · профильное bitmask DP · матричное возведение · задача о рюкзаке (`dp-knapsack`) · D&C-оптимизация (`divide-conquer-dp`) |
+| **Графы** | `graph-traversal-foundations` · DSU/union-find · DSU с откатом (`dsu-rollback`) · Дейкстра · топсорт/DAG DP · MST/Краскал · Флойд–Уоршелл · мосты/точки сочленения · конденсация SCC · 2-SAT |
+| **Деревья** | `trees-foundations` · LCA/двоичные подъёмы · обход Эйлера · HLD · центроидная декомпозиция · DSU on tree (`dsu-on-tree`) |
 | **Теория чисел** | `number-theory-foundations` · решето/SPF · модульная арифметика · gcd-разности |
 | **Комбинаторика** | `combinatorics-foundations` · биномиальные коэффициенты по модулю · включение-исключение · шары и перегородки |
 | **Строки** | `string-matching-foundations` · полиномиальное хеширование · префикс-функция/KMP · Z-функция · бор · Ахо-Корасик · суффиксный массив+LCP · Манакер |
 | **Жадность** | `greedy-foundations` · жадность по сортировке · обменный аргумент |
 | **Два указателя** | `two-pointers-foundations` · скользящее окно |
-| **Базовые приёмы и структуры** | `basics-foundations` · префиксные суммы · массив разностей · сжатие координат · монотонный стек · монотонный дек · разреженная таблица (sparse table) |
-| **Потоки в сетях** | `flows-foundations` · проверка двудольности (`bipartite-check`) · двудольное паросочетание (`bipartite-matching`) · алгоритм Диника (`max-flow-dinic`) |
+| **Базовые приёмы и структуры** | `basics-foundations` · префиксные суммы · массив разностей · сжатие координат · монотонный стек · монотонный дек · разреженная таблица (sparse table) · встреча посередине (`meet-in-the-middle`) |
+| **Линейная алгебра** | XOR-базис (`xor-basis`) |
+| **Потоки в сетях** | `flows-foundations` · проверка двудольности (`bipartite-check`) · двудольное паросочетание (`bipartite-matching`) · алгоритм Диника (`max-flow-dinic`) · поток минимальной стоимости (`min-cost-flow`) · сведение к минимальному разрезу (`min-cut-bipartite-reduction`) |
 
 > Отдельно: **бинарный поиск по ответу** — мост к кластеру дерева отрезков (ребро
 > `alternative` к «спуску по дереву»). Актуальный список карточек — в `cards/`, визуализация
@@ -99,7 +100,7 @@ cp-pattern-engine/
 │   ├── embed_cards.py             #   индексация карточек в pgvector
 │   ├── retrieve.py                #   search() и recommend() (+ next_techniques из графа)
 │   ├── graph.py                   # L4: чистые функции графа (extract/validate/layout/render)
-│   ├── build_graph.py             # L4: сборка графа из frontmatter → technique_edges
+│   ├── build_graph.py             # L4: сборка графа из frontmatter → technique_edges_v2
 │   └── export_graph.py            # L4: генерация docs/graph.html (inline SVG)
 └── integrations/                  # L5: API-граница для Coach
     └── coach_hook.py              #   FastAPI /recommend (Coach — клиент)

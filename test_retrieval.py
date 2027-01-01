@@ -78,6 +78,13 @@ def pipeline() -> PipelineConfig | None:
     return next(c for c in configs if c.name == "active_hybrid_rerank")
 
 
+@pytest.fixture(scope="session")
+def gate_rows(pipeline, golden):
+    """Один прогон golden-set на сессию: пороги по бакетам читают одни и те же строки,
+    а не повторяют идентичный прогон (детерминизм проверяет test_determinism)."""
+    return run_config(pipeline, golden) if pipeline is not None else []
+
+
 def _require(pipeline):
     if pipeline is None:
         pytest.skip("Пайплайн не подключён: реализуйте адаптеры и fixture `pipeline`.")
@@ -165,24 +172,22 @@ def _bucket_mean(rows, bucket, attr):
 
 
 @pytest.mark.parametrize("bucket,floor", list(RECALL10_FLOOR.items()))
-def test_gate_recall_floor(pipeline, golden, bucket, floor):
+def test_gate_recall_floor(pipeline, gate_rows, bucket, floor):
     """Recall@10 стадии 1 не ниже порога на критичных бакетах (потолок recall)."""
     _require(pipeline)
     if floor < 0:
         pytest.skip(f"RECALL10_FLOOR[{bucket}] не откалиброван")
-    rows = run_config(pipeline, golden)
-    got = _bucket_mean(rows, bucket, "recall10_stage1")
+    got = _bucket_mean(gate_rows, bucket, "recall10_stage1")
     assert got >= floor, f"recall@10(s1) {bucket}={got:.3f} < {floor}"
 
 
 @pytest.mark.parametrize("bucket,floor", list(NDCG10_FLOOR.items()))
-def test_gate_ndcg_floor(pipeline, golden, bucket, floor):
+def test_gate_ndcg_floor(pipeline, gate_rows, bucket, floor):
     """nDCG@10 после rerank не ниже порога на целевом бакете."""
     _require(pipeline)
     if floor < 0:
         pytest.skip(f"NDCG10_FLOOR[{bucket}] не откалиброван")
-    rows = run_config(pipeline, golden)
-    got = _bucket_mean(rows, bucket, "ndcg10")
+    got = _bucket_mean(gate_rows, bucket, "ndcg10")
     assert got >= floor, f"nDCG@10 {bucket}={got:.3f} < {floor}"
 
 

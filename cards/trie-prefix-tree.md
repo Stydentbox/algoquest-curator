@@ -7,7 +7,7 @@ difficulty_range: [1500, 2000]
 representative_problems: ["1902/E"]
 prerequisite_techniques: ["string-matching-foundations"]
 next_steps: ["aho-corasick"]
-alternatives: []
+alternatives: ["xor-basis"]
 source: "open-r1/codeforces"
 license: "CC BY 4.0"
 lang_primary: "ru"

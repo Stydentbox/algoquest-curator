@@ -6,10 +6,12 @@ queries:
   text: DSU / СНМ
   relevant:
     13: 3
+    704: 1
 - id: tag_dsu_rollback
   bucket: tag
   text: СНМ с откатами
   relevant:
+    704: 3
     13: 1
 - id: tag_mst
   bucket: tag
@@ -335,6 +337,11 @@ queries:
   text: сжать большие или разрежённые координаты в маленькие индексы перед обработкой
   relevant:
     614: 3
+- id: para_mitm
+  bucket: paraphrase
+  text: перебор слишком велик, но можно разбить вход пополам и сматчить половины
+  relevant:
+    721: 3
 - id: para_knapsack
   bucket: paraphrase
   text: набрать максимальную суммарную ценность, не превысив вместимость
