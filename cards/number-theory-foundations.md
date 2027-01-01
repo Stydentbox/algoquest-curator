@@ -6,7 +6,7 @@ prerequisites: ["делимость и остатки", "целочисленн�
 difficulty_range: [800, 1500]
 representative_problems: ["1766/D"]
 prerequisite_techniques: []
-next_steps: ["sieve-eratosthenes", "modular-arithmetic", "gcd-difference-trick"]
+next_steps: ["sieve-eratosthenes", "modular-arithmetic", "gcd-difference-trick", "extended-euclid"]
 alternatives: []
 source: "CP-Algorithms"
 license: "CC BY-SA 4.0"

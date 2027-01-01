@@ -6,7 +6,7 @@ prerequisites: ["мощность объединения множеств", "з�
 difficulty_range: [1800, 2300]
 representative_problems: ["1342/E"]
 prerequisite_techniques: ["combinatorics-foundations"]
-next_steps: []
+next_steps: ["mobius-function"]
 alternatives: []
 source: "open-r1/codeforces"
 license: "CC BY 4.0"

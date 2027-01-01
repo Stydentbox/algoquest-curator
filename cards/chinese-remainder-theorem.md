@@ -5,7 +5,7 @@ tags: ["number theory", "math", "chinese remainder theorem"]
 prerequisites: ["НОД и НОК", "расширенный алгоритм Евклида", "обратный элемент по модулю"]
 difficulty_range: [2000, 2400]
 representative_problems: ["1500/B"]
-prerequisite_techniques: ["modular-arithmetic"]
+prerequisite_techniques: ["modular-arithmetic", "extended-euclid"]
 next_steps: ["fft-ntt"]
 alternatives: []
 source: "open-r1/codeforces"
