@@ -47,14 +47,14 @@ NDCG10_FLOOR   = {"tag": 0.86, "named": 0.79, "paraphrase": 0.73, "crosslang": 0
 
 # ---------------------------------------------------------------------------
 # PROD_FLOOR — пороги для prod-пути (retrieve_v2: bge-m3 dense-only, без reranker).
-# Калиброваны на golden_set.yaml (132 запроса, 64 карточки; +divide-conquer-dp, +dsu-on-tree).
-# observed bge-m3 dense: tag R=0.931/N=0.928 · named R=0.957/N=0.907 ·
-#   paraphrase R=0.865/N=0.698 · crosslang R=0.940/N=0.819 · long_ru R=0.793/N=0.582
-# Запас: Recall−0.08; nDCG−0.10 (tag/crosslang), −0.12 (named/paraphrase/long_ru).
-# named tightened (+0.01R/+0.02N); crosslang nDCG и long_ru не ослаблены (margin чуть < протокола —
-# composition-эффект от 6 новых запросов; observed по-прежнему выше флора).
-PROD_RECALL10_FLOOR = {"tag": 0.85, "named": 0.88, "paraphrase": 0.78, "crosslang": 0.86, "long_ru": 0.72}
-PROD_NDCG10_FLOOR   = {"tag": 0.84, "named": 0.79, "paraphrase": 0.58, "crosslang": 0.74, "long_ru": 0.48}
+# Калиброваны 2027-01-01 на golden_set.yaml (159 запросов, 84 карточки), ближайший из векторов
+# карточки и её разделов (curator/retrieval.py: best_vector_sql).
+# observed bge-m3 dense: tag R=0.935/N=0.950 · named R=0.971/N=0.950 ·
+#   paraphrase R=0.894/N=0.813 · crosslang R=0.983/N=0.936 · long_ru R=0.855/N=0.687
+# Запас: Recall−0.08; nDCG−0.10 (tag/crosslang), −0.12 (named/paraphrase/long_ru); вниз до 0.01,
+# но не ниже прежнего порога. Проверяет test_prod_floors.
+PROD_RECALL10_FLOOR = {"tag": 0.85, "named": 0.89, "paraphrase": 0.81, "crosslang": 0.90, "long_ru": 0.77}
+PROD_NDCG10_FLOOR   = {"tag": 0.85, "named": 0.83, "paraphrase": 0.69, "crosslang": 0.83, "long_ru": 0.56}
 
 # Hard-negative, который не должен доминировать (история: dp-foundations).
 HARD_NEG_QID  = "long_ru_dp_digit"
@@ -196,6 +196,22 @@ def test_gate_ndcg_floor(pipeline, gate_rows, bucket, floor):
         pytest.skip(f"NDCG10_FLOOR[{bucket}] не откалиброван")
     got = _bucket_mean(gate_rows, bucket, "ndcg10")
     assert got >= floor, f"nDCG@10 {bucket}={got:.3f} < {floor}"
+
+
+def test_prod_floors(golden):
+    """Prod-путь (dense без reranker) держит пороги по каждому бакету."""
+    if not (os.environ.get("PG_DSN") and os.environ.get("OLLAMA_HOST")):
+        pytest.skip("нужны БД + Ollama")
+    from curator.db import connect
+    from curator.embedder import OllamaEmbedder
+    from curator.retrieval import dense_fn_factory
+    conn = connect()
+    rows = run_config(PipelineConfig("prod", dense_fn=dense_fn_factory(conn, OllamaEmbedder("bge-m3"))), golden)
+    conn.close()
+    got = {b: (_bucket_mean(rows, b, "recall10_stage1"), _bucket_mean(rows, b, "ndcg10"))
+           for b in PROD_RECALL10_FLOOR}
+    low = {b: v for b, v in got.items() if v[0] < PROD_RECALL10_FLOOR[b] or v[1] < PROD_NDCG10_FLOOR[b]}
+    assert not low, f"ниже порога (Recall@10, nDCG@10): {low}"
 
 
 def test_gate_hard_negative_not_dominant(pipeline, golden):

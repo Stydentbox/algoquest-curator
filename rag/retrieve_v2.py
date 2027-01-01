@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from curator.db import connect
 from curator.embedder import OllamaEmbedder
+from curator.retrieval import best_vector_sql
 
 
 def _embedder() -> OllamaEmbedder:
@@ -47,12 +48,11 @@ def search(query: str, k: int = 5, tags: list[str] | None = None,
     Возвращает slug как 'id' для совместимости с Coach-контрактом."""
     emb = _embedder()
     vec = emb.embed(query, is_query=True)
-    d = int(emb.dim)
     lit = _pgvec(vec)
 
     # params order must match left-to-right %s positions in final SQL
-    where = ["e.model_name = %s"]
-    where_params: list = [emb.name]
+    where = ["TRUE"]
+    where_params: list = []
     if tags:
         where.append("c.tags && %s")
         where_params.append(tags)
@@ -64,13 +64,13 @@ def search(query: str, k: int = 5, tags: list[str] | None = None,
         f"SELECT c.slug AS id, c.technique, c.tags, "
         f"c.difficulty AS rating_min, c.difficulty_max AS rating_max, "
         f"c.representative_problems, "
-        f"1 - (e.vec::vector({d}) <=> %s::vector({d})) AS score "
-        f"FROM embeddings e JOIN cards c ON c.id = e.card_id "
+        f"1 - e.dist AS score "
+        f"FROM ({best_vector_sql(emb.dim)}) e JOIN cards c ON c.id = e.card_id "
         f"WHERE {' AND '.join(where)} "
-        f"ORDER BY e.vec::vector({d}) <=> %s::vector({d}) LIMIT %s"
+        f"ORDER BY e.dist, c.id LIMIT %s"
     )
-    # %s order: 1=lit (SELECT score), WHERE params..., 2=lit (ORDER BY), 3=k
-    params = [lit] + where_params + [lit, k]
+    # %s order: подзапрос best_vector_sql, WHERE, LIMIT
+    params = [lit, emb.name, lit, emb.name] + where_params + [k]
 
     con = connect(); cur = con.cursor()
     cur.execute(sql, params)

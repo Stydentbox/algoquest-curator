@@ -214,7 +214,7 @@
         <p class="files"><b>docker-compose.yml</b> (порт 5433) · <b>rag/schema_v2.sql</b> · <b>curator/backfill.py</b> · <b>curator/embed_index.py</b> · <b>rag/retrieve_v2.py</b></p>
         <ul>
           <li>Поднято после приёмки PH-0: контейнер <span class="mono">algoquest-curator-db</span> (pgvector 0.8.3), рабочие таблицы <span class="mono">cards</span> и <span class="mono">embeddings</span>, индексы HNSW + GIN. Старый стек (<span class="mono">pattern_cards</span>, <span class="mono">rag/retrieve.py</span>) Coach не использует.</li>
-          <li>Проиндексировано 84 карточки (в вектор входят название, «Идея» и «Когда применять»); <span class="mono">search</span> и <span class="mono">recommend</span> проверены.</li>
+          <li>Проиндексировано 84 карточки (по три вектора: вся карточка, «Идея», «Когда применять»; поиск берёт ближайший); <span class="mono">search</span> и <span class="mono">recommend</span> проверены.</li>
         </ul>
       </div>
     </details>

@@ -25,6 +25,6 @@ def test_backfill_populates_cards():
 
 
 def test_compose_embed_text_strips_markup():
-    from curator.backfill import compose_embed_text
-    got = compose_embed_text("Имя\nИдея", "- **Сигнал**: `n` до 10^5, см. [[mst-kruskal]].")
+    from curator.backfill import compose_embed_text, strip_markup
+    got = compose_embed_text("Имя\nИдея", strip_markup("- **Сигнал**: `n` до 10^5, см. [[mst-kruskal]]."))
     assert got == "Имя\nИдея\n- Сигнал: n до 10^5, см. mst-kruskal."
