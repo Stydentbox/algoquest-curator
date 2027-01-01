@@ -21,7 +21,8 @@
 
 queries:
 
-  # ======================= TAG (32) =======================
+  # ======================= TAG (33) =======================
+  - { id: tag_sorting, bucket: tag, text: "сортировка", relevant_techniques: { sorting-preprocessing: 3, greedy-by-sorting: 1 } }
   - { id: tag_dsu,          bucket: tag, text: "DSU / СНМ", relevant_techniques: { dsu: 3, dsu-rollback: 1 } }
   - { id: tag_dsu_rollback, bucket: tag, text: "СНМ с откатами", relevant_techniques: { dsu-rollback: 3, dsu: 1 } }
   - { id: tag_mst,          bucket: tag, text: "MST / минимальное остовное дерево", relevant_techniques: { mst-kruskal: 3, mst-prim: 2 } }
@@ -95,7 +96,8 @@ queries:
   - { id: named_pick, bucket: named, text: "формула Пика", relevant_techniques: { picks-theorem: 3 } }
   - { id: named_ternary, bucket: named, text: "тернарный поиск", relevant_techniques: { ternary-search: 3 } }
 
-  # ======================= PARAPHRASE (38) =======================
+  # ======================= PARAPHRASE (39) =======================
+  - { id: para_sort_neighbours, bucket: paraphrase, text: "найти два самых близких по величине числа, не сравнивая каждое с каждым", relevant_techniques: { sorting-preprocessing: 3 } }
   - { id: para_dsu,        bucket: paraphrase, text: "структура, которая объединяет элементы в группы и быстро отвечает, лежат ли два элемента в одной группе", relevant_techniques: { dsu: 3 } }
   - { id: para_sparse,     bucket: paraphrase, text: "как за константу отвечать на минимум на отрезке, если массив не изменяется", relevant_techniques: { sparse-table: 3, segment-tree: 1 } }
   - { id: para_fenwick,    bucket: paraphrase, text: "поддерживать сумму на префиксе массива при точечных изменениях элементов", relevant_techniques: { fenwick: 3, segment-tree: 2 } }
@@ -167,7 +169,12 @@ queries:
   - { id: cross_cht,       bucket: crosslang, text: "поддержка нижней огибающей набора прямых для оптимизации динамики", relevant_techniques: { cht: 3, li-chao: 1 } }
   - { id: cross_centroid,  bucket: crosslang, text: "декомпозиция дерева по центроидам для запросов о путях", relevant_techniques: { centroid-decomposition: 3 } }
 
-  # ======================= LONG_RU (32, целевой workload) =======================
+  # ======================= LONG_RU (33, целевой workload) =======================
+  - id: long_ru_sort_distances
+    bucket: long_ru
+    text: "На прямой стоят до 2*10^5 домов с целыми координатами, заданными в произвольном порядке. Для каждого дома нужно вывести сумму расстояний до всех остальных домов, ответы — в том же порядке, в каком дома даны. Перебор всех пар не проходит по времени. Какая предварительная обработка поможет?"
+    relevant_techniques: { sorting-preprocessing: 3, prefix-sums: 2 }
+
   - id: long_ru_sweep_segments
     bucket: long_ru
     text: "На плоскости даны до 10^5 горизонтальных и до 10^5 вертикальных отрезков. Нужно посчитать, сколько пар горизонтального и вертикального отрезка пересекаются. Перебор всех пар слишком медленный. Какой приём и какую структуру данных использовать?"

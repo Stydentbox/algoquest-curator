@@ -1,6 +1,12 @@
 # golden_set.yaml — СГЕНЕРИРОВАН build_golden.py build из golden_queries.yaml +
 # подтверждённого golden_mapping_review.yaml. Не править вручную.
 queries:
+- id: tag_sorting
+  bucket: tag
+  text: сортировка
+  relevant:
+    5008: 3
+    20: 1
 - id: tag_dsu
   bucket: tag
   text: DSU / СНМ
@@ -373,6 +379,11 @@ queries:
   text: тернарный поиск
   relevant:
     3178: 3
+- id: para_sort_neighbours
+  bucket: paraphrase
+  text: найти два самых близких по величине числа, не сравнивая каждое с каждым
+  relevant:
+    5008: 3
 - id: para_dsu
   bucket: paraphrase
   text: структура, которая объединяет элементы в группы и быстро отвечает, лежат ли
@@ -728,6 +739,15 @@ queries:
   text: декомпозиция дерева по центроидам для запросов о путях
   relevant:
     5: 3
+- id: long_ru_sort_distances
+  bucket: long_ru
+  text: На прямой стоят до 2*10^5 домов с целыми координатами, заданными в произвольном
+    порядке. Для каждого дома нужно вывести сумму расстояний до всех остальных домов,
+    ответы — в том же порядке, в каком дома даны. Перебор всех пар не проходит по
+    времени. Какая предварительная обработка поможет?
+  relevant:
+    5008: 3
+    613: 2
 - id: long_ru_sweep_segments
   bucket: long_ru
   text: На плоскости даны до 10^5 горизонтальных и до 10^5 вертикальных отрезков.

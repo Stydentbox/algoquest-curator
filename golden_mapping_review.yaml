@@ -848,6 +848,18 @@ techniques:
     - card_id: 3178
       slug: ternary-search
       cover: 1.0
+  sorting-preprocessing:
+    pick: 5008
+    candidates:
+    - card_id: 5008
+      slug: sorting-preprocessing
+      cover: 1.0
+  greedy-by-sorting:
+    pick: 20
+    candidates:
+    - card_id: 20
+      slug: greedy-by-sorting
+      cover: 1.0
 unmatched:
 - edit-distance
 - eertree
