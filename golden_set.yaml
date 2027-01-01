@@ -1,6 +1,18 @@
 # golden_set.yaml — СГЕНЕРИРОВАН build_golden.py build из golden_queries.yaml +
 # подтверждённого golden_mapping_review.yaml. Не править вручную.
 queries:
+- id: tag_backtracking
+  bucket: tag
+  text: перебор с возвратом
+  relevant:
+    5680: 3
+- id: tag_stack_queue
+  bucket: tag
+  text: стек и очередь
+  relevant:
+    5758: 3
+    616: 1
+    617: 1
 - id: tag_sorting
   bucket: tag
   text: сортировка
@@ -379,6 +391,17 @@ queries:
   text: тернарный поиск
   relevant:
     3178: 3
+- id: para_backtracking
+  bucket: paraphrase
+  text: пробовать варианты по одному шагу, отменять неудачный шаг и бросать безнадёжные
+    ветки
+  relevant:
+    5680: 3
+- id: para_brackets
+  bucket: paraphrase
+  text: проверить, что у каждой закрывающей скобки есть подходящая открывающая
+  relevant:
+    5758: 3
 - id: para_sort_neighbours
   bucket: paraphrase
   text: найти два самых близких по величине числа, не сравнивая каждое с каждым
@@ -739,6 +762,23 @@ queries:
   text: декомпозиция дерева по центроидам для запросов о путях
   relevant:
     5: 3
+- id: long_ru_team_choice
+  bucket: long_ru
+  text: В кружке не больше 14 школьников, про некоторые пары известно, что они не
+    ладят. Нужно выбрать команду ровно из пяти человек без таких пар с наибольшей
+    суммой баллов. Как аккуратно рассмотреть все составы команды и не тратить время
+    на заведомо плохие?
+  relevant:
+    5680: 3
+    8: 1
+- id: long_ru_vanishing_letters
+  bucket: long_ru
+  text: Дана строка длиной до 10^5. Если две одинаковые буквы оказались рядом, они
+    исчезают, а части строки смыкаются, и могут появиться новые одинаковые соседи.
+    Нужно вывести строку, которая останется. Удалять буквы из середины строки слишком
+    медленно. Какую структуру данных использовать?
+  relevant:
+    5758: 3
 - id: long_ru_sort_distances
   bucket: long_ru
   text: На прямой стоят до 2*10^5 домов с целыми координатами, заданными в произвольном

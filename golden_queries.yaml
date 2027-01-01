@@ -21,7 +21,9 @@
 
 queries:
 
-  # ======================= TAG (33) =======================
+  # ======================= TAG (35) =======================
+  - { id: tag_backtracking, bucket: tag, text: "перебор с возвратом", relevant_techniques: { backtracking: 3 } }
+  - { id: tag_stack_queue, bucket: tag, text: "стек и очередь", relevant_techniques: { stack-queue: 3, monotonic-stack: 1, monotonic-deque: 1 } }
   - { id: tag_sorting, bucket: tag, text: "сортировка", relevant_techniques: { sorting-preprocessing: 3, greedy-by-sorting: 1 } }
   - { id: tag_dsu,          bucket: tag, text: "DSU / СНМ", relevant_techniques: { dsu: 3, dsu-rollback: 1 } }
   - { id: tag_dsu_rollback, bucket: tag, text: "СНМ с откатами", relevant_techniques: { dsu-rollback: 3, dsu: 1 } }
@@ -96,7 +98,9 @@ queries:
   - { id: named_pick, bucket: named, text: "формула Пика", relevant_techniques: { picks-theorem: 3 } }
   - { id: named_ternary, bucket: named, text: "тернарный поиск", relevant_techniques: { ternary-search: 3 } }
 
-  # ======================= PARAPHRASE (39) =======================
+  # ======================= PARAPHRASE (41) =======================
+  - { id: para_backtracking, bucket: paraphrase, text: "пробовать варианты по одному шагу, отменять неудачный шаг и бросать безнадёжные ветки", relevant_techniques: { backtracking: 3 } }
+  - { id: para_brackets, bucket: paraphrase, text: "проверить, что у каждой закрывающей скобки есть подходящая открывающая", relevant_techniques: { stack-queue: 3 } }
   - { id: para_sort_neighbours, bucket: paraphrase, text: "найти два самых близких по величине числа, не сравнивая каждое с каждым", relevant_techniques: { sorting-preprocessing: 3 } }
   - { id: para_dsu,        bucket: paraphrase, text: "структура, которая объединяет элементы в группы и быстро отвечает, лежат ли два элемента в одной группе", relevant_techniques: { dsu: 3 } }
   - { id: para_sparse,     bucket: paraphrase, text: "как за константу отвечать на минимум на отрезке, если массив не изменяется", relevant_techniques: { sparse-table: 3, segment-tree: 1 } }
@@ -169,7 +173,17 @@ queries:
   - { id: cross_cht,       bucket: crosslang, text: "поддержка нижней огибающей набора прямых для оптимизации динамики", relevant_techniques: { cht: 3, li-chao: 1 } }
   - { id: cross_centroid,  bucket: crosslang, text: "декомпозиция дерева по центроидам для запросов о путях", relevant_techniques: { centroid-decomposition: 3 } }
 
-  # ======================= LONG_RU (33, целевой workload) =======================
+  # ======================= LONG_RU (35, целевой workload) =======================
+  - id: long_ru_team_choice
+    bucket: long_ru
+    text: "В кружке не больше 14 школьников, про некоторые пары известно, что они не ладят. Нужно выбрать команду ровно из пяти человек без таких пар с наибольшей суммой баллов. Как аккуратно рассмотреть все составы команды и не тратить время на заведомо плохие?"
+    relevant_techniques: { backtracking: 3, bitmask-dp: 1 }
+
+  - id: long_ru_vanishing_letters
+    bucket: long_ru
+    text: "Дана строка длиной до 10^5. Если две одинаковые буквы оказались рядом, они исчезают, а части строки смыкаются, и могут появиться новые одинаковые соседи. Нужно вывести строку, которая останется. Удалять буквы из середины строки слишком медленно. Какую структуру данных использовать?"
+    relevant_techniques: { stack-queue: 3 }
+
   - id: long_ru_sort_distances
     bucket: long_ru
     text: "На прямой стоят до 2*10^5 домов с целыми координатами, заданными в произвольном порядке. Для каждого дома нужно вывести сумму расстояний до всех остальных домов, ответы — в том же порядке, в каком дома даны. Перебор всех пар не проходит по времени. Какая предварительная обработка поможет?"

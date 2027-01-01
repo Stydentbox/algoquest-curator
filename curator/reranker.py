@@ -1,5 +1,10 @@
 """Cross-encoder reranker (bge-reranker-v2-m3). NEVER an embedding/bi-encoder; never Ollama /api/embed."""
 
+MAX_LENGTH = 512
+# По умолчанию запрос занимает до 3/4 окна, и от карточки остаётся 128 токенов. Делим поровну:
+# обычный запрос короче 256 токенов, а раздутый больше не вытесняет текст карточки.
+QUERY_MAX_LENGTH = MAX_LENGTH // 2
+
 
 class FlagReranker:
     def __init__(self, model: str = "BAAI/bge-reranker-v2-m3", use_fp16: bool | None = None):
@@ -11,7 +16,8 @@ class FlagReranker:
                 use_fp16 = torch.cuda.is_available()
             except Exception:
                 use_fp16 = False
-        self._m = _FR(model, use_fp16=use_fp16)
+        self._m = _FR(model, use_fp16=use_fp16, max_length=MAX_LENGTH,
+                      query_max_length=QUERY_MAX_LENGTH)
         self.name = model
 
     def score(self, query: str, docs: list[tuple[int, str]]) -> list[tuple[int, float]]:
