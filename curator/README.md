@@ -20,7 +20,7 @@ The reranker auto-detects the device (fp16 on CUDA, fp32 on CPU). The p95 latenc
 Bring-up:
 
     psql "$PG_DSN" -f rag/schema_v2.sql
-    python -m curator.backfill                                  # cards/*.md -> cards
+    python curator/backfill.py                                  # cards/*.md -> cards
     python -c "from curator.db import connect; from curator.embedder import OllamaEmbedder; \
                from curator.embed_index import index_model; index_model(connect(), OllamaEmbedder('bge-m3'))"
     python -c "from curator.db import connect; from curator.embedder import OllamaEmbedder; \

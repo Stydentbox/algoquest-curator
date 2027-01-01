@@ -100,7 +100,7 @@ cp-pattern-engine/
 │   ├── embed_cards.py             #   индексация карточек в pgvector
 │   ├── retrieve.py                #   search() и recommend() (+ next_techniques из графа)
 │   ├── graph.py                   # L4: чистые функции графа (extract/validate/layout/render)
-│   ├── build_graph.py             # L4: сборка графа из frontmatter → technique_edges
+│   ├── build_graph.py             # L4: сборка графа из frontmatter → technique_edges_v2
 │   └── export_graph.py            # L4: генерация docs/graph.html (inline SVG)
 └── integrations/                  # L5: API-граница для Coach
     └── coach_hook.py              #   FastAPI /recommend (Coach — клиент)
