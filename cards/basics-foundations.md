@@ -6,7 +6,7 @@ prerequisites: ["массив и индексация", "кумулятивна�
 difficulty_range: [800, 1700]
 representative_problems: ["1692/G", "1253/C"]
 prerequisite_techniques: []
-next_steps: ["prefix-sums", "coordinate-compression", "monotonic-stack", "sparse-table"]
+next_steps: ["prefix-sums", "coordinate-compression", "monotonic-stack", "sparse-table", "meet-in-the-middle"]
 alternatives: []
 source: "CP-Algorithms"
 license: "CC BY-SA 4.0"
