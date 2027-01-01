@@ -288,12 +288,17 @@ python scripts/corpus_etl.py build --skip-tests --require-editorial --ids "877/F
 | **mobius** | **DONE** — `cards/mobius-function.md` | `803/F`, `915/G`, `1559/E` |
 | **ext-euclid** | **DONE** — `cards/extended-euclid.md` | `1728/E` (диофантово уравнение) |
 | **gauss** | **DONE** — `cards/gaussian-elimination.md` | `1155/E`, `832/E` |
-| **treap** | якорь есть, сложный | `1109/C` (агрегаты в узлах, split/merge) |
-| **suffix-automaton** | якорь есть | `1780/G` |
-| **li-chao** | тонкий | `1303/G`: максимум линейных функций в точке, само дерево не разобрано |
+| **treap** | **DONE** — `cards/treap.md` | `809/D`, `863/D` (разбор 809/D чище, чем `1109/C`) |
+| **suffix-automaton** | **DONE** — `cards/suffix-automaton.md` | `1780/G` |
+| **mst-prim** | **DONE** — `cards/mst-prim.md` | `1245/D` |
+| **bellman-ford** | **DONE** — `cards/bellman-ford.md` (SPFA — вариант внутри карточки) | `1450/E`, `1112/G`, `1366/F` |
+| **sqrt-decomposition** | **DONE** — `cards/sqrt-decomposition.md` | `992/E`, `1942/F` |
+| **sprague-grundy** | **DONE** — `cards/sprague-grundy.md`, в плане её не было | `603/C`, `2004/E` |
+| **euler-path** | **DONE** — `cards/euler-path.md`, в плане её не было | `1152/E`, `1361/C` |
+| **li-chao** | **DONE** — `cards/li-chao-tree.md`, якорь CP-Algorithms | `1303/G` — только применение, само дерево не разобрано |
 | **lis** | **DONE** — `cards/longest-increasing-subsequence.md`, якорь CP-Algorithms | в датасете ни один разбор не описывает алгоритм за `O(n log n)` |
 | **cht** | **DONE** — `cards/convex-hull-trick.md`, якорь CP-Algorithms | в датасете построение огибающей прямых не разобрано; `1765/F` — про оболочку точек |
 | **eertree**, **lucas**, **knuth-opt**, **edit-distance** | якоря нет | только упоминания или задачи от 2800 |
 
-Для `lis` и `cht` владелец разрешил CP-Algorithms (CC BY-SA 4.0) 2027-01-01. Исключение
-касается только этих двух техник: остальные приёмы по-прежнему строятся на editorial.
+Для `lis`, `cht` и `li-chao` владелец разрешил CP-Algorithms (CC BY-SA 4.0) 2027-01-01. Исключение
+касается только этих трёх техник: остальные приёмы по-прежнему строятся на editorial.
