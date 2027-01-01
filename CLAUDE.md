@@ -94,6 +94,7 @@ cp-pattern-engine/
 │       └── reviewer.md            # L2: контроль качества карточек
 ├── scripts/
 │   ├── corpus_etl.py              # L1 CLI-стартер (schema-driven)
+│   ├── export_coach.py            # L5: снимок карточек (JSON) для офлайн-поиска в Coach
 │   └── proxy_metrics.py           # L2 прокси-метрики (вывод помечен estimate)
 ├── data/                          # сырые датасеты (gitignored)
 ├── corpus/                        # L1: нормализованная схема (SQLite/Parquet)

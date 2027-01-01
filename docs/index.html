@@ -246,6 +246,7 @@
         <p>FastAPI-сервис принадлежит Curator. Coach как клиент шлёт <span class="mono">POST /recommend</span> с тегами/рейтингом последней решённой задачи и получает приём + задачи на закрепление.</p>
         <p class="files"><b>integrations/coach_hook.py</b> → вызывает <b>rag/retrieve_v2.py</b> · <span class="mono">uvicorn ... --port 8077</span></p>
         <ul>
+          <li>Coach работает офлайн, поэтому получает карточки файлом: <span class="mono">python scripts/export_coach.py --out &lt;Coach&gt;/src/data/curator/techniques.json</span>. Номеров задач и кода в нём нет.</li>
           <li>Проверено end-to-end: <span class="mono">/health</span>, <span class="mono">/recommend</span> и <span class="mono">/search</span> отрабатывают через L3 (pgvector + Ollama).</li>
           <li>Контракт фильтрует по тегам, ранжирует по близости и исключает уже решённые задачи (<span class="mono">solved</span>).</li>
         </ul>
