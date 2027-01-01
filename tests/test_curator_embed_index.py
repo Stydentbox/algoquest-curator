@@ -18,4 +18,6 @@ def test_index_model_fills_embeddings():
     cur.execute("SELECT count(*), max(dim) FROM embeddings WHERE model_name=%s", (model,))
     cnt, dim = cur.fetchone()
     assert cnt == ncards and dim > 0
+    cur.execute("SELECT part, count(*) FROM embedding_parts WHERE model_name=%s GROUP BY part", (model,))
+    assert dict(cur.fetchall()) == {"idea": ncards, "when": ncards}
     cur.close(); con.close()

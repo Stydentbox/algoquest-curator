@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS cards (
     idea          TEXT,                           -- EN idea (optional; empty for RU corpus)
     idea_ru       TEXT,                           -- RU «Идея» section
     full_text     TEXT,                           -- technique | aliases | tags | «Идея»; текст для реранкера
-    embed_text   TEXT,                           -- full_text + «Когда применять»; идёт в dense-индекс
+    when_ru       TEXT,                           -- RU «Когда применять» без разметки
+    embed_text    TEXT,                           -- full_text + «Когда применять»; идёт в dense-индекс
     difficulty    INT,
     difficulty_max INT,
     source        TEXT,
@@ -21,7 +22,7 @@ CREATE TABLE IF NOT EXISTS cards (
     -- (see curator/backfill.py: tsv_expr) where stable functions are allowed.
     tsv           tsvector
 );
-ALTER TABLE cards ADD COLUMN IF NOT EXISTS embed_text TEXT;  -- для БД, созданных раньше
+ALTER TABLE cards ADD COLUMN IF NOT EXISTS when_ru TEXT, ADD COLUMN IF NOT EXISTS embed_text TEXT;  -- для БД, созданных раньше
 CREATE INDEX IF NOT EXISTS cards_tsv_idx ON cards USING GIN (tsv);
 
 -- Граф техник v2: slug-based, без FK (forward-references допустимы).
@@ -41,4 +42,15 @@ CREATE TABLE IF NOT EXISTS embeddings (
     dim         INT  NOT NULL,
     vec         vector,                            -- dim validated in app layer
     PRIMARY KEY (card_id, model_name)
+);
+
+-- Дополнительные векторы отдельных разделов. Расстояние до карточки = минимум по вектору всей
+-- карточки (embeddings) и её разделам, см. curator/retrieval.py: best_vector_sql.
+CREATE TABLE IF NOT EXISTS embedding_parts (
+    card_id     BIGINT REFERENCES cards(id) ON DELETE CASCADE,
+    model_name  TEXT NOT NULL,
+    part        TEXT NOT NULL CHECK (part IN ('idea','when')),
+    dim         INT  NOT NULL,
+    vec         vector NOT NULL,
+    PRIMARY KEY (card_id, model_name, part)
 );
