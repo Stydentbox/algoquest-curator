@@ -6,7 +6,7 @@ prerequisites: ["простые числа", "делимость", "асимпт
 difficulty_range: [1500, 1900]
 representative_problems: ["1794/D"]
 prerequisite_techniques: ["number-theory-foundations"]
-next_steps: []
+next_steps: ["mobius-function"]
 alternatives: []
 source: "open-r1/codeforces"
 license: "CC BY 4.0"

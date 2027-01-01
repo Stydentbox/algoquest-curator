@@ -6,7 +6,7 @@ prerequisites: ["арифметика остатков", "малая теоре�
 difficulty_range: [1400, 1900]
 representative_problems: ["1794/D"]
 prerequisite_techniques: ["number-theory-foundations"]
-next_steps: ["chinese-remainder-theorem", "fft-ntt"]
+next_steps: ["chinese-remainder-theorem", "fft-ntt", "gaussian-elimination"]
 alternatives: []
 source: "CP-Algorithms"
 license: "CC BY-SA 4.0"
