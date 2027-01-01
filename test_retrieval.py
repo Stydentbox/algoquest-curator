@@ -31,8 +31,9 @@ from eval_harness import (
 # КОНФИГ ТЕСТОВ  (калибруется после первого baseline-прогона)
 # ---------------------------------------------------------------------------
 LATENCY_P95_BUDGET_S = float(os.environ.get("LATENCY_P95_BUDGET_S", "1.5"))  # p95 SLA (GPU-target)
-OVERLONG_NDCG_FLOOR  = 0.30         # длинный запрос не должен проваливаться в ноль
-MAX_DEGRADATION      = 0.40         # допустимая просадка nDCG: длинный vs его «ядро»
+OVERLONG_NDCG_FLOOR  = 0.45         # средний nDCG@10 раздутых запросов (observed 0.554)
+MAX_DEGRADATION      = 0.25         # допустимая доля потери среднего nDCG (observed 0.12)
+OVERLONG_CORE_TOP    = 3            # карточка «найдена» коротким запросом, если она в топ-3
 
 # Пороги регресс-гейта. Per-bucket калибровка по свежему каноническому прогону
 # active_hybrid_rerank на 0d78215 (наблюдаемое − запас ~0.08–0.10; запас named расширен
@@ -103,31 +104,37 @@ def _golden_is_labeled(pipeline, golden) -> bool:
 # ===========================================================================
 
 def test_overlong_query_does_not_crash_and_degrades_gracefully(pipeline, golden):
-    """Запрос длиннее окна эмбеддера: не падаем + деградация ограничена.
-    Сравниваем длинную версию с её коротким «ядром» (тот же смысл, тот же rel)."""
+    """Запрос длиннее окна эмбеддера: не падаем, нужная карточка остаётся в выдаче.
+
+    Проверяем все long_ru-запросы, а не один. Совпадение всего топ-10 не требуем:
+    его хвост состоит из нерелевантных карточек и меняется без вреда для ученика."""
     _require(pipeline)
-    core = next(q for q in golden if q.bucket == "long_ru")
     # «Раздуваем» запрос мусорным, но тематическим хвостом — заведомо длиннее окна.
     bloat = (" Дополнительные пояснения и уточнения к условию задачи." * 400)
-    long_text = core.text + bloat
-
-    _, final_core = pipeline.retrieve(core.text)
-    _, final_long = pipeline.retrieve(long_text)        # не должно бросить исключение
-
-    # INVARIANTS (label-free): не падаем, непустой результат, ограниченная деградация
-    # по ПЕРЕСЕЧЕНИЮ множеств (Jaccard top-10 core↔long) — не зависит от разметки golden.
-    assert final_long, "Пустой результат на длинном запросе"
-    if final_core:
-        a, b = set(final_core[:10]), set(final_long[:10])
-        jac = len(a & b) / max(1, len(a | b))
-        assert jac >= (1 - MAX_DEGRADATION), (
-            f"Set-overlap core↔long {jac:.0%} < {(1 - MAX_DEGRADATION):.0%} "
-            f"— окно эмбеддера/чанкинг под вопросом")
-
-    # АБСОЛЮТНЫЙ nDCG-floor — это gate-критерий, осмыслен только на РАЗМЕЧЕННОМ golden:
-    if _golden_is_labeled(pipeline, golden):
-        nd_long = ndcg_at_k(final_long, core.rel, 10)
-        assert nd_long >= OVERLONG_NDCG_FLOOR, f"nDCG длинного запроса просел до {nd_long:.3f}"
+    queries = [q for q in golden if q.bucket == "long_ru"]
+    labeled = _golden_is_labeled(pipeline, golden)
+    core_nd, long_nd, lost, found = [], [], [], 0
+    for q in queries:
+        _, final_long = pipeline.retrieve(q.text + bloat)   # не должно бросить исключение
+        assert final_long, f"Пустой результат на длинном запросе {q.qid}"
+        if not labeled:
+            continue
+        _, final_core = pipeline.retrieve(q.text)
+        top = max(q.rel.values())
+        best = {c for c, grade in q.rel.items() if grade == top}
+        if best & set(final_core[:OVERLONG_CORE_TOP]):
+            found += 1
+            if not best & set(final_long[:10]):
+                lost.append(q.qid)
+        core_nd.append(ndcg_at_k(final_core, q.rel, 10))
+        long_nd.append(ndcg_at_k(final_long, q.rel, 10))
+    if not labeled:
+        pytest.skip("golden-set не размечен реальными card_id — проверка ранга откладывается")
+    assert found, "ни одна карточка не найдена коротким запросом — тест был бы вакуумным"
+    assert not lost, f"раздутый запрос вытеснил нужную карточку из топ-10: {lost}"
+    core, long_ = statistics.mean(core_nd), statistics.mean(long_nd)
+    assert long_ >= OVERLONG_NDCG_FLOOR, f"средний nDCG длинных запросов {long_:.3f}"
+    assert long_ >= core * (1 - MAX_DEGRADATION), f"nDCG просел с {core:.3f} до {long_:.3f}"
 
 
 def test_determinism(pipeline, golden):
