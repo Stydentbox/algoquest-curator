@@ -7,7 +7,7 @@ difficulty_range: [2100, 2700]
 representative_problems: ["1601/C"]
 prerequisite_techniques: ["dp-foundations"]
 next_steps: []
-alternatives: []
+alternatives: ["knuth-optimization"]
 source: "open-r1/codeforces"
 license: "CC BY 4.0"
 lang_primary: "ru"

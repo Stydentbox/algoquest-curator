@@ -298,7 +298,11 @@ python scripts/corpus_etl.py build --skip-tests --require-editorial --ids "877/F
 | **li-chao** | **DONE** — `cards/li-chao-tree.md`, якорь CP-Algorithms | `1303/G` — только применение, само дерево не разобрано |
 | **lis** | **DONE** — `cards/longest-increasing-subsequence.md`, якорь CP-Algorithms | в датасете ни один разбор не описывает алгоритм за `O(n log n)` |
 | **cht** | **DONE** — `cards/convex-hull-trick.md`, якорь CP-Algorithms | в датасете построение огибающей прямых не разобрано; `1765/F` — про оболочку точек |
-| **eertree**, **lucas**, **knuth-opt**, **edit-distance** | якоря нет | только упоминания или задачи от 2800 |
+| **lucas** | **DONE** — `cards/lucas-theorem.md`, якорь CP-Algorithms | `1673/E`, `838/C` — только применение |
+| **knuth-opt** | **DONE** — `cards/knuth-optimization.md`, якорь CP-Algorithms | `1832/F` — только применение |
+| **геометрия** (новый кластер) | **DONE** — хаб, `convex-hull`, `sweep-line`, `minkowski-sum`, `picks-theorem` | `1142/C`, `1194/E`, `1195/F`, `1548/D1` и др. |
+| **ternary-search** | **DONE** — `cards/ternary-search.md`, в плане её не было | `1848/D`, `1354/C2` |
+| **eertree**, **edit-distance** | якоря нет | в датасете только упоминания; статей CP-Algorithms на эти темы тоже нет |
 
-Для `lis`, `cht` и `li-chao` владелец разрешил CP-Algorithms (CC BY-SA 4.0) 2027-01-01. Исключение
-касается только этих трёх техник: остальные приёмы по-прежнему строятся на editorial.
+Для `lis`, `cht`, `li-chao`, `lucas` и `knuth-opt` владелец разрешил CP-Algorithms (CC BY-SA 4.0) 2027-01-01. Исключение
+касается только этих пяти техник: остальные приёмы по-прежнему строятся на editorial.
