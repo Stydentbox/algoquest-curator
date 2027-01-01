@@ -36,7 +36,8 @@ python scripts/corpus_etl.py build --tag "data structures" --rating-min 1600 --r
 - **L2 карточки** — LLM-курирование (скилл `pattern-card`, субагенты `curator`/`reviewer`).
 - **L3 хранилище** — Obsidian (`cards/`) + pgvector (`rag/`).
 - **L4 граф техник** — после гейта PH-0.
-- **L5 интеграция** — `integrations/coach_hook.py` (AlgoQuest Coach — клиент).
+- **L5 интеграция** — `scripts/export_coach.py` (снимок карточек для офлайн-приложения AlgoQuest Coach)
+  и `integrations/coach_hook.py` (живой API).
 
 ## Слой L3: база данных (когда дойдёшь до эмбеддингов)
 Postgres нужен только L3 — поднимать его до гейта PH-0 не требуется. Порядок:
