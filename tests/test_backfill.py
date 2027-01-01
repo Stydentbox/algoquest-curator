@@ -19,9 +19,9 @@ EXPECTED = {
         "alternatives": [],
     },
     "fenwick-tree-bit": {
-        "prerequisite_techniques": [],
+        "prerequisite_techniques": ["coordinate-compression"],
         "next_steps": [],
-        "alternatives": ["segment-tree-point-update"],
+        "alternatives": ["segment-tree-point-update", "difference-array"],
     },
 }
 
