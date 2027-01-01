@@ -6,7 +6,7 @@ prerequisites: ["факториал и сочетания", "обратный п
 difficulty_range: [1600, 2000]
 representative_problems: ["1312/D"]
 prerequisite_techniques: ["modular-arithmetic"]
-next_steps: []
+next_steps: ["lucas-theorem"]
 alternatives: []
 source: "open-r1/codeforces"
 license: "CC BY 4.0"

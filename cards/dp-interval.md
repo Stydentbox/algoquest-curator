@@ -6,7 +6,7 @@ prerequisites: ["динамическое программирование", "п
 difficulty_range: [1800, 1800]
 representative_problems: ["1728/D"]
 prerequisite_techniques: ["dp-foundations"]
-next_steps: []
+next_steps: ["knuth-optimization"]
 alternatives: []
 source: "open-r1/codeforces"
 license: "CC BY 4.0"

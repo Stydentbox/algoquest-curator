@@ -7,7 +7,7 @@ difficulty_range: [1600, 1900]
 representative_problems: ["1946/C"]
 prerequisite_techniques: []
 next_steps: []
-alternatives: ["segment-tree-descent"]
+alternatives: ["segment-tree-descent", "ternary-search"]
 source: "open-r1/codeforces"
 license: "CC BY 4.0"
 lang_primary: "ru"
