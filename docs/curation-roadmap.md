@@ -285,15 +285,15 @@ python scripts/corpus_etl.py build --skip-tests --require-editorial --ids "877/F
 | **persistent-segtree** | **DONE** — `cards/persistent-segment-tree.md` | `1080/F`, `837/G` |
 | **fft-ntt** | **DONE** — `cards/fft-ntt.md` | `1096/G`, `993/E` |
 | **crt** | **DONE** — `cards/chinese-remainder-theorem.md` | `1500/B` |
-| **mobius** | якорь есть | `803/F`, `1559/E` |
-| **ext-euclid** | якорь есть | `1728/E` (диофантово уравнение) |
-| **gauss** | якорь есть | `832/E` (СЛАУ по модулю 5) |
+| **mobius** | **DONE** — `cards/mobius-function.md` | `803/F`, `915/G`, `1559/E` |
+| **ext-euclid** | **DONE** — `cards/extended-euclid.md` | `1728/E` (диофантово уравнение) |
+| **gauss** | **DONE** — `cards/gaussian-elimination.md` | `1155/E`, `832/E` |
 | **treap** | якорь есть, сложный | `1109/C` (агрегаты в узлах, split/merge) |
 | **suffix-automaton** | якорь есть | `1780/G` |
 | **li-chao** | тонкий | `1303/G`: максимум линейных функций в точке, само дерево не разобрано |
-| **lis** | якоря нет | ни один разбор не описывает алгоритм за `O(n log n)` |
-| **cht** | якоря нет | построение огибающей прямых не разобрано; `1765/F` — про оболочку точек |
+| **lis** | **DONE** — `cards/longest-increasing-subsequence.md`, якорь CP-Algorithms | в датасете ни один разбор не описывает алгоритм за `O(n log n)` |
+| **cht** | **DONE** — `cards/convex-hull-trick.md`, якорь CP-Algorithms | в датасете построение огибающей прямых не разобрано; `1765/F` — про оболочку точек |
 | **eertree**, **lucas**, **knuth-opt**, **edit-distance** | якоря нет | только упоминания или задачи от 2800 |
 
-Для `lis` и `cht` нужен другой лицензированный источник, например CP-Algorithms
-(CC BY-SA 4.0). Сейчас правило разрешает его только хабам, изменить это решает владелец.
+Для `lis` и `cht` владелец разрешил CP-Algorithms (CC BY-SA 4.0) 2027-01-01. Исключение
+касается только этих двух техник: остальные приёмы по-прежнему строятся на editorial.
