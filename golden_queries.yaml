@@ -21,7 +21,7 @@
 
 queries:
 
-  # ======================= TAG (30) =======================
+  # ======================= TAG (32) =======================
   - { id: tag_dsu,          bucket: tag, text: "DSU / СНМ", relevant_techniques: { dsu: 3, dsu-rollback: 1 } }
   - { id: tag_dsu_rollback, bucket: tag, text: "СНМ с откатами", relevant_techniques: { dsu-rollback: 3, dsu: 1 } }
   - { id: tag_mst,          bucket: tag, text: "MST / минимальное остовное дерево", relevant_techniques: { mst-kruskal: 3, mst-prim: 2 } }
@@ -52,8 +52,10 @@ queries:
   - { id: tag_hashing,      bucket: tag, text: "хеши строк", relevant_techniques: { hashing: 3 } }
   - { id: tag_digitdp,      bucket: tag, text: "цифровая ДП", relevant_techniques: { digit-dp: 3 } }
   - { id: tag_bitmask,      bucket: tag, text: "ДП по подмножествам / битмаски", relevant_techniques: { bitmask-dp: 3, sos-dp: 1 } }
+  - { id: tag_geometry, bucket: tag, text: "геометрия: векторное произведение", relevant_techniques: { geometry-foundations: 3 } }
+  - { id: tag_hull, bucket: tag, text: "выпуклая оболочка", relevant_techniques: { convex-hull: 3, geometry-foundations: 1 } }
 
-  # ======================= NAMED (33) =======================
+  # ======================= NAMED (38) =======================
   - { id: named_aho,       bucket: named, text: "алгоритм Ахо-Корасик для поиска множества образцов", relevant_techniques: { aho-corasick: 3 } }
   - { id: named_manacher,  bucket: named, text: "алгоритм Манакера для всех палиндромных подстрок", relevant_techniques: { manacher: 3 } }
   - { id: named_kuhn,      bucket: named, text: "алгоритм Куна для максимального паросочетания", relevant_techniques: { bipartite-matching: 3 } }
@@ -87,8 +89,13 @@ queries:
   - { id: named_grundy, bucket: named, text: "теорема Шпрага-Гранди и числа Гранди", relevant_techniques: { sprague-grundy: 3 } }
   - { id: named_hierholzer, bucket: named, text: "алгоритм Хирхольцера для эйлерова цикла", relevant_techniques: { euler-path: 3 } }
   - { id: named_sqrt, bucket: named, text: "корневая декомпозиция массива на блоки", relevant_techniques: { sqrt-decomposition: 3, mos: 1 } }
+  - { id: named_andrew, bucket: named, text: "алгоритм Эндрю для выпуклой оболочки точек", relevant_techniques: { convex-hull: 3 } }
+  - { id: named_sweep, bucket: named, text: "метод сканирующей прямой (sweep line)", relevant_techniques: { sweep-line: 3 } }
+  - { id: named_minkowski, bucket: named, text: "сумма Минковского двух выпуклых многоугольников", relevant_techniques: { minkowski-sum: 3, convex-hull: 1 } }
+  - { id: named_pick, bucket: named, text: "формула Пика", relevant_techniques: { picks-theorem: 3 } }
+  - { id: named_ternary, bucket: named, text: "тернарный поиск", relevant_techniques: { ternary-search: 3 } }
 
-  # ======================= PARAPHRASE (33) =======================
+  # ======================= PARAPHRASE (38) =======================
   - { id: para_dsu,        bucket: paraphrase, text: "структура, которая объединяет элементы в группы и быстро отвечает, лежат ли два элемента в одной группе", relevant_techniques: { dsu: 3 } }
   - { id: para_sparse,     bucket: paraphrase, text: "как за константу отвечать на минимум на отрезке, если массив не изменяется", relevant_techniques: { sparse-table: 3, segment-tree: 1 } }
   - { id: para_fenwick,    bucket: paraphrase, text: "поддерживать сумму на префиксе массива при точечных изменениях элементов", relevant_techniques: { fenwick: 3, segment-tree: 2 } }
@@ -122,6 +129,11 @@ queries:
   - { id: para_grundy, bucket: paraphrase, text: "двое по очереди берут камни из нескольких кучек, проигрывает тот, кому нечего взять; как понять, кто победит при правильной игре", relevant_techniques: { sprague-grundy: 3 } }
   - { id: para_euler, bucket: paraphrase, text: "нарисовать фигуру не отрывая карандаша и не проводя ни одну линию дважды", relevant_techniques: { euler-path: 3 } }
   - { id: para_sqrt, bucket: paraphrase, text: "разбить последовательность на куски примерно одинаковой длины и для каждого заранее хранить готовый ответ", relevant_techniques: { sqrt-decomposition: 3 } }
+  - { id: para_hull, bucket: paraphrase, text: "обнести все деревья на участке самым коротким забором", relevant_techniques: { convex-hull: 3 } }
+  - { id: para_segcross, bucket: paraphrase, text: "как без дробных чисел понять, пересекаются ли два отрезка на плоскости", relevant_techniques: { geometry-foundations: 3 } }
+  - { id: para_sweep, bucket: paraphrase, text: "много прямоугольников на плоскости, найти общую накрытую площадь", relevant_techniques: { sweep-line: 3 } }
+  - { id: para_lattice, bucket: paraphrase, text: "сколько узлов клетчатой бумаги лежит строго внутри нарисованного многоугольника", relevant_techniques: { picks-theorem: 3, geometry-foundations: 1 } }
+  - { id: para_ternary, bucket: paraphrase, text: "величина сначала растёт, потом убывает, найти её вершину за малое число измерений", relevant_techniques: { ternary-search: 3 } }
 
   # ======================= CROSSLANG (30, RU -> EN-карточка) =======================
   - { id: cross_lca,       bucket: crosslang, text: "наименьший общий предок двух узлов дерева за логарифмическое время", relevant_techniques: { lca-binary-lifting: 3 } }
@@ -155,7 +167,17 @@ queries:
   - { id: cross_cht,       bucket: crosslang, text: "поддержка нижней огибающей набора прямых для оптимизации динамики", relevant_techniques: { cht: 3, li-chao: 1 } }
   - { id: cross_centroid,  bucket: crosslang, text: "декомпозиция дерева по центроидам для запросов о путях", relevant_techniques: { centroid-decomposition: 3 } }
 
-  # ======================= LONG_RU (30, целевой workload) =======================
+  # ======================= LONG_RU (32, целевой workload) =======================
+  - id: long_ru_sweep_segments
+    bucket: long_ru
+    text: "На плоскости даны до 10^5 горизонтальных и до 10^5 вертикальных отрезков. Нужно посчитать, сколько пар горизонтального и вертикального отрезка пересекаются. Перебор всех пар слишком медленный. Какой приём и какую структуру данных использовать?"
+    relevant_techniques: { sweep-line: 3, fenwick: 2, coordinate-compression: 1 }
+
+  - id: long_ru_ternary_profit
+    bucket: long_ru
+    text: "Можно несколько ходов копить множитель, а остальные ходы тратить на получение прибыли; всего ходов до 10^9. Если копить слишком мало или слишком много, прибыль падает, а между этими крайностями есть один лучший вариант. Как быстро найти, сколько ходов копить?"
+    relevant_techniques: { ternary-search: 3, binary-search-answer: 1 }
+
   - id: long_ru_dp_digit
     bucket: long_ru
     text: "Нужно посчитать, сколько целых чисел в диапазоне от L до R имеют сумму цифр, делящуюся на K, и при этом никакие две соседние цифры не равны. L и R до 10^18, прямой перебор невозможен. Какую технику динамики применить и как задать состояние: позиция, остаток, предыдущая цифра, флаг привязки к границе?"

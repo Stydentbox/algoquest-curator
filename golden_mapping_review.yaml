@@ -294,8 +294,11 @@ techniques:
       slug: dp-knapsack
       cover: 1.0
   knuth-opt:
-    pick: null
+    pick: 3137
     candidates:
+    - card_id: 3137
+      slug: knuth-optimization
+      cover: 1.0
     - card_id: 682
       slug: divide-conquer-dp
       cover: 0.5
@@ -803,8 +806,49 @@ techniques:
     - card_id: 1860
       slug: euler-path
       cover: 1.0
+  lucas:
+    pick: 3141
+    candidates:
+    - card_id: 3141
+      slug: lucas-theorem
+      cover: 1.0
+  geometry-foundations:
+    pick: 3131
+    candidates:
+    - card_id: 3131
+      slug: geometry-foundations
+      cover: 1.0
+  convex-hull:
+    pick: 3107
+    candidates:
+    - card_id: 3107
+      slug: convex-hull
+      cover: 1.0
+  sweep-line:
+    pick: 3177
+    candidates:
+    - card_id: 3177
+      slug: sweep-line
+      cover: 1.0
+  minkowski-sum:
+    pick: 3148
+    candidates:
+    - card_id: 3148
+      slug: minkowski-sum
+      cover: 1.0
+  picks-theorem:
+    pick: 3158
+    candidates:
+    - card_id: 3158
+      slug: picks-theorem
+      cover: 1.0
+  ternary-search:
+    pick: 3178
+    candidates:
+    - card_id: 3178
+      slug: ternary-search
+      cover: 1.0
 unmatched:
 - edit-distance
 - eertree
-- lucas
 - spfa

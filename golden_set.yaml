@@ -163,6 +163,17 @@ queries:
   relevant:
     8: 3
     38: 1
+- id: tag_geometry
+  bucket: tag
+  text: 'геометрия: векторное произведение'
+  relevant:
+    3131: 3
+- id: tag_hull
+  bucket: tag
+  text: выпуклая оболочка
+  relevant:
+    3107: 3
+    3131: 1
 - id: named_aho
   bucket: named
   text: алгоритм Ахо-Корасик для поиска множества образцов
@@ -270,6 +281,7 @@ queries:
   bucket: named
   text: теорема Люка для биномиальных коэффициентов по модулю
   relevant:
+    3141: 3
     3: 2
 - id: named_mobius
   bucket: named
@@ -296,6 +308,7 @@ queries:
   bucket: named
   text: оптимизация Кнута в динамическом программировании
   relevant:
+    3137: 3
     682: 1
 - id: named_dcdp
   bucket: named
@@ -334,6 +347,32 @@ queries:
   relevant:
     1905: 3
     1064: 1
+- id: named_andrew
+  bucket: named
+  text: алгоритм Эндрю для выпуклой оболочки точек
+  relevant:
+    3107: 3
+- id: named_sweep
+  bucket: named
+  text: метод сканирующей прямой (sweep line)
+  relevant:
+    3177: 3
+- id: named_minkowski
+  bucket: named
+  text: сумма Минковского двух выпуклых многоугольников
+  relevant:
+    3148: 3
+    3107: 1
+- id: named_pick
+  bucket: named
+  text: формула Пика
+  relevant:
+    3158: 3
+- id: named_ternary
+  bucket: named
+  text: тернарный поиск
+  relevant:
+    3178: 3
 - id: para_dsu
   bucket: paraphrase
   text: структура, которая объединяет элементы в группы и быстро отвечает, лежат ли
@@ -507,6 +546,32 @@ queries:
     заранее хранить готовый ответ
   relevant:
     1905: 3
+- id: para_hull
+  bucket: paraphrase
+  text: обнести все деревья на участке самым коротким забором
+  relevant:
+    3107: 3
+- id: para_segcross
+  bucket: paraphrase
+  text: как без дробных чисел понять, пересекаются ли два отрезка на плоскости
+  relevant:
+    3131: 3
+- id: para_sweep
+  bucket: paraphrase
+  text: много прямоугольников на плоскости, найти общую накрытую площадь
+  relevant:
+    3177: 3
+- id: para_lattice
+  bucket: paraphrase
+  text: сколько узлов клетчатой бумаги лежит строго внутри нарисованного многоугольника
+  relevant:
+    3158: 3
+    3131: 1
+- id: para_ternary
+  bucket: paraphrase
+  text: величина сначала растёт, потом убывает, найти её вершину за малое число измерений
+  relevant:
+    3178: 3
 - id: cross_lca
   bucket: crosslang
   text: наименьший общий предок двух узлов дерева за логарифмическое время
@@ -663,6 +728,24 @@ queries:
   text: декомпозиция дерева по центроидам для запросов о путях
   relevant:
     5: 3
+- id: long_ru_sweep_segments
+  bucket: long_ru
+  text: На плоскости даны до 10^5 горизонтальных и до 10^5 вертикальных отрезков.
+    Нужно посчитать, сколько пар горизонтального и вертикального отрезка пересекаются.
+    Перебор всех пар слишком медленный. Какой приём и какую структуру данных использовать?
+  relevant:
+    3177: 3
+    16: 2
+    614: 1
+- id: long_ru_ternary_profit
+  bucket: long_ru
+  text: Можно несколько ходов копить множитель, а остальные ходы тратить на получение
+    прибыли; всего ходов до 10^9. Если копить слишком мало или слишком много, прибыль
+    падает, а между этими крайностями есть один лучший вариант. Как быстро найти,
+    сколько ходов копить?
+  relevant:
+    3178: 3
+    2: 1
 - id: long_ru_dp_digit
   bucket: long_ru
   text: 'Нужно посчитать, сколько целых чисел в диапазоне от L до R имеют сумму цифр,
