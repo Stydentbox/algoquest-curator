@@ -7,7 +7,7 @@ difficulty_range: [1600, 1900]
 representative_problems: ["1915/G"]
 prerequisite_techniques: ["graph-traversal-foundations"]
 next_steps: []                # slug'и усложнений/продолжений (граф L4)
-alternatives: []              # slug'и альтернативных приёмов для похожих задач (граф L4)
+alternatives: ["bellman-ford"]              # slug'и альтернативных приёмов для похожих задач (граф L4)
 source: "open-r1/codeforces"
 license: "CC BY 4.0"
 lang_primary: "ru"

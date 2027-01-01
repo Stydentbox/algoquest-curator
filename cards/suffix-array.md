@@ -7,7 +7,7 @@ difficulty_range: [2100, 2600]
 representative_problems: ["873/F"]
 prerequisite_techniques: ["string-matching-foundations"]
 next_steps: []
-alternatives: ["string-hashing"]
+alternatives: ["string-hashing", "suffix-automaton"]
 source: "open-r1/codeforces"
 license: "CC BY 4.0"
 lang_primary: "ru"

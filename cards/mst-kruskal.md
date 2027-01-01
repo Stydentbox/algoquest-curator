@@ -7,7 +7,7 @@ difficulty_range: [1600, 2000]
 representative_problems: ["1687/B"]
 prerequisite_techniques: ["dsu-union-find"]
 next_steps: []
-alternatives: []
+alternatives: ["mst-prim"]
 source: "open-r1/codeforces"
 license: "CC BY 4.0"
 lang_primary: "ru"

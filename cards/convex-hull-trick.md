@@ -6,7 +6,7 @@ prerequisites: ["одномерное ДП", "уравнение прямой", 
 difficulty_range: [2200, 2700]
 representative_problems: ["932/F", "660/F"]
 prerequisite_techniques: ["dp-foundations"]
-next_steps: []
+next_steps: ["li-chao-tree"]
 alternatives: ["divide-conquer-dp"]
 source: "CP-Algorithms"
 license: "CC BY-SA 4.0"

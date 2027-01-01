@@ -11,7 +11,7 @@ EXPECTED = {
     "segment-tree-lazy-propagation": {
         "prerequisite_techniques": ["segment-tree-point-update"],
         "next_steps": [],
-        "alternatives": [],
+        "alternatives": ["treap", "sqrt-decomposition"],
     },
     "segment-tree-descent": {
         "prerequisite_techniques": ["segment-tree-point-update"],

@@ -7,7 +7,7 @@ difficulty_range: [1700, 2200]
 representative_problems: ["1204/C"]
 prerequisite_techniques: ["graph-traversal-foundations"]
 next_steps: []                # slug'и усложнений/продолжений (граф L4)
-alternatives: ["dijkstra-shortest-paths"]   # slug'и альтернативных приёмов для похожих задач (граф L4)
+alternatives: ["dijkstra-shortest-paths", "bellman-ford"]   # slug'и альтернативных приёмов для похожих задач (граф L4)
 source: "open-r1/codeforces"
 license: "CC BY 4.0"
 lang_primary: "ru"
