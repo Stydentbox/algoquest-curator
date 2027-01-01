@@ -1,4 +1,4 @@
-"""Embed cards.full_text per model into embeddings; build a per-model HNSW index."""
+"""Embed cards.embed_text per model into embeddings; build a per-model HNSW index."""
 import re
 
 
@@ -15,11 +15,11 @@ ON CONFLICT (card_id, model_name) DO UPDATE SET dim=EXCLUDED.dim, vec=EXCLUDED.v
 
 def index_model(conn, embedder) -> int:
     cur = conn.cursor()
-    cur.execute("SELECT id, full_text FROM cards ORDER BY id")
+    cur.execute("SELECT id, coalesce(embed_text, full_text) FROM cards ORDER BY id")
     rows = cur.fetchall()
     n = 0
-    for cid, full_text in rows:
-        v = embedder.embed(full_text or "", is_query=False)
+    for cid, text in rows:
+        v = embedder.embed(text or "", is_query=False)
         cur.execute(UPSERT, (cid, embedder.name, len(v), _to_pgvector(v)))
         n += 1
     conn.commit()
