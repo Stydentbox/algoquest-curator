@@ -16,6 +16,7 @@ psycopg2-binary>=2.9
 # L5 хук в Coach (API-граница)
 fastapi>=0.110
 uvicorn>=0.29
+httpx>=0.27                  # fastapi.testclient в тестах
 
 # Эмбеддер — локальная модель через Ollama (nomic-embed-text, dim=768),
 # отдельной pip-зависимости не требует.
