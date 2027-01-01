@@ -10,7 +10,8 @@ CREATE TABLE IF NOT EXISTS cards (
     tags          TEXT[] DEFAULT '{}',
     idea          TEXT,                           -- EN idea (optional; empty for RU corpus)
     idea_ru       TEXT,                           -- RU «Идея» section
-    full_text     TEXT,                           -- what actually gets embedded/indexed
+    full_text     TEXT,                           -- technique | aliases | tags | «Идея»; текст для реранкера
+    embed_text   TEXT,                           -- full_text + «Когда применять»; идёт в dense-индекс
     difficulty    INT,
     difficulty_max INT,
     source        TEXT,
@@ -20,6 +21,7 @@ CREATE TABLE IF NOT EXISTS cards (
     -- (see curator/backfill.py: tsv_expr) where stable functions are allowed.
     tsv           tsvector
 );
+ALTER TABLE cards ADD COLUMN IF NOT EXISTS embed_text TEXT;  -- для БД, созданных раньше
 CREATE INDEX IF NOT EXISTS cards_tsv_idx ON cards USING GIN (tsv);
 
 -- Граф техник v2: slug-based, без FK (forward-references допустимы).

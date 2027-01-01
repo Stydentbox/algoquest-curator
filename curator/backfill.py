@@ -20,12 +20,22 @@ def compose_full_text(fm: dict, idea_ru: str) -> str:
     return "\n".join(p for p in parts if p).strip()
 
 
+def compose_embed_text(full_text: str, when_ru: str) -> str:
+    """Text for the dense index: full_text + «Когда применять» without Obsidian/Markdown markup.
+
+    That section lists the problem-statement signals users actually describe in queries.
+    The reranker keeps reading the shorter full_text, so its latency does not change.
+    """
+    when = re.sub(r"\[\[([^\]]+)\]\]", r"\1", when_ru).replace("**", "").replace("`", "")
+    return "\n".join(p for p in (full_text, when.strip()) if p)
+
+
 UPSERT = """
-INSERT INTO cards (slug, technique, technique_ru, aliases, tags, idea, idea_ru, full_text, difficulty, difficulty_max, source, representative_problems)
-VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
+INSERT INTO cards (slug, technique, technique_ru, aliases, tags, idea, idea_ru, full_text, embed_text, difficulty, difficulty_max, source, representative_problems)
+VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
 ON CONFLICT (slug) DO UPDATE SET
   technique=EXCLUDED.technique, technique_ru=EXCLUDED.technique_ru, aliases=EXCLUDED.aliases,
-  tags=EXCLUDED.tags, idea=EXCLUDED.idea, idea_ru=EXCLUDED.idea_ru, full_text=EXCLUDED.full_text,
+  tags=EXCLUDED.tags, idea=EXCLUDED.idea, idea_ru=EXCLUDED.idea_ru, full_text=EXCLUDED.full_text, embed_text=EXCLUDED.embed_text,
   difficulty=EXCLUDED.difficulty, difficulty_max=EXCLUDED.difficulty_max,
   source=EXCLUDED.source, representative_problems=EXCLUDED.representative_problems;
 """
@@ -53,9 +63,11 @@ def backfill(conn) -> int:
         body = card["body"]
         idea_ru = _section(body, "Идея")
         rng = fm.get("difficulty_range") or [None, None]
+        full_text = compose_full_text(fm, idea_ru)
         cur.execute(UPSERT, (
             slug, fm.get("technique"), fm.get("technique"), fm.get("aliases") or [],
-            fm.get("tags") or [], "", idea_ru, compose_full_text(fm, idea_ru),
+            fm.get("tags") or [], "", idea_ru, full_text,
+            compose_embed_text(full_text, _section(body, "Когда применять")),
             rng[0], rng[1] if len(rng) > 1 else None, fm.get("source"),
             fm.get("representative_problems") or [],
         ))

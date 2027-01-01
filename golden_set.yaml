@@ -18,6 +18,7 @@ queries:
   text: MST / минимальное остовное дерево
   relevant:
     28: 3
+    1890: 2
 - id: tag_bridges
   bucket: tag
   text: мосты в графе
@@ -50,6 +51,11 @@ queries:
   text: Дейкстра
   relevant:
     7: 3
+- id: tag_bellman
+  bucket: tag
+  text: Беллман-Форд / отрицательные рёбра
+  relevant:
+    1837: 3
 - id: tag_floyd
   bucket: tag
   text: Флойд-Уоршелл
@@ -119,6 +125,7 @@ queries:
   text: алгоритм Мо
   relevant:
     1064: 3
+    1905: 1
 - id: tag_kmp
   bucket: tag
   text: KMP / префикс-функция
@@ -139,6 +146,7 @@ queries:
   text: суффиксный массив
   relevant:
     42: 3
+    1910: 1
 - id: tag_hashing
   bucket: tag
   text: хеши строк
@@ -200,12 +208,17 @@ queries:
   bucket: named
   text: алгоритм Прима через приоритетную очередь
   relevant:
-    28: 3
+    1890: 3
 - id: named_dijkstra
   bucket: named
   text: алгоритм Дейкстры с двоичной кучей
   relevant:
     7: 3
+- id: named_bellman
+  bucket: named
+  text: алгоритм Беллмана-Форда
+  relevant:
+    1837: 3
 - id: named_kmp
   bucket: named
   text: алгоритм Кнута-Морриса-Пратта
@@ -272,6 +285,7 @@ queries:
   bucket: named
   text: дерево Ли-Чао
   relevant:
+    1876: 3
     1313: 2
 - id: named_cht
   bucket: named
@@ -288,16 +302,38 @@ queries:
   text: оптимизация ДП разделяй-и-властвуй
   relevant:
     682: 3
+- id: named_treap
+  bucket: named
+  text: декартово дерево (treap)
+  relevant:
+    1912: 3
 - id: named_suffaut
   bucket: named
   text: суффиксный автомат
   relevant:
+    1910: 3
     42: 1
 - id: named_eertree
   bucket: named
   text: палиндромное дерево (eertree)
   relevant:
     25: 1
+- id: named_grundy
+  bucket: named
+  text: теорема Шпрага-Гранди и числа Гранди
+  relevant:
+    1904: 3
+- id: named_hierholzer
+  bucket: named
+  text: алгоритм Хирхольцера для эйлерова цикла
+  relevant:
+    1860: 3
+- id: named_sqrt
+  bucket: named
+  text: корневая декомпозиция массива на блоки
+  relevant:
+    1905: 3
+    1064: 1
 - id: para_dsu
   bucket: paraphrase
   text: структура, которая объединяет элементы в группы и быстро отвечает, лежат ли
@@ -347,6 +383,11 @@ queries:
   text: кратчайшие пути от одной вершины при неотрицательных весах рёбер
   relevant:
     7: 3
+- id: para_bellman
+  bucket: paraphrase
+  text: кратчайшие пути, когда среди рёбер есть отрицательные веса
+  relevant:
+    1837: 3
 - id: para_binans
   bucket: paraphrase
   text: подобрать минимальное значение параметра, при котором условие ещё выполнимо
@@ -449,6 +490,23 @@ queries:
   relevant:
     22: 3
     35: 1
+- id: para_grundy
+  bucket: paraphrase
+  text: двое по очереди берут камни из нескольких кучек, проигрывает тот, кому нечего
+    взять; как понять, кто победит при правильной игре
+  relevant:
+    1904: 3
+- id: para_euler
+  bucket: paraphrase
+  text: нарисовать фигуру не отрывая карандаша и не проводя ни одну линию дважды
+  relevant:
+    1860: 3
+- id: para_sqrt
+  bucket: paraphrase
+  text: разбить последовательность на куски примерно одинаковой длины и для каждого
+    заранее хранить готовый ответ
+  relevant:
+    1905: 3
 - id: cross_lca
   bucket: crosslang
   text: наименьший общий предок двух узлов дерева за логарифмическое время
@@ -480,6 +538,7 @@ queries:
   text: связать все вершины графа с минимальной суммарной стоимостью рёбер
   relevant:
     28: 3
+    1890: 2
 - id: cross_maxflow
   bucket: crosslang
   text: максимальный поток через сеть с заданными пропускными способностями
@@ -583,6 +642,11 @@ queries:
   text: максимальное паросочетание в двудольном графе
   relevant:
     676: 3
+- id: cross_treap
+  bucket: crosslang
+  text: сбалансированное дерево поиска со случайными приоритетами
+  relevant:
+    1912: 3
 - id: cross_aho
   bucket: crosslang
   text: конечный автомат для одновременного поиска многих образцов в тексте
@@ -593,6 +657,7 @@ queries:
   text: поддержка нижней огибающей набора прямых для оптимизации динамики
   relevant:
     1313: 3
+    1876: 1
 - id: cross_centroid
   bucket: crosslang
   text: декомпозиция дерева по центроидам для запросов о путях
@@ -776,6 +841,7 @@ queries:
     запросы a возрастают?
   relevant:
     1313: 3
+    1876: 2
     682: 1
 - id: long_ru_fenwick_inversions
   bucket: long_ru

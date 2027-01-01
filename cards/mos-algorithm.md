@@ -5,7 +5,7 @@ tags: ["data structures", "two pointers", "sortings"]
 prerequisites: ["два указателя", "корневая декомпозиция", "сжатие координат"]
 difficulty_range: [2200, 3100]
 representative_problems: ["877/F", "1476/G"]
-prerequisite_techniques: ["two-pointers-foundations", "coordinate-compression"]
+prerequisite_techniques: ["two-pointers-foundations", "coordinate-compression", "sqrt-decomposition"]
 next_steps: []
 alternatives: ["fenwick-tree-bit"]
 source: "open-r1/codeforces"
