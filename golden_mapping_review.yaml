@@ -860,6 +860,18 @@ techniques:
     - card_id: 20
       slug: greedy-by-sorting
       cover: 1.0
+  backtracking:
+    pick: 5680
+    candidates:
+    - card_id: 5680
+      slug: backtracking
+      cover: 1.0
+  stack-queue:
+    pick: 5758
+    candidates:
+    - card_id: 5758
+      slug: stack-queue
+      cover: 1.0
 unmatched:
 - edit-distance
 - eertree
