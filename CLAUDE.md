@@ -107,7 +107,7 @@ cp-pattern-engine/
 │   ├── build_graph.py             # L4: сборка графа из frontmatter → technique_edges_v2
 │   └── export_graph.py            # L4: генерация docs/graph.html (inline SVG)
 └── integrations/                  # L5: API-граница для Coach
-    └── coach_hook.py              #   FastAPI /recommend (Coach — клиент)
+    └── coach_hook.py              #   FastAPI /recommend, /search (Coach — клиент)
 ```
 
 > `docs/index.html` — интерактивная автодокументация проекта (генерируется по скиллу

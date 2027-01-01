@@ -139,7 +139,7 @@
     <div class="grid cols-3">
       <div class="card"><h3>Что внутри</h3><p class="lead">Нормализованный корпус задач (L1), карточки приёмов (L2), векторный поиск (L3) и API-хук для Coach (L5).</p></div>
       <div class="card"><h3>Чем отличается</h3><p class="lead">Никакого скрейпинга CF и генеративного fine-tune. Курирует LLM поверх корпуса + ревью человека.</p></div>
-      <div class="card"><h3>Где граница</h3><p class="lead">Coach — клиент: зовёт <span class="mono">/recommend</span> и не лезет в хранилище напрямую.</p></div>
+      <div class="card"><h3>Где граница</h3><p class="lead">Coach — клиент: зовёт <span class="mono">/recommend</span> и <span class="mono">/search</span> и не лезет в хранилище напрямую.</p></div>
     </div>
   </section>
 
@@ -154,7 +154,7 @@
    │  <b>CURATOR</b> (бэкенд этого репозитория)  │
    │   L1 корпус → L2 карточки → L3 RAG   │
    └─────────────────────────────────────┘
-                 │   <b>API-граница</b>  POST /recommend
+                 │   <b>API-граница</b>  POST /recommend, /search
                  ▼
    ┌─────────────────────────────────────┐
    │  <b>ALGOQUEST COACH</b> (продукт ученика)   │
@@ -246,7 +246,7 @@
         <p>FastAPI-сервис принадлежит Curator. Coach как клиент шлёт <span class="mono">POST /recommend</span> с тегами/рейтингом последней решённой задачи и получает приём + задачи на закрепление.</p>
         <p class="files"><b>integrations/coach_hook.py</b> → вызывает <b>rag/retrieve_v2.py</b> · <span class="mono">uvicorn ... --port 8077</span></p>
         <ul>
-          <li>Проверено end-to-end: <span class="mono">/health</span> и <span class="mono">/recommend</span> отрабатывают через L3 (pgvector + Ollama).</li>
+          <li>Проверено end-to-end: <span class="mono">/health</span>, <span class="mono">/recommend</span> и <span class="mono">/search</span> отрабатывают через L3 (pgvector + Ollama).</li>
           <li>Контракт фильтрует по тегам, ранжирует по близости и исключает уже решённые задачи (<span class="mono">solved</span>).</li>
         </ul>
       </div>
@@ -363,7 +363,7 @@ python rag/build_graph.py &amp;&amp; python rag/export_graph.py</pre></div>
 │   ├── build_graph.py · export_graph.py   <span class="c"># L4: граф техник + визуализация</span>
 │   └── graph.py        <span class="c"># L4: чистые функции графа</span>
 ├── integrations/
-│   └── <b>coach_hook.py</b>     <span class="c"># L5: FastAPI /recommend (Coach — клиент)</span>
+│   └── <b>coach_hook.py</b>     <span class="c"># L5: FastAPI /recommend, /search (Coach — клиент)</span>
 └── docs/
     ├── <b>index.html</b>        <span class="c"># этот файл (автодок)</span>
     └── <b>graph.html</b>        <span class="c"># L4: визуализация графа техник</span>
