@@ -483,8 +483,11 @@ techniques:
       slug: basics-foundations
       cover: 0.5
   mos:
-    pick: null
+    pick: 1064
     candidates:
+    - card_id: 1064
+      slug: mos-algorithm
+      cover: 1.0
     - card_id: 615
       slug: difference-array
       cover: 1.0
@@ -719,17 +722,32 @@ techniques:
     - card_id: 721
       slug: meet-in-the-middle
       cover: 1.0
+  fft-ntt:
+    pick: 1045
+    candidates:
+    - card_id: 1045
+      slug: fft-ntt
+      cover: 1.0
+  persistent-segtree:
+    pick: 1067
+    candidates:
+    - card_id: 1067
+      slug: persistent-segment-tree
+      cover: 1.0
+  crt:
+    pick: 1027
+    candidates:
+    - card_id: 1027
+      slug: chinese-remainder-theorem
+      cover: 1.0
 unmatched:
 - bellman-ford
 - cht
-- crt
 - edit-distance
 - eertree
 - ext-euclid
-- fft-ntt
 - gauss
 - lucas
 - mobius
-- persistent-segtree
 - spfa
 - treap
