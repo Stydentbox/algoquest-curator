@@ -66,6 +66,8 @@ def normalize(row: dict[str, Any]) -> dict[str, Any]:
 
 
 def passes(row: dict[str, Any], args: argparse.Namespace) -> bool:
+    if args.ids and row.get("id") not in args.ids:
+        return False
     if args.tag and args.tag not in (row.get("tags") or []):
         return False
     r = row.get("rating")
@@ -78,9 +80,19 @@ def passes(row: dict[str, Any], args: argparse.Namespace) -> bool:
     return True
 
 
+def needed_columns(skip_tests: bool) -> list[str] | None:
+    """Колонки для чтения. official_tests — почти весь объём датасета; без них срез
+    собирается в разы быстрее. None = читать все колонки."""
+    if not skip_tests:
+        return None
+    return [*FIELD_MAP.values(), *STATEMENT_PARTS, "examples"]
+
+
 def rows(args: argparse.Namespace) -> Iterable[dict[str, Any]]:
     from datasets import load_dataset
-    ds = load_dataset(DATASET, CONFIG, split=SPLIT, streaming=True)
+    cols = needed_columns(args.skip_tests)
+    ds = load_dataset(DATASET, CONFIG, split=SPLIT, streaming=True,
+                      **({"columns": cols} if cols else {}))
     seen: set[tuple] = set()
     for raw in ds:
         if not passes(raw, args):
@@ -125,6 +137,10 @@ def main() -> None:
     b.add_argument("--rating-min", type=int)
     b.add_argument("--rating-max", type=int)
     b.add_argument("--require-editorial", action="store_true")
+    b.add_argument("--ids", type=lambda s: {x.strip() for x in s.split(",") if x.strip()},
+                   help="только эти задачи, через запятую: 877/F,1080/F")
+    b.add_argument("--skip-tests", action="store_true",
+                   help="не скачивать official_tests (для курирования они не нужны)")
     args = p.parse_args()
     if args.cmd == "inspect":
         inspect()
