@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """rag/build_graph.py — слой L4: строит граф техник из frontmatter карточек и
-заливает рёбра в Postgres (таблица technique_edges).
+заливает рёбра в Postgres (таблица technique_edges_v2 — её читает prod-путь retrieve_v2).
 
     python rag/build_graph.py            # пересобрать граф из cards/*.md
-Зависит от: rag/graph.py, rag/common.py. БД и схема (rag/schema.sql) должны быть готовы.
+Зависит от: rag/graph.py, rag/common.py. БД и схема (rag/schema_v2.sql) должны быть готовы.
 """
 from __future__ import annotations
 import glob
@@ -43,13 +43,13 @@ def main() -> int:
 
     con = connect()
     cur = con.cursor()
-    cur.execute("DELETE FROM technique_edges")
+    cur.execute("DELETE FROM technique_edges_v2")
     cur.executemany(
-        "INSERT INTO technique_edges (src, dst, edge_type) VALUES (%s, %s, %s)", edges)
+        "INSERT INTO technique_edges_v2 (src_slug, dst_slug, edge_type) VALUES (%s, %s, %s)", edges)
     con.commit()
     cur.close()
     con.close()
-    print(f"граф собран: {len(known)} узлов, {len(edges)} рёбер -> technique_edges")
+    print(f"граф собран: {len(known)} узлов, {len(edges)} рёбер -> technique_edges_v2")
     return 0
 
 
