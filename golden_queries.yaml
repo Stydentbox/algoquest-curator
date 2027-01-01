@@ -53,7 +53,7 @@ queries:
   - { id: tag_digitdp,      bucket: tag, text: "цифровая ДП", relevant_techniques: { digit-dp: 3 } }
   - { id: tag_bitmask,      bucket: tag, text: "ДП по подмножествам / битмаски", relevant_techniques: { bitmask-dp: 3, sos-dp: 1 } }
 
-  # ======================= NAMED (30) =======================
+  # ======================= NAMED (33) =======================
   - { id: named_aho,       bucket: named, text: "алгоритм Ахо-Корасик для поиска множества образцов", relevant_techniques: { aho-corasick: 3 } }
   - { id: named_manacher,  bucket: named, text: "алгоритм Манакера для всех палиндромных подстрок", relevant_techniques: { manacher: 3 } }
   - { id: named_kuhn,      bucket: named, text: "алгоритм Куна для максимального паросочетания", relevant_techniques: { bipartite-matching: 3 } }
@@ -84,8 +84,11 @@ queries:
   - { id: named_treap,     bucket: named, text: "декартово дерево (treap)", relevant_techniques: { treap: 3 } }
   - { id: named_suffaut,   bucket: named, text: "суффиксный автомат", relevant_techniques: { suffix-automaton: 3, suffix-array: 1 } }
   - { id: named_eertree,   bucket: named, text: "палиндромное дерево (eertree)", relevant_techniques: { eertree: 3, manacher: 1 } }
+  - { id: named_grundy, bucket: named, text: "теорема Шпрага-Гранди и числа Гранди", relevant_techniques: { sprague-grundy: 3 } }
+  - { id: named_hierholzer, bucket: named, text: "алгоритм Хирхольцера для эйлерова цикла", relevant_techniques: { euler-path: 3 } }
+  - { id: named_sqrt, bucket: named, text: "корневая декомпозиция массива на блоки", relevant_techniques: { sqrt-decomposition: 3, mos: 1 } }
 
-  # ======================= PARAPHRASE (30) =======================
+  # ======================= PARAPHRASE (33) =======================
   - { id: para_dsu,        bucket: paraphrase, text: "структура, которая объединяет элементы в группы и быстро отвечает, лежат ли два элемента в одной группе", relevant_techniques: { dsu: 3 } }
   - { id: para_sparse,     bucket: paraphrase, text: "как за константу отвечать на минимум на отрезке, если массив не изменяется", relevant_techniques: { sparse-table: 3, segment-tree: 1 } }
   - { id: para_fenwick,    bucket: paraphrase, text: "поддерживать сумму на префиксе массива при точечных изменениях элементов", relevant_techniques: { fenwick: 3, segment-tree: 2 } }
@@ -116,6 +119,9 @@ queries:
   - { id: para_trie,       bucket: paraphrase, text: "хранить набор строк так, чтобы быстро искать по общему префиксу", relevant_techniques: { trie: 3 } }
   - { id: para_mos,        bucket: paraphrase, text: "много офлайн-запросов на отрезках, ответ дёшево пересчитывается при сдвиге границ", relevant_techniques: { mos: 3 } }
   - { id: para_hld,        bucket: paraphrase, text: "запросы на путях между вершинами дерева, сведённые к запросам на отрезках", relevant_techniques: { hld: 3, segment-tree: 1 } }
+  - { id: para_grundy, bucket: paraphrase, text: "двое по очереди берут камни из нескольких кучек, проигрывает тот, кому нечего взять; как понять, кто победит при правильной игре", relevant_techniques: { sprague-grundy: 3 } }
+  - { id: para_euler, bucket: paraphrase, text: "нарисовать фигуру не отрывая карандаша и не проводя ни одну линию дважды", relevant_techniques: { euler-path: 3 } }
+  - { id: para_sqrt, bucket: paraphrase, text: "разбить последовательность на куски примерно одинаковой длины и для каждого заранее хранить готовый ответ", relevant_techniques: { sqrt-decomposition: 3 } }
 
   # ======================= CROSSLANG (30, RU -> EN-карточка) =======================
   - { id: cross_lca,       bucket: crosslang, text: "наименьший общий предок двух узлов дерева за логарифмическое время", relevant_techniques: { lca-binary-lifting: 3 } }
