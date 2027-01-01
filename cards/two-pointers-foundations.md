@@ -6,7 +6,7 @@ prerequisites: ["монотонность по сдвигу", "инвариан�
 difficulty_range: [800, 1500]
 representative_problems: ["1166/C"]
 prerequisite_techniques: []
-next_steps: ["sliding-window", "monotonic-deque"]
+next_steps: ["sliding-window", "monotonic-deque", "mos-algorithm"]
 alternatives: []
 source: "CP-Algorithms"
 license: "CC BY-SA 4.0"
