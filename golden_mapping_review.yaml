@@ -366,8 +366,11 @@ techniques:
       slug: matrix-exponentiation-dp
       cover: 0.5
   lis:
-    pick: null
+    pick: 1342
     candidates:
+    - card_id: 1342
+      slug: longest-increasing-subsequence
+      cover: 1.0
     - card_id: 37
       slug: sliding-window
       cover: 1.0
@@ -740,14 +743,34 @@ techniques:
     - card_id: 1027
       slug: chinese-remainder-theorem
       cover: 1.0
+  cht:
+    pick: 1313
+    candidates:
+    - card_id: 1313
+      slug: convex-hull-trick
+      cover: 1.0
+  mobius:
+    pick: 1349
+    candidates:
+    - card_id: 1349
+      slug: mobius-function
+      cover: 1.0
+  ext-euclid:
+    pick: 1329
+    candidates:
+    - card_id: 1329
+      slug: extended-euclid
+      cover: 1.0
+  gauss:
+    pick: 1334
+    candidates:
+    - card_id: 1334
+      slug: gaussian-elimination
+      cover: 1.0
 unmatched:
 - bellman-ford
-- cht
 - edit-distance
 - eertree
-- ext-euclid
-- gauss
 - lucas
-- mobius
 - spfa
 - treap
