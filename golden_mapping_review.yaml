@@ -872,6 +872,18 @@ techniques:
     - card_id: 5758
       slug: stack-queue
       cover: 1.0
+  cycle-detection:
+    pick: 6549
+    candidates:
+    - card_id: 6549
+      slug: cycle-detection
+      cover: 1.0
+  maximum-subarray:
+    pick: 6586
+    candidates:
+    - card_id: 6586
+      slug: maximum-subarray
+      cover: 1.0
 unmatched:
 - edit-distance
 - eertree
