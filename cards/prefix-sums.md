@@ -6,7 +6,7 @@ prerequisites: ["массив", "кумулятивная (накопитель�
 difficulty_range: [1500, 1600]
 representative_problems: ["1426/D", "1519/D", "1829/G"]
 prerequisite_techniques: ["basics-foundations"]   # хаб кластера базовых приёмов
-next_steps: ["difference-array", "sqrt-decomposition"]   # обратный/парный приём
+next_steps: ["difference-array", "maximum-subarray", "sqrt-decomposition"]   # обратный/парный приём
 alternatives: []
 source: "open-r1/codeforces"
 license: "CC BY 4.0"

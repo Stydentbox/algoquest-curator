@@ -6,7 +6,7 @@ prerequisites: ["список смежности", "очередь и стек",
 difficulty_range: [800, 1500]
 representative_problems: ["689/B", "1259/E"]
 prerequisite_techniques: []
-next_steps: ["dsu-union-find", "dijkstra-shortest-paths", "topological-sort", "floyd-warshall", "bridges-articulation", "scc-condensation", "mst-prim", "bellman-ford", "euler-path"]
+next_steps: ["cycle-detection", "dsu-union-find", "dijkstra-shortest-paths", "topological-sort", "floyd-warshall", "bridges-articulation", "scc-condensation", "mst-prim", "bellman-ford", "euler-path"]
 alternatives: []
 source: "CP-Algorithms"
 license: "CC BY-SA 4.0"
