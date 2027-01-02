@@ -95,6 +95,7 @@ cp-pattern-engine/
 ├── scripts/
 │   ├── corpus_etl.py              # L1 CLI-стартер (schema-driven)
 │   ├── export_coach.py            # L5: снимок карточек (JSON) для офлайн-поиска в Coach
+│   ├── coach_query_words.py       # L5: слова из описаний задач (coach_queries.jsonl, estimate) для поиска в Coach
 │   └── proxy_metrics.py           # L2 прокси-метрики (вывод помечен estimate)
 ├── data/                          # сырые датасеты (gitignored)
 ├── corpus/                        # L1: нормализованная схема (SQLite/Parquet)
