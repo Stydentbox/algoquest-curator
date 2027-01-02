@@ -43,7 +43,7 @@
 
 ## Текущее покрытие базы знаний (кластеры)
 
-95 карточек в связных тематических кластерах графа L4 (хаб-`*-foundations` + техники).
+97 карточек в связных тематических кластерах графа L4 (хаб-`*-foundations` + техники).
 Каждый кластер собран по конвейеру: срез L1 → `curator`→`reviewer` → `proxy_metrics` →
 эмбеддинг → граф. Хабы якорятся на CP-Algorithms (CC BY-SA 4.0), техники — на editorial
 из `open-r1/codeforces` (CC BY 4.0). Исключения с якорем CP-Algorithms: `two-sat`, а также
@@ -54,14 +54,14 @@
 |---|---|
 | **Дерево отрезков** | точечное обновление · lazy propagation · спуск по дереву · дерево Фенвика · персистентное дерево (`persistent-segment-tree`) · декартово дерево (`treap`) |
 | **Динамическое программирование** | `dp-foundations` · bitmask · интервальное · на дереве · цифровое · SOS DP · профильное bitmask DP · матричное возведение · задача о рюкзаке (`dp-knapsack`) · D&C-оптимизация (`divide-conquer-dp`) · НВП (`longest-increasing-subsequence`) · CHT (`convex-hull-trick`) · дерево Ли Чао (`li-chao-tree`) · оптимизация Кнута (`knuth-optimization`) |
-| **Графы** | `graph-traversal-foundations` · DSU/union-find · DSU с откатом (`dsu-rollback`) · Дейкстра · топсорт/DAG DP · MST/Краскал · MST/Прим (`mst-prim`) · Беллман–Форд (`bellman-ford`) · эйлеров путь (`euler-path`) · Флойд–Уоршелл · мосты/точки сочленения · конденсация SCC · 2-SAT |
+| **Графы** | `graph-traversal-foundations` · DSU/union-find · DSU с откатом (`dsu-rollback`) · Дейкстра · топсорт/DAG DP · MST/Краскал · MST/Прим (`mst-prim`) · Беллман–Форд (`bellman-ford`) · поиск цикла (`cycle-detection`) · эйлеров путь (`euler-path`) · Флойд–Уоршелл · мосты/точки сочленения · конденсация SCC · 2-SAT |
 | **Деревья** | `trees-foundations` · LCA/двоичные подъёмы · обход Эйлера · HLD · центроидная декомпозиция · DSU on tree (`dsu-on-tree`) |
 | **Теория чисел** | `number-theory-foundations` · решето/SPF · модульная арифметика · gcd-разности · КТО (`chinese-remainder-theorem`) · FFT/NTT (`fft-ntt`) · расширенный Евклид (`extended-euclid`) · функция Мёбиуса (`mobius-function`) |
 | **Комбинаторика** | `combinatorics-foundations` · биномиальные коэффициенты по модулю · теорема Люка (`lucas-theorem`) · включение-исключение · шары и перегородки |
 | **Строки** | `string-matching-foundations` · полиномиальное хеширование · префикс-функция/KMP · Z-функция · бор · Ахо-Корасик · суффиксный массив+LCP · суффиксный автомат (`suffix-automaton`) · Манакер |
 | **Жадность** | `greedy-foundations` · жадность по сортировке · обменный аргумент |
 | **Два указателя** | `two-pointers-foundations` · скользящее окно · алгоритм Мо (`mos-algorithm`) |
-| **Базовые приёмы и структуры** | `basics-foundations` · сортировка как подготовка данных (`sorting-preprocessing`) · стек и очередь (`stack-queue`) · перебор с возвратом (`backtracking`) · префиксные суммы · массив разностей · сжатие координат · монотонный стек · монотонный дек · разреженная таблица (sparse table) · встреча посередине (`meet-in-the-middle`) · корневая декомпозиция (`sqrt-decomposition`) |
+| **Базовые приёмы и структуры** | `basics-foundations` · сортировка как подготовка данных (`sorting-preprocessing`) · стек и очередь (`stack-queue`) · перебор с возвратом (`backtracking`) · префиксные суммы · наибольшая сумма подряд (`maximum-subarray`) · массив разностей · сжатие координат · монотонный стек · монотонный дек · разреженная таблица (sparse table) · встреча посередине (`meet-in-the-middle`) · корневая декомпозиция (`sqrt-decomposition`) |
 | **Линейная алгебра** | метод Гаусса (`gaussian-elimination`) · XOR-базис (`xor-basis`) |
 | **Теория игр** | числа Гранди (`sprague-grundy`) |
 | **Геометрия** | `geometry-foundations` · выпуклая оболочка (`convex-hull`) · заметающая прямая (`sweep-line`) · сумма Минковского (`minkowski-sum`) · формула Пика (`picks-theorem`) |
